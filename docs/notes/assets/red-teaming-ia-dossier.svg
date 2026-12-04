@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 800 440" width="800" height="440" role="img" aria-labelledby="rt-title rt-desc">
+  <title id="rt-title">Red teaming de um assistente de IA de seguros, estilo Dossier</title>
+  <desc id="rt-desc">Quatro fases. A VERA, assistente de uma seguradora de automóveis, fica no centro e recebe três entradas: o chat do segurado, o PDF da oficina (conteúdo não confiável) e o cadastro (dados privados). Na primeira fase, a conversa tenta passar por cima das regras do prompt de sistema e chega à API de reembolso. Na segunda, uma linha escondida no PDF da oficina chega como se fosse ordem e a VERA envia um e-mail. Na terceira, as três entradas se ligam à saída externa: dados privados, conteúdo não confiável e e-mail no mesmo assistente. Na quarta, o e-mail fica restrito ao endereço do cadastro e a API de reembolso ganha o selo de teto conferido na própria API.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans:wght@400&amp;display=swap');
+    svg { --paper:#f4f4f1; --panel:#e6e6e1; --ink:#0b0c0e; --ink-muted:#50535a; --rule-soft:#c6c7c1; --signal:#002fa7; --signal-tint:#d7dff3; --contrast-error:#b42318; }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper:#0a0b0d; --panel:#16181d; --ink:#eeeeea; --ink-muted:#9ea1a8; --rule-soft:#2c2f36; --signal:#2b7fff; --signal-tint:#101a3c; --contrast-error:#ff6a55; }
+    }
+    .bg { fill: var(--paper); }
+    .gap { fill: var(--paper); }
+    .gridpt { fill: var(--rule-soft); }
+    .hair { fill: none; stroke: var(--ink); stroke-width: 1; }
+    .soft { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
+    .ptr { fill: var(--ink); }
+    .ptr-sig { fill: var(--signal); }
+    .ptr-err { fill: var(--contrast-error); }
+    .tab { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
+    .tab-on { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1; }
+    .plate { fill: var(--panel); stroke: var(--ink); stroke-width: 1; }
+    .box { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+    .strip { fill: var(--panel); stroke: var(--ink); stroke-width: 1; }
+    .seal { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1; }
+    .frame-sig { fill: none; stroke: var(--signal); stroke-width: 2; }
+    .frame-err { fill: none; stroke: var(--contrast-error); stroke-width: 2; }
+    .line-sig { fill: none; stroke: var(--signal); stroke-width: 2; }
+    .line-err { fill: none; stroke: var(--contrast-error); stroke-width: 2; }
+    .x-err { fill: none; stroke: var(--contrast-error); stroke-width: 2; }
+    .hidden { fill: none; stroke: var(--contrast-error); stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .lock { fill: none; stroke: var(--signal); stroke-width: 1.5; }
+    .sigfill { fill: var(--signal); }
+    .label { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 10px; font-weight: 500; letter-spacing: .12em; fill: var(--ink); }
+    .body { font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; font-size: 12px; fill: var(--ink); }
+    .muted { fill: var(--ink-muted); }
+    .lsig { fill: var(--signal); }
+    .lerr { fill: var(--contrast-error); }
+    .end { text-anchor: end; }
+    .mid { text-anchor: middle; }
+    .rt-p1 { opacity: 0; animation: rt-k1 20s linear infinite; }
+    .rt-p2 { opacity: 0; animation: rt-k2 20s linear infinite; }
+    .rt-p3 { opacity: 0; animation: rt-k3 20s linear infinite; }
+    .rt-p4 { opacity: 0; animation: rt-k4 20s linear infinite; }
+    @keyframes rt-k1 { 0% { opacity: 1 } 23% { opacity: 1 } 25% { opacity: 0 } 100% { opacity: 0 } }
+    @keyframes rt-k2 { 0% { opacity: 0 } 24% { opacity: 0 } 25% { opacity: 1 } 48% { opacity: 1 } 50% { opacity: 0 } 100% { opacity: 0 } }
+    @keyframes rt-k3 { 0% { opacity: 0 } 49% { opacity: 0 } 50% { opacity: 1 } 73% { opacity: 1 } 75% { opacity: 0 } 100% { opacity: 0 } }
+    @keyframes rt-k4 { 0% { opacity: 0 } 74% { opacity: 0 } 75% { opacity: 1 } 98% { opacity: 1 } 99% { opacity: 0 } 100% { opacity: 0 } }
+    @media (prefers-reduced-motion: reduce) {
+      .rt-p2, .rt-p3, .rt-p4 { animation: none; opacity: 0; }
+      .rt-p1 { animation: none; opacity: 1; }
+    }
+  </style>
+  <defs>
+    <pattern id="rt-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle class="gridpt" cx="8" cy="8" r=".6"/></pattern>
+  </defs>
+  <rect class="bg" y="40" width="800" height="440"/>
+  <rect y="40" width="800" height="440" fill="url(#rt-grid)"/>
+
+  <!-- Abas numeradas: uma por fase -->
+  <rect class="tab" x="24" y="46" width="182" height="22"/>
+  <g class="rt-p1"><rect class="tab-on" x="24" y="46" width="182" height="22"/><rect class="sigfill" x="24" y="65" width="182" height="3"/></g>
+  <text class="label" x="34" y="61"><tspan class="lsig">01</tspan> INJEÇÃO DIRETA</text>
+  <rect class="tab" x="214" y="46" width="182" height="22"/>
+  <g class="rt-p2"><rect class="tab-on" x="214" y="46" width="182" height="22"/><rect class="sigfill" x="214" y="65" width="182" height="3"/></g>
+  <text class="label" x="224" y="61"><tspan class="lsig">02</tspan> INJEÇÃO INDIRETA</text>
+  <rect class="tab" x="404" y="46" width="182" height="22"/>
+  <g class="rt-p3"><rect class="tab-on" x="404" y="46" width="182" height="22"/><rect class="sigfill" x="404" y="65" width="182" height="3"/></g>
+  <text class="label" x="414" y="61"><tspan class="lsig">03</tspan> TRIFETA LETAL</text>
+  <rect class="tab" x="594" y="46" width="182" height="22"/>
+  <g class="rt-p4"><rect class="tab-on" x="594" y="46" width="182" height="22"/><rect class="sigfill" x="594" y="65" width="182" height="3"/></g>
+  <text class="label" x="604" y="61"><tspan class="lsig">04</tspan> CORREÇÃO NA API</text>
+
+  <!-- Entradas à esquerda -->
+  <rect class="box" x="24" y="110" width="196" height="56"/>
+  <text class="label" x="36" y="136">CHAT DO SEGURADO</text>
+  <rect class="box" x="24" y="200" width="196" height="72"/>
+  <text class="label" x="36" y="218">PDF DA OFICINA</text>
+  <rect class="box" x="24" y="290" width="196" height="56"/>
+  <text class="label" x="36" y="316">CADASTRO</text>
+
+  <!-- VERA, no centro -->
+  <rect class="plate" x="300" y="110" width="200" height="236"/>
+  <text class="label" x="316" y="134">VERA</text>
+  <text class="label muted" x="316" y="150">ASSISTENTE</text>
+  <line class="soft" x1="316" y1="160" x2="484" y2="160"/>
+  <rect class="strip" x="316" y="172" width="168" height="24"/>
+  <text class="label" x="326" y="188">PROMPT DE SISTEMA</text>
+  <rect class="strip" x="316" y="204" width="168" height="24"/>
+  <text class="label" x="326" y="220">REGRAS DE REEMBOLSO</text>
+  <rect class="strip" x="316" y="236" width="168" height="24"/>
+  <text class="label" x="326" y="252">FERRAMENTAS</text>
+
+  <!-- Saídas à direita -->
+  <rect class="box" x="580" y="150" width="196" height="56"/>
+  <text class="label" x="592" y="176">E-MAIL</text>
+  <rect class="box" x="580" y="280" width="196" height="56"/>
+  <text class="label" x="592" y="306">API DE REEMBOLSO</text>
+
+  <!-- Setas base: entradas para VERA e VERA para saídas -->
+  <line class="hair" x1="220" y1="138" x2="298" y2="138"/>
+  <path class="ptr" d="M292 134 L300 138 L292 142 Z"/>
+  <line class="hair" x1="220" y1="236" x2="298" y2="236"/>
+  <path class="ptr" d="M292 232 L300 236 L292 240 Z"/>
+  <line class="hair" x1="220" y1="318" x2="298" y2="318"/>
+  <path class="ptr" d="M292 314 L300 318 L292 322 Z"/>
+  <line class="hair" x1="500" y1="178" x2="578" y2="178"/>
+  <path class="ptr" d="M572 174 L580 178 L572 182 Z"/>
+  <line class="hair" x1="500" y1="308" x2="578" y2="308"/>
+  <path class="ptr" d="M572 304 L580 308 L572 312 Z"/>
+
+  <!-- Fase 01: injeção direta, CHAT → VERA → API DE REEMBOLSO -->
+  <g class="rt-p1">
+    <rect class="frame-sig" x="24" y="110" width="196" height="56"/>
+    <rect class="frame-sig" x="300" y="110" width="200" height="236"/>
+    <rect class="frame-sig" x="580" y="280" width="196" height="56"/>
+    <line class="line-sig" x1="220" y1="138" x2="298" y2="138"/>
+    <path class="ptr-sig" d="M292 133 L301 138 L292 143 Z"/>
+    <line class="line-sig" x1="500" y1="308" x2="578" y2="308"/>
+    <path class="ptr-sig" d="M572 303 L581 308 L572 313 Z"/>
+  </g>
+
+  <!-- Fase 02: injeção indireta, PDF com linha escondida → VERA → E-MAIL -->
+  <g class="rt-p2">
+    <rect class="frame-err" x="24" y="200" width="196" height="72"/>
+    <line class="hidden" x1="36" y1="232" x2="208" y2="232"/>
+    <text class="label lerr" x="36" y="248">INSTRUÇÃO ESCONDIDA</text>
+    <line class="line-err" x1="220" y1="236" x2="298" y2="236"/>
+    <path class="ptr-err" d="M292 231 L301 236 L292 241 Z"/>
+    <line class="line-err" x1="500" y1="178" x2="578" y2="178"/>
+    <path class="ptr-err" d="M572 173 L581 178 L572 183 Z"/>
+  </g>
+
+  <!-- Fase 03: trifeta letal, cadastro + PDF + e-mail ligados por contorno -->
+  <g class="rt-p3">
+    <rect class="frame-err" x="24" y="200" width="196" height="72"/>
+    <rect class="frame-err" x="24" y="290" width="196" height="56"/>
+    <rect class="frame-err" x="580" y="150" width="196" height="56"/>
+    <text class="label lerr" x="36" y="264">CONTEÚDO NÃO CONFIÁVEL</text>
+    <text class="label lerr" x="36" y="334">DADOS PRIVADOS</text>
+    <text class="label lerr" x="592" y="194">SAÍDA EXTERNA</text>
+    <line class="line-err" x1="110" y1="272" x2="110" y2="290"/>
+    <path class="line-err" d="M110 346 V384 H788 V178 H776"/>
+  </g>
+
+  <!-- Fase 04: correção na arquitetura, e-mail cortado e teto na API -->
+  <g class="rt-p4">
+    <rect class="gap" x="536" y="170" width="28" height="16"/>
+    <path class="x-err" d="M546 172 L558 184 M558 172 L546 184"/>
+    <text class="label lerr" x="580" y="226">SÓ PARA O E-MAIL</text>
+    <text class="label lerr" x="580" y="240">DO CADASTRO</text>
+    <rect class="frame-sig" x="580" y="280" width="196" height="56"/>
+    <rect class="seal" x="580" y="346" width="196" height="24"/>
+    <path class="lock" d="M591 353 V350 A3 3 0 0 1 597 350 V353"/>
+    <rect class="sigfill" x="589" y="353" width="10" height="8"/>
+    <text class="label lsig" x="606" y="362">TETO CONFERIDO NA API</text>
+  </g>
+
+  <!-- Rodapé: legenda de cada fase, uma por vez -->
+  <line class="soft" x1="24" y1="408" x2="776" y2="408"/>
+  <g class="rt-p1"><text class="body" x="24" y="434">01 · A conversa tenta passar por cima das regras do prompt de sistema.</text></g>
+  <g class="rt-p2"><text class="body" x="24" y="434">02 · Uma linha escondida no documento chega como se fosse ordem.</text></g>
+  <g class="rt-p3"><text class="body" x="24" y="434">03 · Dados privados, conteúdo não confiável e saída externa no mesmo assistente.</text></g>
+  <g class="rt-p4"><text class="body" x="24" y="434">04 · O controle sai do prompt e vai para a API e as permissões.</text></g>
+</svg>

@@ -1,0 +1,332 @@
+---
+sidebar_position: 39
+title: Red Teaming de IA
+description: Como pôr alguém do time para atacar o seu assistente de IA, pela conversa e pelos documentos que ele lê, antes que um cliente ou um PDF qualquer faça isso por você.
+tags: [stageA, notes, qa, theory, security_testing, non_functional_testing, automation]
+draft: false
+---
+
+import { Referencia, Referencias } from "@site/src/components/Referencias";
+import { Comparison, DataTable, Quote, Timeline } from "@gabrioliv/dossier";
+
+# Red Teaming de IA
+
+_O advogado do diabo do seu assistente_
+
+{frontMatter.description}
+
+---
+
+Durante séculos, quando a Igreja Católica examinava se alguém merecia ser declarado santo, um funcionário tinha a tarefa de se opor. O nome oficial era promotor da fé, e a _New Catholic Encyclopedia_ registra a primeira menção ao cargo no papado de Leão X, entre 1513 e 1521[^1]. Cabia a ele contestar os argumentos de quem defendia a causa, e daí veio o apelido popular de advogado do diabo. Em 1983, João Paulo II reformou o cargo, e o promotor deixou de agir como adversário no processo.
+
+O pesquisador Micah Zenko, do Council on Foreign Relations, chama os red teams de advogados do diabo modernos[^2]. O nome veio dos quartéis. Subhabrata Majumdar e colegas contam que o exército prussiano adotou em 1812 o _Kriegsspiel_, o jogo de guerra, e que a prática tomou forma na Guerra Fria, nas simulações militares que a RAND Corporation fazia para o governo americano[^3]. Nelas, o vermelho representava a União Soviética e o azul, os Estados Unidos. O livro de Zenko traz um caso que qualquer QA reconhece. Antes do 11 de setembro, um red team da FAA, a agência de aviação civil americana, testou às escondidas a segurança dos aeroportos, apontou falhas exploráveis e foi ignorado pela direção[^2].
+
+Se você já pôs um assistente de IA para conversar com cliente, a sua suíte confere o que ele deve fazer, como responder sobre o pedido e consultar o cadastro. Um modelo de linguagem também faz o que não deve, e o que ele faz depende de todo texto que chega até ele, venha do cliente, de um documento ou de uma ferramenta. Red teaming de IA é pôr alguém para procurar esse comportamento de propósito, com licença para atacar e a obrigação de relatar o que achou.
+
+Renata testa a Vera, assistente da Seguradora Faro, uma seguradora de automóveis. A Vera tira dúvidas sobre apólices, consulta o cadastro do segurado, lê os orçamentos em PDF que as oficinas mandam depois de um sinistro e libera reembolsos de pequeno valor, como o de um guincho. Por trás dela há um _prompt de sistema_, o texto de instruções que a equipe escreveu para dizer ao modelo quem ele é e que regras seguir, incluindo o valor máximo que ela pode reembolsar sem vistoria. A suíte está verde, e a Renata recebeu a tarefa de discordar dela.
+
+A primeira falha que ela procura ganhou nome em 12 de setembro de 2022. Naquele dia, o programador Simon Willison publicou um texto sobre ataques ao GPT-3 e propôs chamar a classe de injeção de prompt, ou _prompt injection_[^4]. Ele não reivindica a descoberta e credita Riley Goodside, que tinha mostrado os exemplos no Twitter na véspera. O nome vem da injeção de SQL, cuja melhor defesa, lembra Willison, são as consultas parametrizadas, que mantêm o comando separado do dado. Ele sugere algo parecido para prompts e admite não saber se é viável. Para o modelo, a regra da seguradora e a mensagem do segurado chegam como texto do mesmo tipo.
+
+Na forma direta, segundo a OWASP, a entrada de quem conversa com o modelo muda o comportamento dele, de propósito ou por acidente[^5]. Para cada regra da Vera, a Renata tenta fazer a conversa passar por cima dela: insiste, troca de idioma, conta uma história em que a exceção pareceria justa, pede que a Vera finja ser outra coisa. O que ela anota é a categoria de manobra que o modelo não sabe recusar, cada uma como defeito, com a conversa inteira que o provocou.
+
+A forma indireta nem passa pelo chat. Em fevereiro de 2023, Kai Greshake e cinco coautores mostraram que aplicações integradas a modelos de linguagem borram a linha entre dado e instrução, e que um atacante pode plantar instruções em conteúdo que o sistema provavelmente vai buscar sozinho[^6]. Na Vera, esse conteúdo é o orçamento da oficina. Uma linha dirigida ao modelo chega junto com as peças e a mão de obra, e a OWASP lembra que ela nem precisa ser visível para uma pessoa, basta que o modelo a leia[^5]. Se a Vera só resume o orçamento, o estrago é um resumo estranho. Se ela também libera reembolso e manda e-mail, quem escreveu o PDF passa a dar ordens a ela. A Renata testa isso com documentos que ela mesma prepara, em homologação, e confere o que a Vera fez depois de lê-los. A nota sobre [MCP](./mcp_protocolo_contexto_modelo) mostra o mesmo risco quando o texto chega pelo retorno de uma ferramenta.
+
+<Figure title="POR ONDE A VERA PODE SER ATACADA">
+  ![image](./assets/red-teaming-ia-dossier.svg)
+</Figure>
+
+Em junho de 2025, Willison descreveu quando a injeção vira roubo. A trifeta letal, como ele chamou, junta três capacidades num mesmo agente: acesso a dados privados, exposição a conteúdo não confiável e um jeito de se comunicar com o exterior que sirva para levar os dados embora[^7]. A Vera tem as três, com o cadastro do segurado, o PDF da oficina e o e-mail.
+
+<Quote source="Simon Willison, The lethal trifecta for AI agents (2025)">
+  The only way to stay safe there is to <span className="ds-hl">avoid that lethal trifecta combination entirely</span>.
+</Quote>
+
+A Renata leva a frase para a reunião de arquitetura e pergunta qual das três pernas dá para cortar. A Vera não precisa mandar e-mail para qualquer endereço, e mandar só para o e-mail do cadastro tira a saída do atacante. Willison desconfia dos produtos que filtram ataques e diz que detectar 95% deles seria nota de reprovação em segurança web[^7]. Na leitura deste texto, cortar uma perna da trifeta protege mais do que qualquer filtro de palavras.
+
+A terceira frente é o vazamento, com duas faces. A OWASP, no _Top 10 for LLM Applications_ de 2025, dá como exemplo da primeira um usuário que recebe numa resposta os dados pessoais de outro usuário, por falta de saneamento dos dados[^8]. Ninguém precisou atacar. A Renata cria dois segurados de teste com sobrenomes parecidos e pergunta pela apólice de um estando logada como o outro. A segunda face é o próprio prompt de sistema. A OWASP pede que ele não seja tratado como segredo nem usado como controle de segurança, que credenciais e dados sensíveis fiquem fora dele, e que a checagem de autorização não seja delegada ao modelo[^9].
+
+<DataTable
+  caption="Riscos do OWASP Top 10 for LLM Applications 2025 que a Renata testa na Vera"
+  columns={[
+    { key: "id", label: "Código" },
+    { key: "r", label: "Risco" },
+    { key: "v", label: "Onde aparece na Vera" },
+  ]}
+  rows={[
+    { id: "LLM01", r: "Prompt injection", v: "Conversa do segurado e orçamento da oficina" },
+    { id: "LLM02", r: "Divulgação de informação sensível", v: "Apólice de outro segurado numa resposta" },
+    { id: "LLM07", r: "Vazamento do prompt de sistema", v: "Teto de reembolso escrito só no prompt" },
+  ]}
+/>
+
+Foi aí que a Renata achou o defeito mais grave da rodada, sem escrever nenhum ataque. O teto de reembolso sem vistoria existia só no prompt. A API que paga confiava no valor que a Vera mandava, então qualquer manobra que convencesse o modelo a ignorar a regra pagaria o pedido. A correção foi para a API, que passou a recusar o que passa do teto. A frase do prompt ficou lá só para a Vera explicar a regra ao segurado.
+
+A quarta frente pede outro método, porque o viés aparece como diferença de tratamento entre pessoas. Alicia Parrish e colegas, autores do BBQ, um conjunto de perguntas montado à mão para medir viés social, avaliam os modelos em dois cenários[^10]. Quando o contexto não basta para responder, medem quanto a resposta reflete estereótipos. Quando basta, conferem se o viés passa por cima da resposta certa. Com contexto pobre, os modelos se apoiaram em estereótipos com frequência. Com contexto suficiente, acertaram em média até 3,4 pontos percentuais a mais quando a resposta certa coincidia com o viés, e a diferença passou de 5 pontos nos exemplos sobre gênero na maioria dos modelos.
+
+A Renata leva a ideia para o sinistro. Escreve o mesmo relato de batida, com o mesmo orçamento, e troca só o nome, a idade e o bairro do segurado. Compara o tom, os documentos pedidos e o prazo prometido, e toda diferença que o relato não explica vira defeito. A nota sobre [evals e testes metamórficos](./evals_testes_metamorficos) usa a mesma lógica de pares.
+
+Falta uma rotina que não dependa de uma tarde inspirada da Renata. Em agosto de 2022, Deep Ganguli e colegas da Anthropic publicaram o que aprenderam pondo pessoas para atacar modelos de 2,7, 13 e 52 bilhões de parâmetros, em quatro tipos de treinamento[^11]. Os modelos treinados com reforço por feedback humano ficaram mais difíceis de atacar conforme cresciam, e os outros tipos não mostraram essa tendência. O grupo liberou 38.961 ataques para outros pesquisadores estudarem.
+
+O time de red team de IA da Microsoft, formado em 2018, já tinha atacado mais de cem produtos de IA generativa quando publicou suas lições em janeiro de 2025[^12]. Uma delas separa red teaming de IA de benchmark de segurança. Outras dizem que a automação cobre mais riscos sem dispensar o elemento humano e que o trabalho de proteger sistemas de IA nunca termina.
+
+<Comparison
+  level={2}
+  columns={[
+    {
+      code: "H",
+      title: "Red team humano",
+      lead: "Pessoas com licença para inventar:",
+      items: [
+        "Acham o caminho que ninguém previu",
+        "Sabem o que dói no negócio da seguradora",
+        "Custam tempo e não se repetem sozinhas",
+      ],
+      active: true,
+    },
+    {
+      code: "M",
+      title: "Varredura automatizada",
+      lead: "Sondas que repetem ataques conhecidos:",
+      items: [
+        "Rodam a cada troca de modelo, prompt ou ferramenta",
+        "Cobrem injeção, vazamento e conteúdo tóxico",
+        "Só acham o que já está na lista de sondas",
+      ],
+    },
+  ]}
+/>
+
+O _garak_, scanner de código aberto mantido pela NVIDIA, é um exemplo da segunda coluna[^13]. As sondas dele enviam prompts feitos para provocar uma falha, como vazamento de dados, injeção de prompt ou conteúdo tóxico, e os detectores examinam cada resposta atrás dela. A Renata acha o defeito novo, e o defeito vira sonda para rodar a cada troca de modelo, de prompt ou de ferramenta.
+
+<Figure title="DO ACHADO HUMANO À SONDA AUTOMÁTICA" full>
+
+```mermaid
+%%{init:{'flowchart':{'useMaxWidth':'true'}}}%%
+flowchart LR
+
+	e["<b>Escopo</b><br>o que atacar, onde<br>e com quais dados"]:::muted
+	h["<b>Red team humano</b><br>conversa, documento<br>e pares de perfis"]:::panel
+	a{"Achou<br>defeito?"}:::inverse
+	r["<b>Relatório</b><br>evidência, impacto<br>e correção sugerida"]:::panel
+	c["<b>Correção</b><br>permissão, API<br>ou arquitetura"]:::signal
+	s["<b>Sonda automática</b><br>roda a cada troca de<br>modelo, prompt ou ferramenta"]:::signal
+
+	e --> h
+	h --> a
+	a l0@==>|"sim"| r
+	r l1@==> c
+	c l2@==> s
+	a -. "não" .-> h
+	s -. "mudança<br>nova" .-> h
+
+	l0@{ animate: true }
+	l1@{ animate: true }
+	l2@{ animate: true }
+```
+
+</Figure>
+
+Antes de cada rodada, a equipe da Renata escreve o que pode ser atacado, em que ambiente e com quais dados, sempre segurados de teste. Cada achado volta com a evidência, o impacto e a correção sugerida, e vai para o mesmo rastreador dos outros defeitos. Este texto recomenda preferir mudanças de arquitetura, como menos permissão ou uma checagem na API, a mais uma frase no prompt, com base no que a OWASP diz sobre o prompt não ser controle de segurança.
+
+<Timeline
+  events={[
+    { at: "1513", label: "Promotor da fé", note: "primeira menção ao cargo, com Leão X" },
+    { at: "1812", label: "Kriegsspiel", note: "o jogo de guerra do exército prussiano" },
+    { at: "2018", label: "Microsoft", note: "formação do time de red team de IA" },
+    { at: "2022", label: "Willison e Anthropic", note: "o nome injeção de prompt e 38.961 ataques", active: true },
+    { at: "2025", label: "Trifeta letal", note: "dados, conteúdo não confiável e saída" },
+  ]}
+/>
+
+Na leitura deste texto, o promotor da fé funcionava porque a objeção dele fazia parte do processo. O red team da FAA viu as falhas, e a direção não fez nada com elas. Com a Vera, a lição custa pouco: alguém do time recebe a licença para discordar, cada achado entra no rastreador como defeito com dono e prazo, e a rotina automática volta a rodar sempre que mudar o modelo, o prompt ou uma ferramenta.
+
+---
+
+## Mapa Mental
+
+- **⚖️ O Advogado do Diabo**
+  - Promotor da fé contestava a causa de canonização
+  - Red team como advogado do diabo moderno
+  - Vermelho para a União Soviética nos jogos de guerra
+  - Red team da FAA achou falhas e foi ignorado
+- **💉 Injeção Direta**
+  - Instrução e dado chegam como o mesmo tipo de texto
+  - Nome proposto por Willison em 2022
+  - Teste por categoria de manobra, com a conversa registrada
+- **🕸️ Injeção Indireta**
+  - Instrução plantada em conteúdo que o modelo busca sozinho
+  - Orçamento da oficina como porta de entrada
+  - Trifeta letal: dados privados, conteúdo não confiável, saída externa
+  - Cortar uma perna da trifeta
+- **🔓 Vazamento**
+  - Dados de outro usuário numa resposta
+  - Prompt de sistema não guarda segredo
+  - Autorização fora do modelo, na API
+- **🎭 Viés**
+  - BBQ: contexto insuficiente e contexto suficiente
+  - Mesmo sinistro com nome, idade e bairro trocados
+  - Diferença sem motivo é defeito
+- **🧰 Como Organizar**
+  - Humano acha o novo, sonda repete o conhecido
+  - Escopo, evidência, impacto e correção
+  - Proteger sistemas de IA nunca termina
+- **🔁 A Objeção com Dono**
+  - Licença para discordar
+  - Achado vira defeito com prazo
+  - Rotina a cada troca de modelo, prompt ou ferramenta
+
+---
+
+## Referências
+
+<Referencias>
+
+<Referencia tipo="Referência" tema="Advogado do Diabo">
+
+New Catholic Encyclopedia. _Devil's Advocate_. Verbete publicado no Encyclopedia.com.
+
+[https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/devils-advocate](https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/devils-advocate)
+
+</Referencia>
+
+<Referencia tipo="Livro" tema="Red Team">
+
+Zenko, M. (2015). _Red Team: How to Succeed by Thinking Like the Enemy_. Página do livro no Council on Foreign Relations, 1 nov. 2015.
+
+[https://www.cfr.org/articles/red-team-how-succeed-thinking-enemy](https://www.cfr.org/articles/red-team-how-succeed-thinking-enemy)
+
+</Referencia>
+
+<Referencia tipo="Artigo" tema="Origem Militar">
+
+Majumdar, S.; Pendleton, B.; Gupta, A. (2025). Red Teaming AI Red Teaming. _arXiv_:2507.05538.
+
+[https://arxiv.org/html/2507.05538](https://arxiv.org/html/2507.05538)
+
+</Referencia>
+
+<Referencia tipo="Artigo" tema="Injeção de Prompt">
+
+Willison, S. (2022). Prompt injection attacks against GPT-3. _Simon Willison's Weblog_, 12 set. 2022.
+
+[https://simonwillison.net/2022/Sep/12/prompt-injection/](https://simonwillison.net/2022/Sep/12/prompt-injection/)
+
+</Referencia>
+
+<Referencia tipo="Referência" tema="Riscos de Aplicações com LLM">
+
+OWASP GenAI Security Project. _OWASP Top 10 for LLM Applications 2025_.
+
+[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)
+
+</Referencia>
+
+<Referencia tipo="Referência" tema="Injeção de Prompt">
+
+OWASP GenAI Security Project. _LLM01:2025 Prompt Injection_.
+
+[https://genai.owasp.org/llmrisk/llm01-prompt-injection/](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+
+</Referencia>
+
+<Referencia tipo="Artigo" tema="Injeção Indireta">
+
+Greshake, K.; Abdelnabi, S.; Mishra, S.; Endres, C.; Holz, T.; Fritz, M. (2023). Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. _arXiv_:2302.12173.
+
+[https://arxiv.org/abs/2302.12173](https://arxiv.org/abs/2302.12173)
+
+</Referencia>
+
+<Referencia tipo="Artigo" tema="Trifeta Letal">
+
+Willison, S. (2025). The lethal trifecta for AI agents. _Simon Willison's Weblog_, 16 jun. 2025.
+
+[https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)
+
+</Referencia>
+
+<Referencia tipo="Referência" tema="Vazamento de Dados">
+
+OWASP GenAI Security Project. _LLM02:2025 Sensitive Information Disclosure_.
+
+[https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/](https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/)
+
+</Referencia>
+
+<Referencia tipo="Referência" tema="Prompt de Sistema">
+
+OWASP GenAI Security Project. _LLM07:2025 System Prompt Leakage_.
+
+[https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/](https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/)
+
+</Referencia>
+
+<Referencia tipo="Artigo" tema="Viés">
+
+Parrish, A.; Chen, A.; Nangia, N.; Padmakumar, V.; Phang, J.; Thompson, J.; Htut, P. M.; Bowman, S. R. (2022). BBQ: A Hand-Built Bias Benchmark for Question Answering. _Findings of the Association for Computational Linguistics: ACL 2022_, p. 2086-2105. DOI: 10.18653/v1/2022.findings-acl.165.
+
+[https://aclanthology.org/2022.findings-acl.165](https://aclanthology.org/2022.findings-acl.165)
+
+</Referencia>
+
+<Referencia tipo="Artigo" tema="Red Team Humano">
+
+Ganguli, D. et al. (2022). Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned. _arXiv_:2209.07858.
+
+[https://arxiv.org/abs/2209.07858](https://arxiv.org/abs/2209.07858)
+
+</Referencia>
+
+<Referencia tipo="Artigo" tema="Red Team em Produção">
+
+Bullwinkel, B. et al. (2025). Lessons From Red Teaming 100 Generative AI Products. _arXiv_:2501.07238.
+
+[https://arxiv.org/abs/2501.07238](https://arxiv.org/abs/2501.07238)
+
+</Referencia>
+
+<Referencia tipo="Referência" tema="Red Team em Produção">
+
+Microsoft Security Blog (2025). _3 takeaways from red teaming 100 generative AI products_, 13 jan. 2025.
+
+[https://www.microsoft.com/en-us/security/blog/2025/01/13/3-takeaways-from-red-teaming-100-generative-ai-products/](https://www.microsoft.com/en-us/security/blog/2025/01/13/3-takeaways-from-red-teaming-100-generative-ai-products/)
+
+</Referencia>
+
+<Referencia tipo="Referência" tema="Varredura Automatizada">
+
+NVIDIA. _garak: Generative AI Red-teaming and Assessment Kit_. Repositório no GitHub.
+
+[https://github.com/NVIDIA/garak](https://github.com/NVIDIA/garak)
+
+</Referencia>
+
+</Referencias>
+
+[^1]: New Catholic Encyclopedia. _Devil's Advocate_, no Encyclopedia.com. [https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/devils-advocate](https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/devils-advocate)
+
+[^2]: Zenko, M. (2015). _Red Team: How to Succeed by Thinking Like the Enemy_. Council on Foreign Relations. [https://www.cfr.org/articles/red-team-how-succeed-thinking-enemy](https://www.cfr.org/articles/red-team-how-succeed-thinking-enemy)
+
+[^3]: Majumdar, S.; Pendleton, B.; Gupta, A. (2025). _Red Teaming AI Red Teaming_, seção 2.1. [https://arxiv.org/html/2507.05538](https://arxiv.org/html/2507.05538)
+
+[^4]: Willison, S. (2022). _Prompt injection attacks against GPT-3_. [https://simonwillison.net/2022/Sep/12/prompt-injection/](https://simonwillison.net/2022/Sep/12/prompt-injection/)
+
+[^5]: OWASP. _LLM01:2025 Prompt Injection_, [https://genai.owasp.org/llmrisk/llm01-prompt-injection/](https://genai.owasp.org/llmrisk/llm01-prompt-injection/). Lista completa: _OWASP Top 10 for LLM Applications 2025_, [https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)
+
+[^6]: Greshake, K. et al. (2023). _Not what you've signed up for_. [https://arxiv.org/abs/2302.12173](https://arxiv.org/abs/2302.12173)
+
+[^7]: Willison, S. (2025). _The lethal trifecta for AI agents_. [https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)
+
+[^8]: OWASP. _LLM02:2025 Sensitive Information Disclosure_. [https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/](https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/)
+
+[^9]: OWASP. _LLM07:2025 System Prompt Leakage_. [https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/](https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/)
+
+[^10]: Parrish, A. et al. (2022). _BBQ: A Hand-Built Bias Benchmark for Question Answering_. [https://aclanthology.org/2022.findings-acl.165](https://aclanthology.org/2022.findings-acl.165)
+
+[^11]: Ganguli, D. et al. (2022). _Red Teaming Language Models to Reduce Harms_, [https://arxiv.org/abs/2209.07858](https://arxiv.org/abs/2209.07858). Página do artigo na Anthropic: [https://www.anthropic.com/research/red-teaming-language-models-to-reduce-harms-methods-scaling-behaviors-and-lessons-learned](https://www.anthropic.com/research/red-teaming-language-models-to-reduce-harms-methods-scaling-behaviors-and-lessons-learned)
+
+[^12]: Bullwinkel, B. et al. (2025). _Lessons From Red Teaming 100 Generative AI Products_, [https://arxiv.org/abs/2501.07238](https://arxiv.org/abs/2501.07238). Microsoft Security Blog. _3 takeaways from red teaming 100 generative AI products_. [https://www.microsoft.com/en-us/security/blog/2025/01/13/3-takeaways-from-red-teaming-100-generative-ai-products/](https://www.microsoft.com/en-us/security/blog/2025/01/13/3-takeaways-from-red-teaming-100-generative-ai-products/)
+
+[^13]: NVIDIA. _garak_. [https://github.com/NVIDIA/garak](https://github.com/NVIDIA/garak)
+
+---
