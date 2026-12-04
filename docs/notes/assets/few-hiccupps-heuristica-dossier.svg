@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 800 360" width="800" height="360" role="img" aria-labelledby="fw-t fw-d">
-  <title id="fw-t">FEW HICCUPPS: onze referências para uma observação — estilo Dossier</title>
-  <desc id="fw-d">As onze letras de FEW HICCUPPS em fila, cada uma marcada como sistema, pessoas ou mundo. Abaixo, o arquivo de extrato exportado e um contador de incoerências. Na fase 01 só o requisito é usado e nada está errado. Na fase 02 acendem History, Product e Explainability e aparecem três incoerências. Na fase 03 acendem Image, Claims, Users' desires e Purpose e o total vai a sete. Na fase 04 acendem Comparable products, Statutes, World e Familiarity e o total chega a onze, enquanto o requisito continua atendido.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 800 400" width="800" height="400" role="img" aria-labelledby="fh-t fh-d">
+  <title id="fh-t">Heurística FEW HICCUPPS: uma tela de rastreio diante de onze referências</title>
+  <desc id="fh-d">Quatro fases sobre a página de rastreio de um pedido numa livraria online. Na primeira, o requisito é a única referência: a página mostra o status atual e o critério de aceite passa, sem nenhuma divergência. Na segunda, as letras History, Product e Explainability comparam a página com o próprio sistema e acham a transportadora sumida, a data em outro formato e um status que volta sem motivo. Na terceira, Image, Claims, User desires e Purpose trazem o que as pessoas dizem e querem: um código de log na tela, a promessa da central de ajuda descumprida e uma previsão que não serve para planejar a entrega. Na quarta, Comparable products, Statutes, World e Familiarity olham para fora: o concorrente mostra a data, o contraste fica abaixo do mínimo das WCAG, novembro tem trinta dias e o horário três horas adiantado lembra um fuso trocado. Um contador soma as divergências nomeadas: zero, três, sete e onze.</desc>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans:wght@400&amp;display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans:wght@400&amp;family=IBM+Plex+Sans+Condensed:wght@600&amp;display=swap');
     svg { --paper:#f4f4f1; --panel:#e6e6e1; --ink:#0b0c0e; --ink-muted:#50535a; --rule-soft:#c6c7c1; --signal:#002fa7; --signal-tint:#d7dff3; --contrast-error:#b42318; }
     @media (prefers-color-scheme: dark) {
       svg { --paper:#0a0b0d; --panel:#16181d; --ink:#eeeeea; --ink-muted:#9ea1a8; --rule-soft:#2c2f36; --signal:#2b7fff; --signal-tint:#101a3c; --contrast-error:#ff6a55; }
@@ -13,210 +13,287 @@
     .soft { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
     .tab { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
     .tab-on { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1; }
-    .cell { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
-    .lit { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1.5; }
-    .file { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
-    .strip { fill: var(--panel); stroke: var(--ink); stroke-width: 1; }
-    .slot { fill: var(--paper); stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 2; }
+    .plate { fill: var(--panel); stroke: var(--ink); stroke-width: 1; }
+    .box { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+    .chip { fill: var(--paper); stroke: var(--rule-soft); stroke-width: 1; }
+    .chip-on { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1; }
+    .key { fill: var(--panel); stroke: var(--ink); stroke-width: 1; }
+    .key-on { fill: var(--signal); }
+    .row-err { fill: none; stroke: var(--contrast-error); stroke-width: 2; }
+    .row-sig { fill: none; stroke: var(--signal); stroke-width: 2; }
+    .link { fill: none; stroke: var(--signal); stroke-width: 1; stroke-dasharray: 4 4; animation: fh-march 1.2s linear infinite; }
+    .cell { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
     .sigfill { fill: var(--signal); }
     .errfill { fill: var(--contrast-error); }
+    .softfill { fill: var(--rule-soft); }
     .label { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 10px; font-weight: 500; letter-spacing: .12em; fill: var(--ink); }
-    .tiny { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 8px; font-weight: 500; letter-spacing: .06em; fill: var(--ink); }
-    .big { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; fill: var(--ink); }
-    .code { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 11px; font-weight: 500; letter-spacing: .02em; fill: var(--ink); }
     .body { font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; font-size: 12px; fill: var(--ink); }
+    .big { font-family: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif; font-size: 26px; font-weight: 600; }
     .muted { fill: var(--ink-muted); }
+    .faint { fill: var(--rule-soft); }
+    .onsig { fill: var(--paper); }
     .lsig { fill: var(--signal); }
     .lerr { fill: var(--contrast-error); }
-    .strong { font-weight: 700; }
-    .end { text-anchor: end; }
     .mid { text-anchor: middle; }
-    @keyframes fw-p0 { 0%, 24% { opacity: 1 } 25%, 100% { opacity: 0 } }
-    @keyframes fw-p1 { 0%, 25% { opacity: 0 } 26%, 49% { opacity: 1 } 50%, 100% { opacity: 0 } }
-    @keyframes fw-p2 { 0%, 50% { opacity: 0 } 51%, 74% { opacity: 1 } 75%, 100% { opacity: 0 } }
-    @keyframes fw-p3 { 0%, 75% { opacity: 0 } 76%, 99% { opacity: 1 } 100% { opacity: 0 } }
-    @keyframes fw-f1 { 0%, 25% { opacity: 0 } 26%, 99% { opacity: 1 } 100% { opacity: 0 } }
-    @keyframes fw-f2 { 0%, 50% { opacity: 0 } 51%, 99% { opacity: 1 } 100% { opacity: 0 } }
-    .fw-p0 { opacity: 0; animation: fw-p0 20s linear infinite; }
-    .fw-p1 { opacity: 0; animation: fw-p1 20s linear infinite; }
-    .fw-p2 { opacity: 0; animation: fw-p2 20s linear infinite; }
-    .fw-p3 { opacity: 0; animation: fw-p3 20s linear infinite; }
-    .fw-f1 { opacity: 0; animation: fw-f1 20s linear infinite; }
-    .fw-f2 { opacity: 0; animation: fw-f2 20s linear infinite; }
+    .end { text-anchor: end; }
+    @keyframes fh-march { to { stroke-dashoffset: -8; } }
+    @keyframes fh-p1 { 0%{opacity:1} 24%{opacity:1} 25%{opacity:0} 100%{opacity:0} }
+    @keyframes fh-p2 { 0%{opacity:0} 25%{opacity:0} 26%{opacity:1} 49%{opacity:1} 50%{opacity:0} 100%{opacity:0} }
+    @keyframes fh-p3 { 0%{opacity:0} 50%{opacity:0} 51%{opacity:1} 74%{opacity:1} 75%{opacity:0} 100%{opacity:0} }
+    @keyframes fh-p4 { 0%{opacity:0} 75%{opacity:0} 76%{opacity:1} 99%{opacity:1} 100%{opacity:0} }
+    @keyframes fh-c2 { 0%{opacity:0} 25%{opacity:0} 26%{opacity:1} 99%{opacity:1} 100%{opacity:0} }
+    @keyframes fh-c3 { 0%{opacity:0} 50%{opacity:0} 51%{opacity:1} 99%{opacity:1} 100%{opacity:0} }
+    @keyframes fh-c4 { 0%{opacity:0} 75%{opacity:0} 76%{opacity:1} 99%{opacity:1} 100%{opacity:0} }
+    .fh-p1{opacity:0;animation:fh-p1 24s linear infinite}
+    .fh-p2{opacity:0;animation:fh-p2 24s linear infinite}
+    .fh-p3{opacity:0;animation:fh-p3 24s linear infinite}
+    .fh-p4{opacity:0;animation:fh-p4 24s linear infinite}
+    .fh-c2{opacity:0;animation:fh-c2 24s linear infinite}
+    .fh-c3{opacity:0;animation:fh-c3 24s linear infinite}
+    .fh-c4{opacity:0;animation:fh-c4 24s linear infinite}
     @media (prefers-reduced-motion: reduce) {
-      .fw-p0, .fw-p1, .fw-p2, .fw-p3, .fw-f1, .fw-f2 { animation: none; }
-      .fw-p0 { opacity: 1; }
+      * { animation: none !important; }
+      .fh-p1 { opacity: 1; }
+      .fh-p2, .fh-p3, .fh-p4, .fh-c2, .fh-c3, .fh-c4 { opacity: 0; }
     }
   </style>
-  <defs>
-    <pattern id="fw-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle class="gridpt" cx="8" cy="8" r=".6"/></pattern>
-  </defs>
-  <rect class="bg" y="40" width="800" height="360"/>
-  <rect y="40" width="800" height="360" fill="url(#fw-grid)"/>
-
-  <!-- Abas: uma família de referências por fase -->
+  <defs><pattern id="fh-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle class="gridpt" cx="8" cy="8" r=".6"/></pattern></defs>
+  <rect class="bg" y="40" width="800" height="400"/>
+  <rect y="40" width="800" height="400" fill="url(#fh-grid)"/>
   <rect class="tab" x="24" y="46" width="182" height="22"/>
-  <g class="fw-p0"><rect class="tab-on" x="24" y="46" width="182" height="22"/><rect class="sigfill" x="24" y="65" width="182" height="3"/></g>
-  <text class="label" x="34" y="61"><tspan class="lsig">01</tspan> SÓ O REQUISITO</text>
+  <g class="fh-p1"><rect class="tab-on" x="24" y="46" width="182" height="22"/><rect class="sigfill" x="24" y="65" width="182" height="3"/></g>
+  <text class="label" x="34" y="61"><tspan class="lsig">01</tspan> O REQUISITO</text>
   <rect class="tab" x="214" y="46" width="182" height="22"/>
-  <g class="fw-p1"><rect class="tab-on" x="214" y="46" width="182" height="22"/><rect class="sigfill" x="214" y="65" width="182" height="3"/></g>
+  <g class="fh-p2"><rect class="tab-on" x="214" y="46" width="182" height="22"/><rect class="sigfill" x="214" y="65" width="182" height="3"/></g>
   <text class="label" x="224" y="61"><tspan class="lsig">02</tspan> O SISTEMA</text>
   <rect class="tab" x="404" y="46" width="182" height="22"/>
-  <g class="fw-p2"><rect class="tab-on" x="404" y="46" width="182" height="22"/><rect class="sigfill" x="404" y="65" width="182" height="3"/></g>
+  <g class="fh-p3"><rect class="tab-on" x="404" y="46" width="182" height="22"/><rect class="sigfill" x="404" y="65" width="182" height="3"/></g>
   <text class="label" x="414" y="61"><tspan class="lsig">03</tspan> AS PESSOAS</text>
   <rect class="tab" x="594" y="46" width="182" height="22"/>
-  <g class="fw-p3"><rect class="tab-on" x="594" y="46" width="182" height="22"/><rect class="sigfill" x="594" y="65" width="182" height="3"/></g>
+  <g class="fh-p4"><rect class="tab-on" x="594" y="46" width="182" height="22"/><rect class="sigfill" x="594" y="65" width="182" height="3"/></g>
   <text class="label" x="604" y="61"><tspan class="lsig">04</tspan> O MUNDO</text>
-
-  <text class="label muted" x="24" y="92">UMA OBSERVAÇÃO, ONZE REFERÊNCIAS</text>
-  <text class="label muted end" x="776" y="92">EXPORTAR EXTRATO · CSV</text>
-
-  <!-- Células das onze letras -->
-  <rect class="cell" x="33" y="104" width="58" height="56"/>
-  <rect class="cell" x="99" y="104" width="58" height="56"/>
-  <rect class="cell" x="165" y="104" width="58" height="56"/>
-  <rect class="cell" x="247" y="104" width="58" height="56"/>
-  <rect class="cell" x="313" y="104" width="58" height="56"/>
-  <rect class="cell" x="379" y="104" width="58" height="56"/>
-  <rect class="cell" x="445" y="104" width="58" height="56"/>
-  <rect class="cell" x="511" y="104" width="58" height="56"/>
-  <rect class="cell" x="577" y="104" width="58" height="56"/>
-  <rect class="cell" x="643" y="104" width="58" height="56"/>
-  <rect class="cell" x="709" y="104" width="58" height="56"/>
-
-  <!-- Sistema: E, H, P(roduct) acendem na fase 02 -->
-  <g class="fw-f1">
-    <rect class="lit" x="99" y="104" width="58" height="56"/><rect class="sigfill" x="99" y="157" width="58" height="3"/>
-    <rect class="lit" x="247" y="104" width="58" height="56"/><rect class="sigfill" x="247" y="157" width="58" height="3"/>
-    <rect class="lit" x="577" y="104" width="58" height="56"/><rect class="sigfill" x="577" y="157" width="58" height="3"/>
+  <rect class="plate" x="290" y="84" width="220" height="270"/>
+  <text class="label" x="300" y="99">RASTREIO · PEDIDO 4821</text>
+  <line class="hair" x1="290" y1="106" x2="510" y2="106"/>
+  <rect class="box" x="300" y="118" width="200" height="38"/>
+  <text class="label muted" x="308" y="132">STATUS</text>
+  <text class="label faint" x="308" y="148">EM TRANSPORTE</text>
+  <rect class="box" x="300" y="164" width="200" height="38"/>
+  <text class="label muted" x="308" y="178">PREVISÃO</text>
+  <text class="label" x="308" y="194">DOM, 31/11</text>
+  <rect class="box" x="300" y="210" width="200" height="38"/>
+  <text class="label muted" x="308" y="224">ATUALIZADO</text>
+  <text class="label" x="308" y="240">11/28 · 18:42</text>
+  <rect class="box" x="300" y="256" width="200" height="38"/>
+  <text class="label muted" x="308" y="270">TRANSPORTADORA</text>
+  <text class="label" x="308" y="286">CARRIER_NOT_FOUND</text>
+  <rect class="box" x="300" y="302" width="200" height="38"/>
+  <text class="label muted" x="308" y="316">ÚLTIMO REGISTRO</text>
+  <text class="label" x="308" y="332">HÁ 2 DIAS</text>
+  <text class="label muted" x="24" y="92">O SISTEMA CONSIGO MESMO</text>
+  <text class="label lsig fh-p2" x="24" y="92">O SISTEMA CONSIGO MESMO</text>
+  <rect class="chip" x="24" y="98" width="230" height="30"/>
+  <rect class="key" x="24" y="98" width="30" height="30"/>
+  <text class="label mid" x="39" y="117">H</text>
+  <text class="label muted" x="64" y="117">HISTORY</text>
+  <g class="fh-c2">
+    <rect class="chip-on" x="24" y="98" width="230" height="30"/>
+    <rect class="key-on" x="24" y="98" width="30" height="30"/>
+    <text class="label onsig mid" x="39" y="117">H</text>
+    <text class="label lsig" x="64" y="110" style="font-size:8px">HISTORY</text>
+    <text class="label lerr" x="64" y="123">TRANSPORTADORA SUMIU</text>
   </g>
-  <!-- Pessoas: I, C(laims), U, P(urpose) acendem na fase 03 -->
-  <g class="fw-f2">
-    <rect class="lit" x="313" y="104" width="58" height="56"/><rect class="sigfill" x="313" y="157" width="58" height="3"/>
-    <rect class="lit" x="445" y="104" width="58" height="56"/><rect class="sigfill" x="445" y="157" width="58" height="3"/>
-    <rect class="lit" x="511" y="104" width="58" height="56"/><rect class="sigfill" x="511" y="157" width="58" height="3"/>
-    <rect class="lit" x="643" y="104" width="58" height="56"/><rect class="sigfill" x="643" y="157" width="58" height="3"/>
+  <line class="link fh-p2" x1="256" y1="113" x2="288" y2="113"/>
+  <rect class="chip" x="24" y="132" width="230" height="30"/>
+  <rect class="key" x="24" y="132" width="30" height="30"/>
+  <text class="label mid" x="39" y="151">P</text>
+  <text class="label muted" x="64" y="151">PRODUCT</text>
+  <g class="fh-c2">
+    <rect class="chip-on" x="24" y="132" width="230" height="30"/>
+    <rect class="key-on" x="24" y="132" width="30" height="30"/>
+    <text class="label onsig mid" x="39" y="151">P</text>
+    <text class="label lsig" x="64" y="144" style="font-size:8px">PRODUCT</text>
+    <text class="label lerr" x="64" y="157">RESUMO 28/11 · AQUI 11/28</text>
   </g>
-  <!-- Mundo: F, W, C(omparable), S acendem na fase 04 -->
-  <g class="fw-p3">
-    <rect class="lit" x="33" y="104" width="58" height="56"/><rect class="sigfill" x="33" y="157" width="58" height="3"/>
-    <rect class="lit" x="165" y="104" width="58" height="56"/><rect class="sigfill" x="165" y="157" width="58" height="3"/>
-    <rect class="lit" x="379" y="104" width="58" height="56"/><rect class="sigfill" x="379" y="157" width="58" height="3"/>
-    <rect class="lit" x="709" y="104" width="58" height="56"/><rect class="sigfill" x="709" y="157" width="58" height="3"/>
+  <line class="link fh-p2" x1="256" y1="147" x2="288" y2="147"/>
+  <rect class="chip" x="24" y="166" width="230" height="30"/>
+  <rect class="key" x="24" y="166" width="30" height="30"/>
+  <text class="label mid" x="39" y="185">E</text>
+  <text class="label muted" x="64" y="185">EXPLAINABILITY</text>
+  <g class="fh-c2">
+    <rect class="chip-on" x="24" y="166" width="230" height="30"/>
+    <rect class="key-on" x="24" y="166" width="30" height="30"/>
+    <text class="label onsig mid" x="39" y="185">E</text>
+    <text class="label lsig" x="64" y="178" style="font-size:8px">EXPLAINABILITY</text>
+    <text class="label lerr" x="64" y="191">STATUS VOLTA SEM MOTIVO</text>
   </g>
-
-  <text class="big mid" x="62" y="135">F</text>
-  <text class="big mid" x="128" y="135">E</text>
-  <text class="big mid" x="194" y="135">W</text>
-  <text class="big mid" x="276" y="135">H</text>
-  <text class="big mid" x="342" y="135">I</text>
-  <text class="big mid" x="408" y="135">C</text>
-  <text class="big mid" x="474" y="135">C</text>
-  <text class="big mid" x="540" y="135">U</text>
-  <text class="big mid" x="606" y="135">P</text>
-  <text class="big mid" x="672" y="135">P</text>
-  <text class="big mid" x="738" y="135">S</text>
-  <text class="tiny mid" x="62" y="151">FAMILIAR</text>
-  <text class="tiny mid" x="128" y="151">EXPLAIN</text>
-  <text class="tiny mid" x="194" y="151">WORLD</text>
-  <text class="tiny mid" x="276" y="151">HISTORY</text>
-  <text class="tiny mid" x="342" y="151">IMAGE</text>
-  <text class="tiny mid" x="408" y="151">COMPAR.</text>
-  <text class="tiny mid" x="474" y="151">CLAIMS</text>
-  <text class="tiny mid" x="540" y="151">USERS</text>
-  <text class="tiny mid" x="606" y="151">PRODUCT</text>
-  <text class="tiny mid" x="672" y="151">PURPOSE</text>
-  <text class="tiny mid" x="738" y="151">STATUTES</text>
-  <text class="tiny muted mid" x="62" y="176">MUNDO</text>
-  <text class="tiny muted mid" x="128" y="176">SISTEMA</text>
-  <text class="tiny muted mid" x="194" y="176">MUNDO</text>
-  <text class="tiny muted mid" x="276" y="176">SISTEMA</text>
-  <text class="tiny muted mid" x="342" y="176">PESSOAS</text>
-  <text class="tiny muted mid" x="408" y="176">MUNDO</text>
-  <text class="tiny muted mid" x="474" y="176">PESSOAS</text>
-  <text class="tiny muted mid" x="540" y="176">PESSOAS</text>
-  <text class="tiny muted mid" x="606" y="176">SISTEMA</text>
-  <text class="tiny muted mid" x="672" y="176">PESSOAS</text>
-  <text class="tiny muted mid" x="738" y="176">MUNDO</text>
-
-  <line class="soft" x1="24" y1="190" x2="776" y2="190"/>
-
-  <!-- O arquivo exportado -->
-  <rect class="file" x="24" y="202" width="416" height="100"/>
-  <rect class="strip" x="24" y="202" width="416" height="20"/>
-  <text class="label" x="34" y="216">EXPORT_FINAL_V2.CSV</text>
-  <text class="code" x="40" y="240">data,<tspan class="lerr strong">descriÃ§Ã£o</tspan>,valor</text>
-  <text class="code" x="40" y="258">01/03/2026,SALDO ANTERIOR,1234.56</text>
-  <text class="code" x="40" y="276">02/03/2026,MERCADO, CENTRO,-87.90</text>
-  <text class="code" x="40" y="294">31/04/2026,PIX AGENDADO,-150.00</text>
-  <!-- Marcas de incoerência nas linhas -->
-  <g class="fw-f1"><rect class="errfill" x="30" y="248" width="3" height="13"/></g>
-  <g class="fw-f2"><rect class="errfill" x="24" y="219" width="416" height="3"/></g>
-  <g class="fw-p3">
-    <rect class="errfill" x="30" y="230" width="3" height="13"/>
-    <rect class="errfill" x="30" y="266" width="3" height="13"/>
-    <rect class="errfill" x="30" y="284" width="3" height="13"/>
+  <line class="link fh-p2" x1="256" y1="181" x2="288" y2="181"/>
+  <text class="label muted" x="24" y="216">AS PESSOAS</text>
+  <text class="label lsig fh-p3" x="24" y="216">AS PESSOAS</text>
+  <rect class="chip" x="24" y="222" width="230" height="30"/>
+  <rect class="key" x="24" y="222" width="30" height="30"/>
+  <text class="label mid" x="39" y="241">I</text>
+  <text class="label muted" x="64" y="241">IMAGE</text>
+  <g class="fh-c3">
+    <rect class="chip-on" x="24" y="222" width="230" height="30"/>
+    <rect class="key-on" x="24" y="222" width="30" height="30"/>
+    <text class="label onsig mid" x="39" y="241">I</text>
+    <text class="label lsig" x="64" y="234" style="font-size:8px">IMAGE</text>
+    <text class="label lerr" x="64" y="247">LOG NA TELA DO CLIENTE</text>
   </g>
-
-  <!-- Contador de incoerências -->
-  <text class="label muted" x="470" y="214">INCOERÊNCIAS ACHADAS</text>
-  <text class="label muted end" x="776" y="214">EXEMPLO DO TEXTO</text>
-  <rect class="slot" x="470" y="226" width="20" height="20"/>
-  <rect class="slot" x="496" y="226" width="20" height="20"/>
-  <rect class="slot" x="522" y="226" width="20" height="20"/>
-  <rect class="slot" x="548" y="226" width="20" height="20"/>
-  <rect class="slot" x="574" y="226" width="20" height="20"/>
-  <rect class="slot" x="600" y="226" width="20" height="20"/>
-  <rect class="slot" x="626" y="226" width="20" height="20"/>
-  <rect class="slot" x="652" y="226" width="20" height="20"/>
-  <rect class="slot" x="678" y="226" width="20" height="20"/>
-  <rect class="slot" x="704" y="226" width="20" height="20"/>
-  <rect class="slot" x="730" y="226" width="20" height="20"/>
-  <g class="fw-f1">
-    <rect class="sigfill" x="470" y="226" width="20" height="20"/>
-    <rect class="sigfill" x="496" y="226" width="20" height="20"/>
-    <rect class="sigfill" x="522" y="226" width="20" height="20"/>
+  <line class="link fh-p3" x1="256" y1="237" x2="288" y2="237"/>
+  <rect class="chip" x="24" y="256" width="230" height="30"/>
+  <rect class="key" x="24" y="256" width="30" height="30"/>
+  <text class="label mid" x="39" y="275">C</text>
+  <text class="label muted" x="64" y="275">CLAIMS</text>
+  <g class="fh-c3">
+    <rect class="chip-on" x="24" y="256" width="230" height="30"/>
+    <rect class="key-on" x="24" y="256" width="30" height="30"/>
+    <text class="label onsig mid" x="39" y="275">C</text>
+    <text class="label lsig" x="64" y="268" style="font-size:8px">CLAIMS</text>
+    <text class="label lerr" x="64" y="281">AJUDA: ATUALIZA A CADA 1H</text>
   </g>
-  <g class="fw-f2">
-    <rect class="sigfill" x="548" y="226" width="20" height="20"/>
-    <rect class="sigfill" x="574" y="226" width="20" height="20"/>
-    <rect class="sigfill" x="600" y="226" width="20" height="20"/>
-    <rect class="sigfill" x="626" y="226" width="20" height="20"/>
+  <line class="link fh-p3" x1="256" y1="271" x2="288" y2="271"/>
+  <rect class="chip" x="24" y="290" width="230" height="30"/>
+  <rect class="key" x="24" y="290" width="30" height="30"/>
+  <text class="label mid" x="39" y="309">U</text>
+  <text class="label muted" x="64" y="309">USER DESIRES</text>
+  <g class="fh-c3">
+    <rect class="chip-on" x="24" y="290" width="230" height="30"/>
+    <rect class="key-on" x="24" y="290" width="30" height="30"/>
+    <text class="label onsig mid" x="39" y="309">U</text>
+    <text class="label lsig" x="64" y="302" style="font-size:8px">USER DESIRES</text>
+    <text class="label lerr" x="64" y="315">QUANDO O PACOTE CHEGA?</text>
   </g>
-  <g class="fw-p3">
-    <rect class="sigfill" x="652" y="226" width="20" height="20"/>
-    <rect class="sigfill" x="678" y="226" width="20" height="20"/>
-    <rect class="sigfill" x="704" y="226" width="20" height="20"/>
-    <rect class="sigfill" x="730" y="226" width="20" height="20"/>
+  <line class="link fh-p3" x1="256" y1="305" x2="288" y2="305"/>
+  <rect class="chip" x="24" y="324" width="230" height="30"/>
+  <rect class="key" x="24" y="324" width="30" height="30"/>
+  <text class="label mid" x="39" y="343">P</text>
+  <text class="label muted" x="64" y="343">PURPOSE</text>
+  <g class="fh-c3">
+    <rect class="chip-on" x="24" y="324" width="230" height="30"/>
+    <rect class="key-on" x="24" y="324" width="30" height="30"/>
+    <text class="label onsig mid" x="39" y="343">P</text>
+    <text class="label lsig" x="64" y="336" style="font-size:8px">PURPOSE</text>
+    <text class="label lerr" x="64" y="349">ESTAR EM CASA E RECEBER</text>
   </g>
-  <text class="big fw-p0" x="470" y="290">00 / 11</text>
-  <text class="big lsig fw-p1" x="470" y="290">03 / 11</text>
-  <text class="big lsig fw-p2" x="470" y="290">07 / 11</text>
-  <text class="big lerr fw-p3" x="470" y="290">11 / 11</text>
-  <text class="label muted end" x="776" y="276">REQUISITO</text>
-  <text class="label lsig end" x="776" y="292">ATENDIDO</text>
-
-  <line class="soft" x1="24" y1="316" x2="776" y2="316"/>
-
-  <!-- Legenda de cada fase -->
-  <g class="fw-p0">
-  <text class="label lsig" x="24" y="336">FASE 01 · SÓ O REQUISITO</text>
-  <text class="body" x="24" y="356">A história diz uma frase: o cliente exporta o extrato do período em CSV. O arquivo baixa e o critério de aceite passa.</text>
-  <text class="body" x="24" y="374">Contra essa frase nada está errado, porque ela é a única referência em uso.</text>
+  <line class="link fh-p3" x1="256" y1="339" x2="288" y2="339"/>
+  <text class="label muted" x="546" y="92">O MUNDO LÁ FORA</text>
+  <text class="label lsig fh-p4" x="546" y="92">O MUNDO LÁ FORA</text>
+  <rect class="chip" x="546" y="98" width="230" height="30"/>
+  <rect class="key" x="546" y="98" width="30" height="30"/>
+  <text class="label mid" x="561" y="117">C</text>
+  <text class="label muted" x="586" y="117">COMPARABLE PRODUCTS</text>
+  <g class="fh-c4">
+    <rect class="chip-on" x="546" y="98" width="230" height="30"/>
+    <rect class="key-on" x="546" y="98" width="30" height="30"/>
+    <text class="label onsig mid" x="561" y="117">C</text>
+    <text class="label lsig" x="586" y="110" style="font-size:8px">COMPARABLE PRODUCTS</text>
+    <text class="label lerr" x="586" y="123">CONCORRENTE MOSTRA A DATA</text>
   </g>
-  <g class="fw-p1">
-  <text class="label lsig" x="24" y="336">FASE 02 · O SISTEMA CONTRA SI MESMO</text>
-  <text class="body" x="24" y="356">History: a versão anterior ordenava da transação mais recente para a mais antiga. Product: a tela mostra R$ 1.234,56.</text>
-  <text class="body" x="24" y="374">Explainability: o saldo final não bate com a soma das linhas, e ninguém do time sabe dizer por quê.</text>
+  <line class="link fh-p4" x1="512" y1="113" x2="544" y2="113"/>
+  <rect class="chip" x="546" y="132" width="230" height="30"/>
+  <rect class="key" x="546" y="132" width="30" height="30"/>
+  <text class="label mid" x="561" y="151">S</text>
+  <text class="label muted" x="586" y="151">STATUTES</text>
+  <g class="fh-c4">
+    <rect class="chip-on" x="546" y="132" width="230" height="30"/>
+    <rect class="key-on" x="546" y="132" width="30" height="30"/>
+    <text class="label onsig mid" x="561" y="151">S</text>
+    <text class="label lsig" x="586" y="144" style="font-size:8px">STATUTES</text>
+    <text class="label lerr" x="586" y="157">CONTRASTE &lt; 4,5:1 (WCAG)</text>
   </g>
-  <g class="fw-p2">
-  <text class="label lsig" x="24" y="336">FASE 03 · O QUE AS PESSOAS DIZEM E QUEREM</text>
-  <text class="body" x="24" y="356">Image: export_final_v2.csv parece improviso. Claims: a ajuda promete doze meses e o app aceita noventa dias.</text>
-  <text class="body" x="24" y="374">Users' desires e Purpose: quem exporta quer abrir na planilha, conferir gastos e declarar imposto.</text>
+  <line class="link fh-p4" x1="512" y1="147" x2="544" y2="147"/>
+  <rect class="chip" x="546" y="166" width="230" height="30"/>
+  <rect class="key" x="546" y="166" width="30" height="30"/>
+  <text class="label mid" x="561" y="185">W</text>
+  <text class="label muted" x="586" y="185">WORLD</text>
+  <g class="fh-c4">
+    <rect class="chip-on" x="546" y="166" width="230" height="30"/>
+    <rect class="key-on" x="546" y="166" width="30" height="30"/>
+    <text class="label onsig mid" x="561" y="185">W</text>
+    <text class="label lsig" x="586" y="178" style="font-size:8px">WORLD</text>
+    <text class="label lerr" x="586" y="191">NOVEMBRO TEM 30 DIAS</text>
   </g>
-  <g class="fw-p3">
-  <text class="label lerr" x="24" y="336">FASE 04 · O MUNDO LÁ FORA</text>
-  <text class="body" x="24" y="356">Comparable: outro banco exporta e a planilha abre certo. Statutes: a RFC 4180 pede aspas no campo com vírgula.</text>
-  <text class="body" x="24" y="374">World: abril não tem dia 31. Familiarity: <tspan class="lerr strong">descriÃ§Ã£o</tspan> é o velho defeito de codificação de caracteres.</text>
+  <line class="link fh-p4" x1="512" y1="181" x2="544" y2="181"/>
+  <rect class="chip" x="546" y="200" width="230" height="30"/>
+  <rect class="key" x="546" y="200" width="30" height="30"/>
+  <text class="label mid" x="561" y="219">F</text>
+  <text class="label muted" x="586" y="219">FAMILIARITY</text>
+  <g class="fh-c4">
+    <rect class="chip-on" x="546" y="200" width="230" height="30"/>
+    <rect class="key-on" x="546" y="200" width="30" height="30"/>
+    <text class="label onsig mid" x="561" y="219">F</text>
+    <text class="label lsig" x="586" y="212" style="font-size:8px">FAMILIARITY</text>
+    <text class="label lerr" x="586" y="225">+3 H: FUSO TROCADO</text>
   </g>
+  <line class="link fh-p4" x1="512" y1="215" x2="544" y2="215"/>
+  <text class="label muted" x="546" y="248">A ÚNICA TESTEMUNHA</text>
+  <text class="label lsig fh-p1" x="546" y="248">A ÚNICA TESTEMUNHA</text>
+  <rect class="box" x="546" y="256" width="230" height="98"/>
+  <text class="label" x="556" y="274">REQUISITO</text>
+  <line class="soft" x1="546" y1="282" x2="776" y2="282"/>
+  <text class="body" x="556" y="302">O cliente acompanha o pedido</text>
+  <text class="body" x="556" y="318">numa página que mostra o status.</text>
+  <rect class="sigfill" x="556" y="333" width="8" height="8"/>
+  <text class="label lsig" x="572" y="341">CRITÉRIO DE ACEITE: PASSA</text>
+  <rect class="row-sig fh-p1" x="297" y="115" width="206" height="44"/>
+  <rect class="row-err fh-p2" x="297" y="115" width="206" height="44"/>
+  <rect class="row-err fh-p2" x="297" y="207" width="206" height="44"/>
+  <rect class="row-err fh-p2" x="297" y="253" width="206" height="44"/>
+  <rect class="row-err fh-p3" x="297" y="161" width="206" height="44"/>
+  <rect class="row-err fh-p3" x="297" y="253" width="206" height="44"/>
+  <rect class="row-err fh-p3" x="297" y="299" width="206" height="44"/>
+  <rect class="row-err fh-p4" x="297" y="115" width="206" height="44"/>
+  <rect class="row-err fh-p4" x="297" y="161" width="206" height="44"/>
+  <rect class="row-err fh-p4" x="297" y="207" width="206" height="44"/>
+  <rect class="row-err fh-p4" x="297" y="253" width="206" height="44"/>
+  <line class="soft" x1="24" y1="372" x2="776" y2="372"/>
+  <g class="fh-p1">
+    <text class="label lsig" x="24" y="392">FASE 01 · O REQUISITO SOZINHO</text>
+    <text class="body" x="24" y="412">A página mostra o status atual, e o critério de aceite passa.</text>
+    <text class="body" x="24" y="430">Com o requisito como única testemunha, nada parece errado.</text>
+  </g>
+  <g class="fh-p2">
+    <text class="label lsig" x="24" y="392">FASE 02 · O SISTEMA CONSIGO MESMO</text>
+    <text class="body" x="24" y="412">History, Product e Explainability comparam a página com o resto do sistema.</text>
+    <text class="body" x="24" y="430">Transportadora sumida, data em outro formato, status que volta sem motivo.</text>
+  </g>
+  <g class="fh-p3">
+    <text class="label lsig" x="24" y="392">FASE 03 · AS PESSOAS</text>
+    <text class="body" x="24" y="412">Image, Claims, User desires e Purpose trazem o que se diz e se quer do produto.</text>
+    <text class="body" x="24" y="430">Log na tela, promessa da ajuda descumprida, previsão que não ajuda a receber.</text>
+  </g>
+  <g class="fh-p4">
+    <text class="label lsig" x="24" y="392">FASE 04 · O MUNDO LÁ FORA</text>
+    <text class="body" x="24" y="412">Comparable products, Statutes, World e Familiarity olham para fora do sistema.</text>
+    <text class="body" x="24" y="430">O concorrente, as WCAG, o calendário e o padrão conhecido do fuso trocado.</text>
+  </g>
+  <text class="label" x="546" y="392">DIVERGÊNCIAS NOMEADAS</text>
+  <rect class="cell" x="546" y="406" width="16" height="16"/>
+  <rect class="errfill fh-c2" x="548" y="408" width="12" height="12"/>
+  <rect class="cell" x="566" y="406" width="16" height="16"/>
+  <rect class="errfill fh-c2" x="568" y="408" width="12" height="12"/>
+  <rect class="cell" x="586" y="406" width="16" height="16"/>
+  <rect class="errfill fh-c2" x="588" y="408" width="12" height="12"/>
+  <rect class="cell" x="606" y="406" width="16" height="16"/>
+  <rect class="errfill fh-c3" x="608" y="408" width="12" height="12"/>
+  <rect class="cell" x="626" y="406" width="16" height="16"/>
+  <rect class="errfill fh-c3" x="628" y="408" width="12" height="12"/>
+  <rect class="cell" x="646" y="406" width="16" height="16"/>
+  <rect class="errfill fh-c3" x="648" y="408" width="12" height="12"/>
+  <rect class="cell" x="666" y="406" width="16" height="16"/>
+  <rect class="errfill fh-c3" x="668" y="408" width="12" height="12"/>
+  <rect class="cell" x="686" y="406" width="16" height="16"/>
+  <rect class="errfill fh-c4" x="688" y="408" width="12" height="12"/>
+  <rect class="cell" x="706" y="406" width="16" height="16"/>
+  <rect class="errfill fh-c4" x="708" y="408" width="12" height="12"/>
+  <rect class="cell" x="726" y="406" width="16" height="16"/>
+  <rect class="errfill fh-c4" x="728" y="408" width="12" height="12"/>
+  <rect class="cell" x="746" y="406" width="16" height="16"/>
+  <rect class="errfill fh-c4" x="748" y="408" width="12" height="12"/>
+  <text class="big muted fh-p1" x="776" y="398" style="text-anchor:end">0</text>
+  <text class="big lerr fh-p2" x="776" y="398" style="text-anchor:end">3</text>
+  <text class="big lerr fh-p3" x="776" y="398" style="text-anchor:end">7</text>
+  <text class="big lerr fh-p4" x="776" y="398" style="text-anchor:end">11</text>
 </svg>
