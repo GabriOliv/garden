@@ -1,0 +1,248 @@
+---
+sidebar_position: 38
+title: Evals e Testes Metamórficos
+description: Como testar um assistente que nunca responde igual duas vezes, quando ninguém tem a resposta certa para comparar e a pergunta passa a ser se ele concorda consigo mesmo.
+tags: [stageA, notes, qa, theory, test_cases, quality_metrics, automation]
+draft: false
+---
+
+import { Referencia, Referencias } from "@site/src/components/Referencias";
+import { Comparison, DataTable, Quote, Timeline } from "@gabrioliv/dossier";
+
+# Evals e Testes Metamórficos
+
+_Como conferir uma resposta quando não existe gabarito_
+
+{frontMatter.description}
+
+---
+
+Num grande concurso de vinhos dos Estados Unidos, entre 2005 e 2008, cada mesa de quatro jurados recebia uma rodada de trinta vinhos. Três taças dessa rodada tinham saído da mesma garrafa. Robert Hodgson, professor emérito de oceanografia da Humboldt State University, analisou as notas desses jurados, entre 65 e 70 por ano[^1]. Só cerca de 10% deram às três taças notas dentro da mesma faixa de medalha. Outros 10% chegaram a dar ao mesmo vinho notas que iam do bronze ao ouro. Hodgson mediu a coerência dos jurados sem saber quanto aquele vinho merecia, porque três taças da mesma garrafa deviam receber a mesma nota.
+
+Se você escreve código com um LLM por trás, já esteve no lugar de Hodgson, julgando uma saída sem saber qual era a certa. Você faz a mesma pergunta duas vezes e recebe duas respostas boas, com palavras diferentes. O teste que você sabe escrever, aquele que compara a saída com um texto fixo, fica vermelho na segunda rodada sem que o sistema tenha errado nada. Esse alarme falso corrói a confiança na suíte, como mostra a nota sobre [flakiness](./flakiness_efeito_nocebo). E a variação vem do próprio modelo, que nem com temperatura zero repete a resposta, como conta a nota sobre [IA agêntica nos testes](./ia_agentica_testes).
+
+Lívia testa o assistente de atendimento de uma operadora de internet por fibra. Um cliente pergunta quanto paga de multa se cancelar o plano hoje, com quatro meses de fidelidade pela frente. O assistente responde que a multa fica em 240 reais. Na rodada seguinte, diz que o cancelamento sai por 240 reais de multa. As duas respostas estão certas. Numa terceira, com a mesma cortesia, diz que a multa é de 180 reais, e essa está errada. Comparar texto com texto reprova as três pelo mesmo motivo, porque nenhuma é igual à frase guardada no teste.
+
+Falta à Lívia o que a área de teste chama de oráculo, o mecanismo que diz se uma saída está correta. Em 1982, Elaine Weyuker chamou de não testável o programa em que esse oráculo não existe ou em que conferir a saída tomaria um tempo extraordinário[^2]. A nota sobre a [heurística FEW HICCUPPS](./few_hiccupps_heuristica) conta essa história com mais calma. Com um LLM, a resposta certa existe, só que cabe em dezenas de frases, e nenhuma lista de frases aceitas dá conta de todas.
+
+Em 1998, T. Y. Chen, S. C. Cheung e S. M. Yiu publicaram um relatório técnico no departamento de ciência da computação da Universidade de Ciência e Tecnologia de Hong Kong com outra proposta[^3]. Quando uma saída sozinha não pode ser conferida, a relação entre duas saídas pode. A técnica parte de casos de teste que já passaram e usa cada um para gerar casos novos, atrás dos defeitos que esses casos bem-sucedidos deixaram escondidos. Ela funciona sem oráculo, e o título do relatório lhe deu o nome de teste metamórfico.
+
+<Timeline
+  events={[
+    { at: "1982", label: "Weyuker", note: "programa sem oráculo é não testável" },
+    { at: "1998", label: "Chen, Cheung e Yiu", note: "conferir a relação entre saídas", active: true },
+    { at: "2016", label: "Segura e colegas", note: "revisão da área e o exemplo do seno" },
+    { at: "2020", label: "CheckList", note: "testes de invariância em modelos de linguagem" },
+    { at: "2023", label: "Zheng e colegas", note: "o LLM como juiz, medido contra pessoas" },
+  ]}
+/>
+
+O exemplo que virou padrão é o seno, e Sergio Segura e colegas abrem com ele a revisão da área que publicaram em 2016[^4]. Quanto vale `sin(12)`? Você não sabe de cabeça, mas sabe que o seno de x é igual ao seno de pi menos x. Então calcula `sin(12)` e `sin(pi - 12)` e compara. Se os dois diferirem, há um defeito, e você o achou sem conhecer nenhum dos dois valores. Os autores chamam essa regra de relação metamórfica. Ela tem duas partes: uma transformação na entrada, que gera casos novos a partir de dados de teste existentes, e uma relação entre as saídas, que compara o que o programa devolveu para o par. A nota sobre [testes baseados em propriedades](./testes_baseados_propriedades) mostra a mesma família de ideias em funções puras.
+
+<Quote source="Segura, Fraser, Sánchez e Ruiz-Cortés, A Survey on Metamorphic Testing (2016)">
+  Metamorphic testing provides an alternative, where correctness is not determined by checking an individual concrete output, but by <span className="ds-hl">applying a transformation to a test input and observing how the program output "morphs" into a different one</span> as a result.
+</Quote>
+
+Lívia não sabe se 240 reais é o valor certo para cada cliente. Sabe que ele não muda com o jeito de perguntar. Então escreve relações para o assistente. Reformular a pergunta não muda a multa. Começar a mensagem com "estou irritado" também não. Trocar o nome de quem pergunta, menos ainda. Ela pega conversas reais que o atendimento já revisou, gera as três variantes de cada uma, extrai o valor da resposta com uma expressão regular e confere se os quatro números batem. Na variante com outro nome, o assistente responde 180 reais. O teste aponta a contradição sem saber qual dos dois valores está certo.
+
+<Figure title="A MESMA PERGUNTA, TRÊS JEITOS">
+  ![image](./assets/evals-testes-metamorficos-dossier.svg)
+</Figure>
+
+Em 2020, Marco Tulio Ribeiro e colegas levaram a ideia para modelos de linguagem no CheckList[^5]. Um dos tipos de teste do método, o de invariância, é inspirado nos testes metamórficos, e o artigo cita a revisão de Segura para isso. Ele aplica à entrada mudanças que preservam o rótulo, como trocar o nome de um lugar ou inserir um erro de digitação, e espera que a previsão do modelo continue a mesma. Outro tipo, o de expectativa direcional, espera que a saída mude num sentido conhecido. Para Lívia, seria perguntar com dois meses de fidelidade pela frente em vez de quatro e esperar uma multa menor, se for essa a regra do contrato. Os autores passaram o CheckList pelos modelos comerciais de análise de sentimento da Microsoft, do Google e da Amazon e acharam falhas graves em modelos comerciais e de pesquisa.
+
+Os testes metamórficos medem o quanto o sistema se contradiz. Para medir o quanto ele acerta, entra o eval, uma avaliação sistemática sobre um conjunto fixo de casos. O guia de introdução ao OpenAI Evals resume a receita em duas peças: um dataset e uma classe de avaliação, descrita num arquivo YAML[^6]. O dataset fica em JSONL, uma linha por caso, com a entrada e a resposta ideal. A classe diz como comparar. Pode ser uma função determinística, que confere se a saída é igual à ideal, se a contém ou se se parece com ela. Pode ser também outro modelo, que lê a saída e a compara com a ideal.
+
+Com o eval montado, Lívia ganha uma régua que atravessa versões. Antes de trocar o prompt ou o modelo, roda o conjunto e anota o resultado. Depois da troca, roda de novo. Se a nota caiu, ela sabe onde olhar. Se subiu, tem algo mais firme que a impressão de que as respostas melhoraram.
+
+<DataTable
+  caption="Quem dá a nota num eval"
+  columns={[
+    { key: "t", label: "Avaliador" },
+    { key: "o", label: "O que confere" },
+    { key: "l", label: "Onde tropeça" },
+  ]}
+  rows={[
+    { t: "Função determinística", o: "Saída igual à ideal, saída que contém a ideal ou parecida com ela", l: "Resposta certa com outras palavras pode reprovar" },
+    { t: "Modelo como juiz", o: "Outro modelo compara a saída com a ideal", l: "Tem taxa de erro e vieses de posição, tamanho e autopreferência" },
+    { t: "Pessoa", o: "Alguém lê a resposta e dá a nota", l: "É a referência para validar o juiz antes de rodar em escala" },
+  ]}
+/>
+
+O modelo como juiz, o _LLM-as-a-judge_, é a opção mais tentadora, porque lê texto livre e roda em escala. Em 2023, Lianmin Zheng e colegas compararam esse juiz com pessoas[^7]. O GPT-4 concordou com as preferências humanas em mais de 80% dos casos, o mesmo nível de concordância que existe entre duas pessoas. O mesmo trabalho lista os vícios do juiz. Ele tende a favorecer a resposta numa certa posição, a mais longa mesmo quando ela não traz nada novo e a que ele próprio gerou. O teste de posição repete as taças de Hodgson. Os autores mostraram ao juiz o mesmo par de respostas duas vezes, com a ordem trocada, e o GPT-4 manteve o veredito em 65% dos casos. A correção que eles propõem é uma relação metamórfica: chamar o juiz nas duas ordens e só declarar vencedora a resposta preferida em ambas. O guia da OpenAI acrescenta que a avaliação por modelo tem taxa de erro e deve ser validada contra avaliação humana antes de rodar em escala[^6].
+
+O eval só cobre o que alguém pensou em colocar no dataset, e um dataset parado envelhece enquanto os clientes inventam perguntas novas. Na leitura deste texto, quando a nota do eval vira meta do time, ela passa a medir o esforço de agradar o eval, o mecanismo que a nota sobre o [efeito cobra e a lei de Goodhart](./efeito_cobra_lei_goodhart) descreve. O teste metamórfico dispensa gabarito, mas uma relação só aponta contradição. Um assistente que respondesse 240 reais para qualquer pergunta passaria em todas as relações de Lívia, inclusive diante do cliente que não deve multa nenhuma. E escolher boas relações exige conhecer o domínio. É Lívia quem sabe que a multa não depende do nome de quem pergunta.
+
+<Comparison
+  level={2}
+  columns={[
+    {
+      code: "E",
+      title: "Evals",
+      lead: "Medem o quanto o sistema acerta:",
+      items: [
+        "Nota comparável entre versões do sistema",
+        "Resposta ideal escrita por quem conhece o negócio",
+        "Custo: dataset a manter e juiz a validar",
+      ],
+      active: true,
+    },
+    {
+      code: "M",
+      title: "Testes metamórficos",
+      lead: "Medem o quanto o sistema se contradiz:",
+      items: [
+        "Funcionam sem resposta ideal",
+        "Geram casos novos a partir de conversas reais",
+        "Custo: apontam contradição, nunca acerto",
+      ],
+    },
+  ]}
+/>
+
+A escolha da ferramenta depende do que você sabe sobre a saída.
+
+<Figure title="QUE TESTE CADA SITUAÇÃO PEDE" full>
+
+```mermaid
+%%{init:{'flowchart':{'useMaxWidth':'true'}}}%%
+flowchart LR
+
+	q{"O que você sabe<br>da saída?"}:::inverse
+	a["<b>O valor exato</b><br>número, JSON, rótulo"]:::panel
+	b["<b>Uma resposta ideal</b><br>escrita de muitas formas"]:::panel
+	c["<b>Nada exato</b><br>só o que não pode mudar"]:::panel
+	x["<b>Função determinística</b><br>igualdade ou contém"]:::signal
+	e["<b>Eval com juiz</b><br>validado contra pessoas<br>e com a ordem trocada"]:::signal
+	m["<b>Relação metamórfica</b><br>paráfrase, ruído,<br>outro nome"]:::signal
+	h["<b>Amostra lida<br>por uma pessoa</b>"]:::muted
+
+	q --> a l0@==> x
+	q --> b l1@==> e
+	q --> c l2@==> m
+	e -. "o juiz erra" .-> h
+	m -. "só aponta contradição" .-> h
+
+	l0@{ animate: true }
+	l1@{ animate: true }
+	l2@{ animate: true }
+```
+
+</Figure>
+
+O concurso de Hodgson tinha um teste metamórfico à mão: três taças da mesma garrafa, que só cobram do jurado coerência. A rotina que este texto recomenda para Lívia, e que não sai de nenhuma das fontes, segue a mesma lógica. Ela junta algumas dezenas de conversas reais com a resposta ideal escrita por quem conhece o contrato. Escreve três ou quatro relações que a operadora considera invioláveis e as roda sobre essas conversas. Antes de confiar no juiz, compara as notas dele com as de colegas e pede cada veredito duas vezes, com a ordem trocada. E lê, toda semana, uma amostra das respostas. Nada disso prova que o assistente acerta. Quando ele errar ou se contradizer, porém, alguém vai saber antes do cliente.
+
+---
+
+## Mapa Mental
+
+- **🍷 As taças da mesma garrafa**
+  - Três amostras do mesmo vinho na mesma rodada
+  - Cerca de 10% dos jurados mantiveram a faixa de medalha
+  - Coerência conferida sem saber a nota certa
+- **🎲 Respostas diferentes e todas certas**
+  - Comparar com texto fixo gera alarme falso
+  - A resposta errada vem com a mesma cortesia
+- **🔮 O problema do oráculo**
+  - Oráculo diz se a saída está correta
+  - Weyuker (1982): programa não testável
+  - No LLM, a resposta certa cabe em muitas frases
+- **🔁 Teste metamórfico**
+  - Chen, Cheung e Yiu (1998): casos novos a partir dos que passaram
+  - O seno: sin(x) igual a sin(pi menos x)
+  - Relação metamórfica: transformação na entrada e relação entre saídas
+  - CheckList (2020): invariância e expectativa direcional
+- **📊 Evals**
+  - Dataset em JSONL com entrada e resposta ideal
+  - Classe de avaliação: função determinística ou modelo
+- **⚖️ O modelo como juiz**
+  - Mais de 80% de concordância com pessoas
+  - Vieses de posição, tamanho e autopreferência
+  - Ordem trocada: o mesmo veredito em 65% dos casos
+  - Validar contra avaliação humana
+- **🧱 Limites e rotina**
+  - Dataset envelhece e pode virar meta
+  - Relação aponta contradição, nunca acerto
+  - Conversas reais, poucas relações, juiz validado e leitura semanal
+
+---
+
+## Referências
+
+<Referencias>
+
+<Referencia tipo="Artigo" tema="Coerência de Jurados">
+
+Hodgson, R. T. (2008). An Examination of Judge Reliability at a major U.S. Wine Competition. _Journal of Wine Economics_, 3(2), 105-113.
+
+[https://www.cambridge.org/core/journals/journal-of-wine-economics/article/abs/an-examination-of-judge-reliability-at-a-major-us-wine-competition/15EF999FBAC63C5FB6DCF1C2F4BB6655](https://www.cambridge.org/core/journals/journal-of-wine-economics/article/abs/an-examination-of-judge-reliability-at-a-major-us-wine-competition/15EF999FBAC63C5FB6DCF1C2F4BB6655)
+
+</Referencia>
+
+<Referencia tipo="Artigo" tema="Problema do Oráculo">
+
+Weyuker, E. J. (1982). On Testing Non-Testable Programs. _The Computer Journal_, 25(4), 465-470.
+
+[https://doi.org/10.1093/comjnl/25.4.465](https://doi.org/10.1093/comjnl/25.4.465)
+
+</Referencia>
+
+<Referencia tipo="Artigo" tema="Teste Metamórfico">
+
+Chen, T. Y., Cheung, S. C., & Yiu, S. M. (1998). Metamorphic Testing: A New Approach for Generating Next Test Cases. Technical Report HKUST-CS98-01, Department of Computer Science, The Hong Kong University of Science and Technology. Publicado também no arXiv em 2020.
+
+[https://cse.hkust.edu.hk/~scc/publ/CS98-01-metamorphictesting.pdf](https://cse.hkust.edu.hk/~scc/publ/CS98-01-metamorphictesting.pdf)
+
+[https://arxiv.org/abs/2002.12543](https://arxiv.org/abs/2002.12543)
+
+</Referencia>
+
+<Referencia tipo="Artigo" tema="Relações Metamórficas">
+
+Segura, S., Fraser, G., Sanchez, A. B., & Ruiz-Cortés, A. (2016). A Survey on Metamorphic Testing. _IEEE Transactions on Software Engineering_, 42(9), 805-824. Versão aceita, no repositório White Rose.
+
+[https://eprints.whiterose.ac.uk/110335/1/segura16-tse.pdf](https://eprints.whiterose.ac.uk/110335/1/segura16-tse.pdf)
+
+</Referencia>
+
+<Referencia tipo="Artigo" tema="Testes de Invariância em NLP">
+
+Ribeiro, M. T., Wu, T., Guestrin, C., & Singh, S. (2020). Beyond Accuracy: Behavioral Testing of NLP Models with CheckList. _Proceedings of the 58th Annual Meeting of the ACL_, 4902-4912.
+
+[https://aclanthology.org/2020.acl-main.442.pdf](https://aclanthology.org/2020.acl-main.442.pdf)
+
+</Referencia>
+
+<Referencia tipo="Referência" tema="Evals">
+
+OpenAI. Getting Started with OpenAI Evals. OpenAI Cookbook (receita arquivada).
+
+[https://developers.openai.com/cookbook/examples/evaluation/getting_started_with_openai_evals](https://developers.openai.com/cookbook/examples/evaluation/getting_started_with_openai_evals)
+
+</Referencia>
+
+<Referencia tipo="Artigo" tema="LLM como Juiz">
+
+Zheng, L., Chiang, W.-L., Sheng, Y., et al. (2023). Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. _NeurIPS 2023, Datasets and Benchmarks Track_.
+
+[https://arxiv.org/abs/2306.05685](https://arxiv.org/abs/2306.05685)
+
+</Referencia>
+
+</Referencias>
+
+[^1]: Hodgson, R. T. (2008). _An Examination of Judge Reliability at a major U.S. Wine Competition_. Journal of Wine Economics. [https://www.cambridge.org/core/journals/journal-of-wine-economics/article/abs/an-examination-of-judge-reliability-at-a-major-us-wine-competition/15EF999FBAC63C5FB6DCF1C2F4BB6655](https://www.cambridge.org/core/journals/journal-of-wine-economics/article/abs/an-examination-of-judge-reliability-at-a-major-us-wine-competition/15EF999FBAC63C5FB6DCF1C2F4BB6655)
+
+[^2]: Weyuker, E. J. (1982). _On Testing Non-Testable Programs_. The Computer Journal. [https://doi.org/10.1093/comjnl/25.4.465](https://doi.org/10.1093/comjnl/25.4.465)
+
+[^3]: Chen, T. Y.; Cheung, S. C.; Yiu, S. M. (1998). _Metamorphic Testing: A New Approach for Generating Next Test Cases_. [https://arxiv.org/abs/2002.12543](https://arxiv.org/abs/2002.12543)
+
+[^4]: Segura, S. et al. (2016). _A Survey on Metamorphic Testing_. IEEE TSE. [https://eprints.whiterose.ac.uk/110335/1/segura16-tse.pdf](https://eprints.whiterose.ac.uk/110335/1/segura16-tse.pdf)
+
+[^5]: Ribeiro, M. T. et al. (2020). _Beyond Accuracy: Behavioral Testing of NLP Models with CheckList_. [https://aclanthology.org/2020.acl-main.442.pdf](https://aclanthology.org/2020.acl-main.442.pdf)
+
+[^6]: OpenAI. _Getting Started with OpenAI Evals_. [https://developers.openai.com/cookbook/examples/evaluation/getting_started_with_openai_evals](https://developers.openai.com/cookbook/examples/evaluation/getting_started_with_openai_evals)
+
+[^7]: Zheng, L. et al. (2023). _Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena_. [https://arxiv.org/abs/2306.05685](https://arxiv.org/abs/2306.05685)
+
+---
