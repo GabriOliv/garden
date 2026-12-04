@@ -1,0 +1,240 @@
+---
+sidebar_position: 36
+title: IA Agêntica nos Testes
+description: O que muda quando o teste recebe um objetivo de negócio em vez de um roteiro de cliques, e por que o agente que acha o caminho sozinho ainda precisa de um código que diga se o resultado está certo.
+tags: [stageA, notes, qa, theory, automation, functional_testing, regression_testing]
+draft: false
+---
+
+import { Referencia, Referencias } from "@site/src/components/Referencias";
+import { Comparison, DataTable, Quote, Timeline } from "@gabrioliv/dossier";
+
+# IA Agêntica nos Testes
+
+_Agentic Testing: do roteiro de cliques ao objetivo de negócio_
+
+{frontMatter.description}
+
+---
+
+Uma rede de padarias quer saber se as lojas dão conta das encomendas no sábado de manhã. Ela contrata um cliente oculto e entrega a ele uma missão curta: encomendar um bolo de aniversário com um nome escrito em cima, pagar no cartão e buscar no dia seguinte. Ninguém diz em que balcão parar nem com quem falar. Ele entra, procura a vitrine de encomendas, descobre que ela foi para o fundo da loja, pergunta a uma atendente e preenche a ficha. No domingo, abre a caixa e confere o nome no bolo. O relatório dele conta o percurso inteiro, e a rede lê primeiro a última linha, a que diz se o bolo saiu com o nome certo.
+
+Se você mantém testes de interface, conhece o contrário disso. O script clica num botão encontrado pelo seletor, alguém do design troca o botão de lugar ou de nome, e o pipeline fica vermelho sem defeito nenhum no produto. O custo desse vermelho falso está em [Flakiness e o Efeito Nocebo](./flakiness_efeito_nocebo). O script conhece um caminho só, e o defeito que ele deveria pegar pode estar em outro.
+
+Davi testa o site de venda de passagens de uma viação de ônibus. O objetivo de negócio que ele protege cabe numa frase: o passageiro compra ida e volta, escolhe as poltronas e paga uma vez só. O teste que ele tem hoje abre a busca, preenche origem e destino, clica em `#btn-buscar`, escolhe o primeiro horário, marca a poltrona pelo seletor `[data-seat="14"]`, repete tudo para a volta e confere se a tela final mostra "Pagamento aprovado". Cada passo foi decidido no dia em que o script foi escrito. Quando o mapa de poltronas virou uma lista para caber no celular, o teste quebrou, e o site continuou vendendo passagens. A proposta do teste agêntico é entregar a Davi a frase do objetivo e deixar um agente decidir os passos.
+
+No prefácio da quarta edição de _Artificial Intelligence: A Modern Approach_, de 2021, Stuart Russell e Peter Norvig escrevem que o tema que unifica o livro é a ideia de agente inteligente, e definem a área como o estudo de agentes que recebem percepções do ambiente e executam ações[^1]. Cada agente implementa uma função que leva da sequência de percepções até a ação. Em teste, a percepção é o que o agente consegue ler: a página, a resposta de uma API, uma linha de log. A ação é clicar, digitar, chamar um endpoint. Como cada ação muda o que será lido em seguida, percepção e ação formam um laço.
+
+Para um modelo de linguagem rodar esse laço, Shunyu Yao e colegas propuseram em outubro de 2022 o ReAct[^2], depois apresentado na conferência ICLR 2023. O modelo gera, em turnos intercalados, um rastro de raciocínio e uma ação. O raciocínio monta e atualiza o plano e trata exceções. A ação busca informação fora do modelo, que nos experimentos do artigo era uma API simples da Wikipedia. Segundo os autores, intercalar as duas coisas reduziu a alucinação e a propagação de erros em comparação com o raciocínio sem ação.
+
+Em dezembro de 2024, a Anthropic publicou um guia sobre agentes[^3] que separa dois tipos de sistema. Nos _workflows_, modelos e ferramentas são orquestrados por caminhos de código predefinidos. Nos agentes, o modelo dirige o próprio processo e o uso das ferramentas. Na leitura deste texto, o script de Davi fica do lado dos _workflows_, mesmo sem modelo nenhum, porque o caminho foi escolhido por quem escreveu o código. Durante a execução, diz o guia, o agente precisa receber do ambiente, a cada passo, o que o texto chama de _ground truth_, como o resultado de uma chamada de ferramenta ou de uma execução de código, para avaliar o próprio progresso. No site da viação, cada clique devolve uma página nova, e é ela que diz se a poltrona ficou marcada ou se o horário esgotou.
+
+<Quote source="Anthropic, Building effective agents (2024)">
+  Agents, on the other hand, are systems where LLMs <span className="ds-hl">dynamically direct their own processes and tool usage</span>
+</Quote>
+
+<Figure title="O LAÇO DO AGENTE E O CÓDIGO QUE JULGA">
+  ![image](./assets/ia-agentica-testes-dossier.svg)
+</Figure>
+
+Escrever o pedido ao agente continua sendo trabalho de gente. Este texto recomenda montar o pedido em três partes, e essa divisão é dele, não das fontes. A primeira é o objetivo: o passageiro compra ida e volta, escolhe as poltronas e paga uma vez. A segunda é o critério de sucesso, que precisa ser conferido fora do agente: duas passagens gravadas no banco, cada poltrona vendida a um passageiro só e uma cobrança única com o valor das duas. A terceira são os limites: só o ambiente de homologação, só o cartão de teste do meio de pagamento e um teto de passos. O guia da Anthropic cita condições de parada, como um número máximo de iterações, para manter o controle, e prevê que o agente pare para pedir retorno humano quando encontra um bloqueio[^3].
+
+Com esse pedido, o agente de Davi lê a página de busca, escolhe um horário, procura o mapa de poltronas, encontra a lista nova e marca a 14 pelo texto que lê na tela. Ele termina quando o critério é atendido, quando o teto de passos acaba ou quando declara que está bloqueado. Nos três casos entrega a trajetória, a lista do que viu e do que fez em cada passo, para Davi ler quando o resultado surpreender.
+
+<Figure title="QUANDO USAR AGENTE E QUANDO USAR SCRIPT" full>
+
+```mermaid
+%%{init:{'flowchart':{'useMaxWidth':'true'}}}%%
+flowchart LR
+
+	q{"O caminho é<br>conhecido e estável?"}:::inverse
+	s["<b>Script</b><br>barato, rápido,<br>repete o percurso"]:::panel
+	o{"Um código consegue<br>conferir o resultado?"}:::inverse
+	a["<b>Agente</b><br>acha o caminho,<br>o código julga"]:::signal
+	h["<b>Agente com revisão</b><br>uma pessoa lê<br>a trajetória"]:::muted
+	r["<b>Script de regressão</b><br>para cada defeito<br>que o agente achar"]:::panel
+
+	q l0@==>|"sim"| s
+	q l1@==>|"não"| o
+	o l2@==>|"sim"| a
+	o -. "não" .-> h
+	a l3@==> r
+
+	l0@{ animate: true }
+	l1@{ animate: true }
+	l2@{ animate: true }
+	l3@{ animate: true }
+```
+
+</Figure>
+
+Pelo guia, os _workflows_ oferecem previsibilidade e consistência em tarefas bem definidas[^3]. O script de Davi roda em segundos, repete o mesmo percurso e, quando quebra, aponta o lugar. O preço é que ele só vê o que o autor previu. A asserção confere "Pagamento aprovado" porque foi nessa frase que Davi pensou. O agente não depende do seletor da poltrona e pode passar por telas que o script nunca visita, como a remarcação. O mesmo guia indica agentes para problemas abertos, em que é difícil ou impossível prever quantos passos serão necessários. A vantagem de olhar o sistema sem as premissas de quem escreveu o teste é o argumento de [Independência de Teste](./independencia_teste_afastamento).
+
+<Comparison
+  level={2}
+  columns={[
+    {
+      code: "S",
+      title: "Script roteirizado",
+      lead: "O caminho é decidido na escrita:",
+      items: [
+        "Repete o mesmo percurso a cada execução",
+        "Roda em segundos e custa pouco",
+        "Quebra quando o seletor ou a ordem das telas muda",
+        "Confere só o que o autor lembrou de conferir",
+      ],
+    },
+    {
+      code: "A",
+      title: "Agente por objetivo",
+      lead: "O caminho é decidido na execução:",
+      items: [
+        "Procura o caminho a partir do que lê na tela",
+        "Segue quando o rótulo ou o layout muda",
+        "Pode passar por telas que ninguém previu",
+        "Duas execuções podem seguir trajetos diferentes",
+      ],
+      active: true,
+    },
+  ]}
+/>
+
+Nada disso aposenta o script. Para o percurso estável que precisa rodar a cada commit, ele continua mais barato, e quanto vale um teste de ponta a ponta é a discussão de [E2E é Útil?](./e2e_useful). Este texto sugere uma rotina: transformar cada defeito que o agente achar num script novo, que repete o achado sem custo de modelo.
+
+Os limites do teste agêntico aparecem em três lugares, e o primeiro é o oráculo. Oráculo, em teste, é o procedimento que separa o comportamento correto do incorreto. Em 2015, Earl Barr e colegas revisaram a pesquisa sobre o tema e chamaram de problema do oráculo a dificuldade de distinguir, para uma entrada, o comportamento desejado do comportamento possivelmente errado[^4]. O levantamento trata a automação do oráculo como um gargalo, porque sem ela uma pessoa precisa decidir se o que foi observado está certo. Um agente que declara o próprio sucesso põe o julgamento do modelo nesse lugar. Imagine que o site mostre "Poltrona 14 reservada" enquanto o banco gravou a mesma poltrona para dois passageiros. A tela diz sucesso, e o agente acredita na tela. A contenção que este texto propõe é separar os papéis. O agente navega, e um código determinístico consulta o banco e compara o que achou com o critério de sucesso.
+
+O segundo limite é o não determinismo. Rode o mesmo objetivo duas vezes e os trajetos podem divergir. Baixar a temperatura a zero, o ajuste que faz o modelo escolher sempre o _token_ mais provável, não resolve. _Token_ é o pedaço de texto com que o modelo trabalha. Em setembro de 2025, Horace He e a equipe da Thinking Machines Lab pediram mil respostas ao mesmo texto, com temperatura zero, ao modelo Qwen3-235B[^5]. Saíram 80 respostas diferentes, iguais até o _token_ 102 e separadas a partir do 103. A explicação do artigo é a falta de invariância ao tamanho do lote: a carga do servidor muda quantas requisições são processadas juntas, e isso muda a ordem das contas que produzem cada resposta. Com núcleos de cálculo invariantes ao lote, as mil respostas saíram idênticas. Para Davi, um verde do agente prova menos do que parece, e um vermelho precisa ser reproduzido antes de virar bug. Medir um sistema que varia a cada execução é assunto de [Evals e Testes Metamórficos](./evals_testes_metamorficos).
+
+<Timeline
+  events={[
+    { at: "2015", label: "Barr e colegas", note: "o problema do oráculo, em levantamento" },
+    { at: "2022", label: "ReAct", note: "raciocínio e ação em turnos" },
+    { at: "2024", label: "Anthropic", note: "workflows de um lado, agentes do outro", active: true },
+    { at: "jun. 2025", label: "Pesquisa multiagente", note: "agentes gastam mais tokens" },
+    { at: "set. 2025", label: "Thinking Machines", note: "temperatura zero não basta" },
+  ]}
+/>
+
+O terceiro limite é o custo. O guia da Anthropic avisa que a autonomia dos agentes traz custos maiores e o risco de erros que se acumulam, e recomenda testes extensos em ambientes isolados, com as salvaguardas adequadas[^3]. Num relato de junho de 2025 sobre o sistema de pesquisa da empresa, agentes usaram cerca de quatro vezes mais _tokens_ que uma conversa comum, e sistemas com vários agentes, cerca de quinze vezes[^6]. O número vem de um produto de pesquisa, e não de testes, mas dá a ordem de grandeza da pergunta que Davi precisa fazer: o defeito que o agente pode achar compensa o preço de cada rodada? Um agente que lê páginas e executa ações também amplia o que pode dar errado, e atacá-lo de propósito é o tema de [Red Teaming de IA](./red_teaming_ia). O jeito como ele recebe as ferramentas que usa está em [MCP](./mcp_protocolo_contexto_modelo).
+
+<DataTable
+  caption="Três limites do teste agêntico"
+  columns={[
+    { key: "r", label: "Limite" },
+    { key: "c", label: "Como aparece no site da viação" },
+    { key: "m", label: "Contenção" },
+  ]}
+  rows={[
+    { r: "Oráculo", c: "A tela diz poltrona reservada, o banco tem dois donos para ela", m: "Código consulta o banco e compara com o critério" },
+    { r: "Não determinismo", c: "Dois trajetos diferentes para o mesmo objetivo", m: "Guardar a trajetória e reproduzir antes de abrir bug" },
+    { r: "Custo", c: "Mais tokens e mais tempo por rodada", m: "Teto de passos, homologação, uso onde o defeito pesa" },
+  ]}
+/>
+
+Volte ao cliente oculto da padaria. O relatório dele vale porque a rede sabe o que conta como encomenda bem-feita e porque alguém abre a caixa e lê o nome no bolo. Para Davi, o equivalente é dar ao agente o objetivo em uma frase, um critério que um código consiga checar no banco, um ambiente onde nenhum erro cobre dinheiro de verdade e um teto de passos. Comece pelo fluxo que mais quebra por mudança de tela, deixe o script atual rodando ao lado e guarde cada trajetória para ler quando o veredito do código discordar do que o agente disse.
+
+---
+
+## Mapa Mental
+
+- **🧁 O cliente oculto**
+  - Recebe uma missão, não um roteiro
+  - Acha a vitrine mesmo que ela mude de lugar
+  - Alguém confere o bolo no fim
+- **🧱 O script que quebra**
+  - Caminho decidido na escrita
+  - Mapa de poltronas vira lista e o pipeline fica vermelho sem defeito
+- **🔁 O agente e o laço**
+  - Russell e Norvig: percepções do ambiente, ações sobre ele
+  - ReAct: raciocínio e ação em turnos
+  - Ground truth do ambiente a cada passo
+- **🎯 O pedido ao agente**
+  - Objetivo em uma frase
+  - Critério de sucesso conferido fora do agente
+  - Limites e condição de parada
+  - Trajetória guardada
+- **⚖️ Agente ou script**
+  - Script: previsível, barato, só vê o que o autor previu
+  - Agente: acha o caminho em problemas abertos
+  - Cada defeito achado vira script de regressão
+- **🔮 Oráculo**
+  - O problema do oráculo (Barr e colegas)
+  - O agente navega, o código julga
+- **🎲 Não determinismo**
+  - Temperatura zero não garante a mesma resposta
+  - Carga do servidor e tamanho do lote
+  - Reproduzir antes de abrir bug
+- **💸 Custo e risco**
+  - Cerca de 4 vezes mais tokens, 15 com vários agentes
+  - Ambiente isolado e salvaguardas
+  - Usar onde o defeito pesa
+
+---
+
+## Referências
+
+<Referencias>
+
+<Referencia tipo="Livro" tema="Agentes">
+
+Russell, S., Norvig, P. (2021). _Artificial Intelligence: A Modern Approach_. 4ª ed. Hoboken: Pearson. Prefácio disponível no site do livro.
+
+[https://aima.cs.berkeley.edu/newchap00.pdf](https://aima.cs.berkeley.edu/newchap00.pdf)
+
+</Referencia>
+
+<Referencia tipo="Artigo" tema="ReAct">
+
+Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., Cao, Y. (2023). ReAct: Synergizing Reasoning and Acting in Language Models. _ICLR 2023_. Primeira versão no arXiv em outubro de 2022.
+
+[https://arxiv.org/abs/2210.03629](https://arxiv.org/abs/2210.03629)
+
+</Referencia>
+
+<Referencia tipo="Referência" tema="Workflows e Agentes">
+
+**Anthropic.** Building effective agents. Engineering at Anthropic, 19 de dezembro de 2024.
+
+[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)
+
+</Referencia>
+
+<Referencia tipo="Artigo" tema="Problema do Oráculo">
+
+Barr, E. T., Harman, M., McMinn, P., Shahbaz, M., Yoo, S. (2015). The Oracle Problem in Software Testing: A Survey. _IEEE Transactions on Software Engineering_, 41(5), 507-525. Cópia no repositório UCL Discovery.
+
+[https://discovery.ucl.ac.uk/id/eprint/1471263/1/06963470.pdf](https://discovery.ucl.ac.uk/id/eprint/1471263/1/06963470.pdf)
+
+</Referencia>
+
+<Referencia tipo="Referência" tema="Não Determinismo">
+
+He, H. Defeating Nondeterminism in LLM Inference. Thinking Machines Lab, 10 de setembro de 2025.
+
+[https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/)
+
+</Referencia>
+
+<Referencia tipo="Referência" tema="Custo de Agentes">
+
+**Anthropic.** How we built our multi-agent research system. Engineering at Anthropic, 13 de junho de 2025.
+
+[https://www.anthropic.com/engineering/multi-agent-research-system](https://www.anthropic.com/engineering/multi-agent-research-system)
+
+</Referencia>
+
+</Referencias>
+
+[^1]: Russell, S., Norvig, P. (2021). _Artificial Intelligence: A Modern Approach_, 4ª ed., prefácio. [https://aima.cs.berkeley.edu/newchap00.pdf](https://aima.cs.berkeley.edu/newchap00.pdf)
+
+[^2]: Yao, S. et al. (2023). _ReAct: Synergizing Reasoning and Acting in Language Models_. [https://arxiv.org/abs/2210.03629](https://arxiv.org/abs/2210.03629)
+
+[^3]: Anthropic (2024). _Building effective agents_. [https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)
+
+[^4]: Barr, E. T. et al. (2015). _The Oracle Problem in Software Testing: A Survey_. IEEE TSE. [https://discovery.ucl.ac.uk/id/eprint/1471263/1/06963470.pdf](https://discovery.ucl.ac.uk/id/eprint/1471263/1/06963470.pdf)
+
+[^5]: He, H. (2025). _Defeating Nondeterminism in LLM Inference_. Thinking Machines Lab. [https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/)
+
+[^6]: Anthropic (2025). _How we built our multi-agent research system_. [https://www.anthropic.com/engineering/multi-agent-research-system](https://www.anthropic.com/engineering/multi-agent-research-system)
+
+---
