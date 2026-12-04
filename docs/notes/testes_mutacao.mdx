@@ -1,8 +1,8 @@
 ---
 sidebar_position: 33
 title: Testes de Mutação
-description: O que acontece quando você planta defeitos de propósito no próprio código e descobre que a suíte com cobertura total deixa um deles passar sem reclamar.
-tags: [stageA, notes, qa, theory, mutation_testing, unit_testing, test_coverage, quality_metrics, test_automation]
+description: Plante um defeito pequeno no próprio código, rode a suíte com cem por cento de cobertura e veja se ela percebe; quando não percebe, você achou o teste que falta.
+tags: [stageA, notes, qa, theory, mutation_testing, unit_testing, quality_metrics, automation]
 draft: false
 ---
 
@@ -17,13 +17,13 @@ _Quem testa os testers?_
 
 ---
 
-Num aeroporto dos Estados Unidos, um agente de segurança olha a tela do raio-X e vê, dentro de uma mala de mão, a silhueta de uma arma. A arma não existe. O próprio equipamento desenhou aquela imagem sobre o raio-X de uma bagagem de verdade, para ver se o agente percebe. A TSA, agência que cuida da segurança dos aeroportos americanos, chama esse sistema de _Threat Image Projection_. Num relatório de 2016, o GAO, órgão de auditoria do Congresso americano, descreve o mecanismo como a projeção de ameaças fictícias, como armas e explosivos, sobre imagens de bagagens reais, com os resultados de cada aeroporto enviados a uma base nacional[^1].
+Numa esteira de raio-X de um aeroporto americano, a agente de segurança vê na tela a silhueta de uma pistola dentro de uma mochila. A pistola não existe. O próprio equipamento a desenhou sobre a imagem de uma bagagem de verdade, para ver se a agente repara. A TSA, a agência que cuida da segurança dos aeroportos dos Estados Unidos, chama o sistema de _Threat Image Projection_. Num relatório de 2016, o GAO, órgão de auditoria do Congresso americano, descreve a projeção de ameaças fictícias, como armas e explosivos, sobre imagens de raio-X de bagagens reais, e recomenda que a agência garanta que os aeroportos mandem os resultados completos para a sua base nacional[^1].
 
-A agência podia esperar uma arma de verdade passar pela esteira para descobrir se os agentes estão atentos. Preferiu plantar armas falsas e contar quantas eles encontram.
+Para saber se a agente está atenta, a TSA não espera passar uma arma de verdade. Ela planta uma falsa e conta quantas vezes a agente a encontra.
 
-Se você escreve testes, a sua suíte é esse agente. Você confia nela porque ela fica verde, mas uma suíte sem nenhuma asserção também fica verde. A métrica de costume, a cobertura de código, só diz que cada linha rodou durante os testes. Ela não diz se algum teste conferiu o que a linha fez. A nota sobre [cobertura de testes](./test_coverage_sdlc) já mostrou o teste que executa a função e não verifica o resultado, mas sem uma forma de medir isso.
+Se você escreve testes, já confiou numa suíte verde sem saber se ela olhava para alguma coisa. A cobertura de código, a métrica de costume, conta as linhas que rodaram durante os testes. Ela não diz se algum teste conferiu o que a linha fez: um teste sem nenhuma asserção cobre a mesma linha que um teste cuidadoso. A nota sobre [cobertura de testes](./test_coverage_sdlc) chama isso de falsa cobertura, mas não dá um jeito de medir o problema.
 
-Pense na Camila, desenvolvedora de uma loja virtual. A regra que ela recebeu é simples: pedidos a partir de 200 reais têm frete grátis. Ela escreve a função e dois testes. Um pedido de 250 reais sai com frete zero. Um de 100 reais paga os 15 reais do frete. A ferramenta de cobertura marca cem por cento de linhas e de ramos, e o _pull request_ é aprovado na mesma tarde.
+Pense no Rafael, que mantém o carrinho de uma loja de ferramentas online. A regra que chegou do comercial diz que pedido a partir de 200 reais tem frete grátis. Ele escreve a função e dois testes. O pedido de 250 reais sai com frete zero, e o de 100 reais paga os 15 reais de frete. A ferramenta de cobertura marca cem por cento de linhas e de ramos, e a revisão aprova na mesma tarde.
 
 ```js
 function calcularFrete(totalDoPedido, frete) {
@@ -32,47 +32,42 @@ function calcularFrete(totalDoPedido, frete) {
 }
 ```
 
-O teste de mutação faz com o código da Camila o que a TSA faz com as malas: planta um defeito de propósito e vê se alguém percebe. A ideia aparece em 1971, num trabalho de estudante de Richard Lipton[^2], e ganha forma no fim da década, com o artigo de Richard DeMillo, Lipton e Frederick Sayward publicado em 1978 na revista _IEEE Computer_[^3] e com um artigo de Richard Hamlet de 1977[^4]. Cada versão alterada do programa se chama mutante. A suíte inteira roda contra cada mutante, e se algum teste falha, a suíte percebeu a mudança.
+O teste de mutação faz com a função do Rafael o que a TSA faz com a mochila. Ele planta um defeito pequeno de propósito, roda a suíte inteira e observa se algum teste reclama. Cada cópia alterada do programa se chama mutante. Segundo o levantamento de Yue Jia e Mark Harman, publicado em 2011, a história do método começa em 1971, num trabalho de estudante de Richard Lipton, e o campo nasce no fim daquela década, com um artigo de Richard Hamlet de 1977 e outro de Richard DeMillo, Lipton e Frederick Sayward de 1978[^2].
 
 <Quote source="Petrović e Ivanković, State of Mutation Testing at Google (2018), tradução livre">
   O teste de mutação avalia a eficácia de uma suíte de testes <span className="ds-hl">inserindo pequenas falhas nos programas</span> e medindo a capacidade da suíte de detectá-las.
 </Quote>
 
-DeMillo, Lipton e Sayward apoiaram o método em duas apostas. A primeira é a hipótese do programador competente: quem escreve o código chega perto do programa certo, e os defeitos que sobram são pequenos, como um sinal trocado ou um limite errado por um. A segunda é o efeito de acoplamento: testes capazes de separar o programa certo desses erros simples também tendem a pegar erros mais complexos[^3]. Se as duas apostas valem, basta plantar defeitos pequenos.
+O método se apoia em duas hipóteses que, segundo o mesmo levantamento, DeMillo e colegas propuseram em 1978[^2]. A primeira é a do programador competente: quem escreve o código chega perto da versão certa, e os defeitos que sobram são pequenos, como um sinal trocado. A segunda é o efeito de acoplamento: dados de teste que separam o programa certo de todas as versões com erros simples também separam, implicitamente, os erros mais complexos. Se as duas valem, plantar defeitos pequenos basta.
 
-Os defeitos saem de regras fixas, os operadores de mutação, e cada operador sabe fazer um tipo de troca. O PIT, ferramenta de mutação para Java, liga onze deles por padrão[^5]. Um troca o operador relacional pelo vizinho de fronteira, e o `>=` vira `>`. Outro nega a condição, e o `>=` vira `<`. Outros trocam o valor devolvido por zero, por nulo, por verdadeiro ou por falso, ou apagam a chamada de um método que não devolve nada. Em 1996, Jeff Offutt e colegas mediram quais operadores valiam o custo e chegaram a um conjunto de cinco, que mexem em valor absoluto, operadores aritméticos, conectores lógicos, operadores relacionais e operadores unários[^6]. Cada operador gera um mutante em cada ponto do código onde se aplica, e cada mutante difere do original numa única mudança.
+Quem faz as trocas são os operadores de mutação, regras fixas que sabem fazer um tipo de alteração cada uma. O PIT, ferramenta de mutação para Java, liga onze por padrão[^3]. O de fronteira troca um operador relacional pelo vizinho, e o `>=` vira `>`. O de negação inverte a condição, e o `>=` vira `<`. O de retorno primitivo troca o número devolvido por zero. Outros devolvem vazio, nulo, verdadeiro ou falso, e um apaga as chamadas a métodos que não devolvem nada. Em 1996, A. J. Offutt e colegas tiraram operadores do conjunto, um grupo de cada vez, e chegaram a cinco que bastavam: os que mexem em valor absoluto, em operadores aritméticos, em conectores lógicos, em operadores relacionais e em operadores unários[^2].
 
 <DataTable
-  caption="Três operadores padrão do PIT aplicados à função da Camila"
+  caption="Três operadores padrão do PIT aplicados à função do Rafael"
   columns={[
     { key: "o", label: "Operador" },
     { key: "t", label: "A troca" },
-    { key: "c", label: "Na função da Camila" },
+    { key: "c", label: "Na função do Rafael" },
   ]}
   rows={[
     { o: "Negar condição", t: ">= vira <", c: "if (totalDoPedido < 200)" },
     { o: "Retorno primitivo", t: "o número devolvido vira 0", c: "return 0 no lugar de return frete" },
     { o: "Fronteira da condição", t: ">= vira >", c: "if (totalDoPedido > 200)" },
   ]}
+  highlightRows={[2]}
 />
 
-Com esses três operadores, a ferramenta cria três mutantes para a função da Camila. No primeiro, a condição vira `totalDoPedido < 200`, o pedido de 250 reais passa a pagar frete, o de 100 sai de graça, e os dois testes falham. No segundo, o `return frete` vira `return 0`, o pedido de 100 reais deixa de pagar frete, e o teste dele falha. No terceiro, o `>=` vira `>`. O pedido de 250 continua com frete grátis, o de 100 continua pagando, e os dois testes passam.
+Aplicados à função do Rafael, esses três operadores criam três mutantes. No de negação, o pedido de 250 reais passa a pagar frete e o de 100 sai de graça, e os dois testes falham. No de retorno, o `return frete` vira `return 0`, o pedido de 100 fica sem frete, e o teste dele falha. No de fronteira, o pedido de 250 continua grátis, o de 100 continua pagando, e os dois testes passam.
 
-O PIT chama os dois desfechos de _killed_ e _survived_[^5]. Mutante morto é aquele que fez ao menos um teste falhar. Mutante sobrevivente passou por todos os testes sem que nenhum reclamasse. O morto confirma o que você esperava da suíte. O sobrevivente aponta, com linha e operador, um comportamento que nenhum teste fixa. O terceiro mutante da Camila diz exatamente o que falta: ninguém testou um pedido de 200 reais, o único valor em que `>=` e `>` discordam. Se alguém trocasse esse sinal numa refatoração, o cliente que fecha o carrinho em 200 reais pagaria frete, e a suíte continuaria verde. Quem conhece análise de valor limite reconhece o caso, e a ferramenta chegou até ele sem que ninguém pedisse.
+O PIT dá nome a esses desfechos[^4]. Mutante morto é o que fez algum teste falhar. Sobrevivente é o que passou pela suíte sem que nenhum teste percebesse. Sem cobertura é o sobrevivente plantado numa linha que nenhum teste executa. E o mutante que entra em laço infinito, como o que apaga o incremento de um contador, estoura o tempo limite. O sobrevivente do Rafael aponta, com linha e operador, o que falta: ninguém testou um pedido de exatamente 200 reais, o único valor em que `>=` e `>` discordam. Se alguém trocasse esse sinal numa refatoração, quem fecha o carrinho em 200 reais pagaria frete, e a suíte seguiria verde.
 
-<Figure title="TRÊS MUTANTES CONTRA DOIS TESTES">
+<Figure title="TRÊS MUTANTES CONTRA A SUÍTE DO RAFAEL">
   ![image](./assets/testes-mutacao-dossier.svg)
 </Figure>
 
-Existem outros desfechos. O PIT chama de _no coverage_ o mutante numa linha que nenhum teste executa: ele sobrevive sem que teste algum tenha tido a chance de matá-lo. E um mutante que entra em laço infinito, como o que apaga o incremento de um contador, estoura o tempo limite[^5].
+A pontuação de mutação, o _mutation score_, resume a rodada num número. O Stryker, outra ferramenta de mutação, divide os mutantes detectados pelos válidos e multiplica por cem. Detectados são os mortos mais os que estouraram o tempo, não detectados são os sobreviventes mais os sem cobertura, e válidos são a soma dos dois grupos. Um mutante que nem compila fica fora da conta[^5]. A suíte do Rafael matou dois de três, o que dá 67 por cento com cobertura de cem. Ele escreve o terceiro teste, um pedido de 200 reais com frete zero, e a pontuação sobe para cem.
 
-O _mutation score_, ou pontuação de mutação, é a fração de mutantes que a suíte detectou. O Stryker, ferramenta de mutação para JavaScript, divide os mutantes detectados pelos válidos e multiplica por cem. Detectados são os mortos mais os que estouraram o tempo, e válidos são os detectados mais os não detectados[^7], de modo que um mutante que nem compila fica fora da conta. A suíte da Camila matou dois de três mutantes: 67 por cento, com cobertura de cem. Ela escreve um terceiro teste, com um pedido de exatamente 200 reais e frete zero, e a pontuação sobe para cem.
-
-A pontuação só serve como medida se os mutantes se parecerem com defeitos reais. Em 2014, René Just e colegas reuniram 357 defeitos reais, já corrigidos pelos desenvolvedores, de cinco aplicações de código aberto que somam 321 mil linhas, e mediram as duas coisas nas mesmas suítes. Encontraram correlação estatisticamente significativa entre detectar mutantes e detectar defeitos reais, independente da cobertura de código[^8]. Os autores também dizem que os resultados revelam limitações inerentes à análise de mutação.
-
-Cada linguagem tem sua ferramenta. O PIT cobre Java[^5]. O Stryker tem versões para JavaScript e TypeScript, para C# e para Scala[^7]. Em Python, o mutmut[^9] faz o mesmo papel. O uso mais simples é local: rodar a ferramenta sobre o módulo que mais importa, como o cálculo de frete, os juros de um financiamento ou a regra de permissão de um usuário, e ler os sobreviventes um a um.
-
-Rodar em tudo, toda noite, sai caro, e o custo é o problema mais antigo do método. Cada mutante pede uma execução da suíte, então um módulo com mil pontos de mutação pede mil execuções. Num artigo de 2018, Goran Petrović e Marko Ivanković contam como a Google contornou isso[^10]. O sistema deles gera mutantes só nas linhas alteradas de cada mudança de código, só nas linhas que algum teste cobre e no máximo um por linha. Os sobreviventes aparecem como comentários na revisão de código, em sete linguagens, entre elas C++, Java, Python e Go. Segundo o artigo, 6 mil engenheiros usavam o sistema em tudo o que escreviam ou revisavam, e a avaliação cobriu mais de 70 mil mudanças, 1,1 milhão de mutantes testados e 150 mil achados mostrados aos autores.
+Esse número só serve como medida se matar mutantes tiver a ver com pegar defeitos de verdade. Em 2014, René Just e colegas juntaram 357 defeitos reais, já corrigidos pelos desenvolvedores, em cinco aplicações de código aberto que somam 321 mil linhas. Com suítes escritas por desenvolvedores e suítes geradas por ferramenta, encontraram correlação estatisticamente significativa entre detectar mutantes e detectar defeitos reais, independente da cobertura. O mesmo resumo avisa que os resultados revelam algumas limitações inerentes ao método[^6]. Na nota sobre o [efeito cobra](./efeito_cobra_lei_goodhart), Laura Inozemtseva e Reid Holmes usam mutantes para medir quanto a cobertura prevê a capacidade de achar defeitos.
 
 <Timeline
   events={[
@@ -85,9 +80,15 @@ Rodar em tudo, toda noite, sai caro, e o custo é o problema mais antigo do mét
   ]}
 />
 
-O artigo também conta o que deu errado no começo. Muitos sobreviventes não interessavam a ninguém, e o caso mais comum era a linha de log, que ninguém testa fora da própria biblioteca de log. O time passou a chamar essas linhas de áridas e a não gerar mutantes nelas, guiado pelo botão em que o desenvolvedor marca um achado como inútil. Com esse ciclo, a fração de achados considerados úteis subiu de 20 para 80 por cento[^10].
+Cada linguagem tem a sua ferramenta. O PIT cobre Java[^3], e o Stryker tem versões para JavaScript e TypeScript, para C# e para Scala[^7]. Em Python, o mutmut lembra o que já rodou e, entre uma execução e outra, só testa de novo os mutantes das funções cujo código mudou[^8].
 
-Daí vem a limitação mais incômoda, o falso sobrevivente. Um mutante equivalente muda o texto do programa sem mudar o que ele faz, e nenhum teste consegue matá-lo. O artigo da Google dá o exemplo da memoização, o cache que guarda o resultado de uma chamada cara: sem o cache, o programa fica mais lento e devolve as mesmas respostas. Os autores lembram que decidir se um mutante é equivalente é indecidível, então nenhuma ferramenta separa todos os casos sozinha[^10]. Semanas depois, a Camila guarda em cache a consulta de CEP que alimenta o frete. O mutante que remove o cache sobrevive, e ela gasta meia hora até concluir que não há teste a escrever. Na conta do Stryker, um mutante equivalente entra como não detectado e puxa a pontuação para baixo, e por isso cem por cento raramente é a meta certa.
+Rodar tudo, em tudo, sai caro. Cada mutante pede uma execução da suíte, e um módulo com mil pontos de mutação pede mil execuções. Num artigo de 2018, Goran Petrović e Marko Ivanković chamam a análise de mutação tradicional de computacionalmente proibitiva e contam como a Google contornou isso[^9]. O sistema deles só gera mutantes nas linhas que a mudança em revisão alterou e que algum teste cobre, e no máximo um por linha. Os sobreviventes aparecem como comentários na ferramenta de revisão de código, em sete linguagens, entre elas C++, Java, Python e Go. Segundo o artigo, 6 mil engenheiros usavam o sistema em todas as mudanças que escreviam ou revisavam, e a avaliação passou por mais de 70 mil mudanças, 1,1 milhão de mutantes e 150 mil achados mostrados na revisão.
+
+No começo, só 20 por cento dos achados eram úteis. O caso mais comum de sobrevivente sem interesse era a linha de log, que ninguém testa fora da própria biblioteca de log. O time passou a chamar linhas assim de áridas e a não gerar mutantes nelas. Cada achado traz um link _Not useful_, e as marcações dos desenvolvedores viraram regras novas de supressão. Com esse ciclo, a fração de achados úteis subiu para 80 por cento[^9]. O PIT faz algo parecido e pula as linhas que chamam as bibliotecas de log mais comuns[^4].
+
+Sobra o mutante equivalente, que muda o texto do programa sem mudar o que o programa faz. Por isso nenhum teste consegue matá-lo. O artigo da Google dá o exemplo da memoização, o cache que guarda o resultado de uma chamada cara: tirar o cache deixa o programa mais lento e com as mesmas respostas[^9]. Decidir se um mutante é equivalente é indecidível, e Jia e Harman concluem que nenhuma ferramenta consegue achar todos os equivalentes sozinha[^2]. Meses depois, o Rafael põe em cache a consulta de CEP que alimenta o frete. O mutante que remove o cache sobrevive, e ele gasta meia hora até concluir que não há teste a escrever.
+
+Por isso cem por cento raramente é a meta certa. Jia e Harman lembram que, enquanto os equivalentes não forem todos identificados, a pontuação não chega a cem e o programador não tem confiança completa na suíte[^2]. Na conta do Stryker, o equivalente entra como sobrevivente e puxa o número para baixo. Na leitura deste texto, perseguir o último ponto leva a escrever teste para cache e para log, e a pontuação passa a medir esforço, o mesmo desvio que a nota sobre o efeito cobra descreve para a cobertura.
 
 <Comparison
   level={2}
@@ -111,13 +112,10 @@ Daí vem a limitação mais incômoda, o falso sobrevivente. Um mutante equivale
         "Uma execução da suíte para cada mutante",
         "Mutantes equivalentes que nenhum teste mata",
         "Sobreviventes sem interesse, como linhas de log",
-        "Tempo de gente lendo sobrevivente por sobrevivente",
       ],
     },
   ]}
 />
-
-Para quem decide se vale a pena, a conta fica assim: a mutação mostra o teste que falta com linha e operador, coisa que a cobertura não faz, e cobra tempo de máquina e horas de gente lendo resultados. A Google reduziu essa conta restringindo a mutação às linhas de cada mudança, e o mesmo recorte serve para um time de cinco pessoas.
 
 <Figure title="O QUE FAZER COM UM SOBREVIVENTE" full>
 
@@ -147,47 +145,48 @@ flowchart LR
 
 </Figure>
 
-A TSA não espera descobrir pelo jornal que um agente se distraiu: planta a arma falsa e conta quantas ele encontra. Você pode fazer o mesmo na próxima mudança que mexer numa regra de negócio. Rode a ferramenta da sua linguagem só sobre o arquivo alterado, leia cada sobrevivente e pergunte se ele descreve um defeito que poderia chegar ao cliente. Se descrever, escreva o teste que o mata. Se for um cache ou uma linha de log, marque e siga em frente. Anote quantos sobreviventes viraram teste: esse número diz mais sobre a suíte do que a pontuação.
+A TSA não espera uma arma de verdade passar pela esteira para saber se a agente está olhando, e você não precisa esperar o cliente de 200 reais reclamar do frete. Na próxima mudança que mexer numa regra de negócio, rode a ferramenta da sua linguagem só sobre o arquivo alterado e leia cada sobrevivente. Se ele descreve um defeito que poderia chegar ao cliente, escreva o teste que o mata. Se é um cache ou uma linha de log, marque e siga. Depois conte quantos sobreviventes viraram teste. Na leitura deste texto, esse número diz mais sobre a suíte do que a pontuação.
 
 ---
 
 ## Mapa Mental
 
-- **🧳 A arma falsa no raio-X**
+- **🧳 A pistola falsa no raio-X**
   - A TSA projeta ameaças fictícias sobre bagagens reais
   - Plantar o defeito mede a atenção de quem procura
-- **🧬 Origem e Conceito**
+- **📏 O limite da cobertura**
+  - A cobertura conta linhas executadas
+  - Não diz se algum teste conferiu o resultado
+  - Rafael: cem por cento de cobertura no frete grátis
+- **🧬 Origem**
   - Lipton, 1971; Hamlet, 1977; DeMillo, Lipton e Sayward, 1978
-  - Mutante: o programa com uma única mudança plantada
-  - Hipótese do programador competente: os defeitos são pequenos
+  - Mutante: o programa com uma mudança plantada
+  - Programador competente: os defeitos que sobram são pequenos
   - Efeito de acoplamento: quem pega o simples pega o complexo
-- **🔧 Operadores de Mutação**
+- **🔧 Operadores de mutação**
+  - PIT: onze operadores ligados por padrão
   - Fronteira: `>=` vira `>`
   - Negação: `>=` vira `<`
-  - Retorno: o valor devolvido vira 0, nulo, verdadeiro ou falso
-  - Offutt, 1996: cinco operadores bastam
-- **💀 Mortos e Sobreviventes**
-  - Morto: ao menos um teste falhou
+  - Retorno: o número devolvido vira 0
+  - Offutt e colegas, 1996: cinco operadores bastam
+- **💀 Desfechos**
+  - Morto: algum teste falhou
   - Sobrevivente: todos os testes passaram
   - Sem cobertura: nenhum teste executa a linha
-  - O sobrevivente da Camila: ninguém testou 200 reais
-- **📊 Mutation Score**
-  - Detectados divididos pelos válidos, vezes cem
-  - Detectados: mortos mais os que estouraram o tempo
-  - Camila: cobertura de 100%, pontuação de 67%
+  - Tempo esgotado: laço infinito
+  - O sobrevivente do Rafael: ninguém testou 200 reais
+- **📊 Pontuação de mutação**
+  - Stryker: detectados divididos pelos válidos, vezes cem
+  - Rafael: de 67 para 100 por cento com um teste
   - Just e colegas, 2014: correlação com defeitos reais
-- **🛠️ Na Prática**
+- **🛠️ Ferramentas e custo**
   - PIT para Java, Stryker para JavaScript, C# e Scala, mutmut para Python
-  - Google: só linhas alteradas, um mutante por linha, na revisão de código
-  - Achados úteis de 20% para 80% com o retorno dos desenvolvedores
-- **⚖️ Limites**
-  - Uma execução da suíte por mutante
-  - Linhas áridas, como log
-  - Mutante equivalente: falso sobrevivente, equivalência indecidível
+  - Google: linhas alteradas e cobertas, um mutante por linha, na revisão
+  - Linhas áridas fora da mutação; achados úteis de 20 para 80 por cento
+- **⚖️ Limites e prática**
+  - Mutante equivalente: indecidível, nenhum teste mata
   - Cem por cento raramente é a meta
-- **🎯 A Prática**
-  - Rodar só sobre o arquivo alterado
-  - Ler cada sobrevivente e decidir: teste, equivalente ou árido
+  - Rodar só no arquivo alterado e ler cada sobrevivente
 
 ---
 
@@ -205,49 +204,25 @@ U.S. Government Accountability Office (2016). Aviation Security: TSA Should Ensu
 
 <Referencia tipo="Artigo" tema="Teste de Mutação">
 
-Jia, Y., & Harman, M. (2011). An Analysis and Survey of the Development of Mutation Testing. _IEEE Transactions on Software Engineering_, 37(5), 649-678.
+Jia, Y., & Harman, M. (2011). An Analysis and Survey of the Development of Mutation Testing. _IEEE Transactions on Software Engineering_, 37(5), 649-678. Fonte das menções a Lipton (1971), Hamlet (1977), DeMillo, Lipton e Sayward (1978) e Offutt e colegas (1996).
 
-[https://doi.org/10.1109/TSE.2010.62](https://doi.org/10.1109/TSE.2010.62)
-
-</Referencia>
-
-<Referencia tipo="Artigo" tema="Teste de Mutação">
-
-DeMillo, R. A., Lipton, R. J., & Sayward, F. G. (1978). Hints on Test Data Selection: Help for the Practicing Programmer. _Computer_, 11(4), 34-41.
-
-[https://doi.org/10.1109/C-M.1978.218136](https://doi.org/10.1109/C-M.1978.218136)
-
-</Referencia>
-
-<Referencia tipo="Artigo" tema="Teste de Mutação">
-
-Hamlet, R. G. (1977). Testing Programs with the Aid of a Compiler. _IEEE Transactions on Software Engineering_, SE-3(4), 279-290.
-
-[https://doi.org/10.1109/TSE.1977.231145](https://doi.org/10.1109/TSE.1977.231145)
+[https://web.eecs.umich.edu/~weimerw/2020-481F/readings/mutation-testing.pdf](https://web.eecs.umich.edu/~weimerw/2020-481F/readings/mutation-testing.pdf)
 
 </Referencia>
 
 <Referencia tipo="Referência" tema="Ferramentas de Mutação">
 
-PIT Mutation Testing. Basic Concepts e Mutation Operators. Documentação do PIT para Java.
-
-[https://pitest.org/quickstart/basic_concepts/](https://pitest.org/quickstart/basic_concepts/)
+PIT Mutation Testing. Mutation Operators e Basic Concepts. Documentação do PIT para Java.
 
 [https://pitest.org/quickstart/mutators/](https://pitest.org/quickstart/mutators/)
 
-</Referencia>
-
-<Referencia tipo="Artigo" tema="Operadores de Mutação">
-
-Offutt, A. J., Lee, A., Rothermel, G., Untch, R. H., & Zapf, C. (1996). An Experimental Determination of Sufficient Mutant Operators. _ACM Transactions on Software Engineering and Methodology_, 5(2), 99-118.
-
-[https://doi.org/10.1145/227607.227610](https://doi.org/10.1145/227607.227610)
+[https://pitest.org/quickstart/basic_concepts/](https://pitest.org/quickstart/basic_concepts/)
 
 </Referencia>
 
 <Referencia tipo="Referência" tema="Ferramentas de Mutação">
 
-Stryker Mutator. Mutant states and metrics. Documentação do Stryker para JavaScript e TypeScript, C# e Scala.
+Stryker Mutator. Mutant states and metrics e página inicial do projeto.
 
 [https://stryker-mutator.io/docs/mutation-testing-elements/mutant-states-and-metrics/](https://stryker-mutator.io/docs/mutation-testing-elements/mutant-states-and-metrics/)
 
@@ -257,9 +232,9 @@ Stryker Mutator. Mutant states and metrics. Documentação do Stryker para JavaS
 
 <Referencia tipo="Artigo" tema="Mutantes e Defeitos Reais">
 
-Just, R., Jalali, D., Inozemtseva, L., Ernst, M. D., Holmes, R., & Fraser, G. (2014). Are Mutants a Valid Substitute for Real Faults in Software Testing? _Proceedings of the 22nd ACM SIGSOFT International Symposium on Foundations of Software Engineering (FSE 2014)_, 654-665.
+Just, R., Jalali, D., Inozemtseva, L., Ernst, M. D., Holmes, R., & Fraser, G. (2014). Are Mutants a Valid Substitute for Real Faults in Software Testing? _Proceedings of the 22nd ACM SIGSOFT Symposium on the Foundations of Software Engineering (FSE 2014)_, 654-665.
 
-[https://doi.org/10.1145/2635868.2635929](https://doi.org/10.1145/2635868.2635929)
+[https://homes.cs.washington.edu/~mernst/pubs/mutation-effectiveness-fse2014-abstract.html](https://homes.cs.washington.edu/~mernst/pubs/mutation-effectiveness-fse2014-abstract.html)
 
 </Referencia>
 
@@ -273,9 +248,9 @@ mutmut. Mutation testing system for Python. Repositório do projeto.
 
 <Referencia tipo="Artigo" tema="Mutação na Indústria">
 
-Petrović, G., & Ivanković, M. (2018). State of Mutation Testing at Google. _Proceedings of the 40th International Conference on Software Engineering: Software Engineering in Practice (ICSE-SEIP 2018)_.
+Petrović, G., & Ivanković, M. (2018). State of Mutation Testing at Google. _Proceedings of the 40th International Conference on Software Engineering: Software Engineering in Practice (ICSE-SEIP 2018)_, 163-171.
 
-[https://doi.org/10.1145/3183519.3183521](https://doi.org/10.1145/3183519.3183521)
+[https://storage.googleapis.com/gweb-research2023-media/pubtools/4203.pdf](https://storage.googleapis.com/gweb-research2023-media/pubtools/4203.pdf)
 
 </Referencia>
 
@@ -283,22 +258,20 @@ Petrović, G., & Ivanković, M. (2018). State of Mutation Testing at Google. _Pr
 
 [^1]: GAO (2016). _Aviation Security: TSA Should Ensure Testing Data Are Complete and Fully Used to Improve Screener Training and Operations_. GAO-16-704. [https://www.gao.gov/products/gao-16-704](https://www.gao.gov/products/gao-16-704)
 
-[^2]: Jia, Y., & Harman, M. (2011). _An Analysis and Survey of the Development of Mutation Testing_. IEEE TSE. [https://doi.org/10.1109/TSE.2010.62](https://doi.org/10.1109/TSE.2010.62)
+[^2]: Jia, Y., & Harman, M. (2011). _An Analysis and Survey of the Development of Mutation Testing_. IEEE TSE, 37(5). [https://web.eecs.umich.edu/~weimerw/2020-481F/readings/mutation-testing.pdf](https://web.eecs.umich.edu/~weimerw/2020-481F/readings/mutation-testing.pdf)
 
-[^3]: DeMillo, R. A., Lipton, R. J., & Sayward, F. G. (1978). _Hints on Test Data Selection: Help for the Practicing Programmer_. IEEE Computer. [https://doi.org/10.1109/C-M.1978.218136](https://doi.org/10.1109/C-M.1978.218136)
+[^3]: PIT Mutation Testing. _Mutation Operators_. [https://pitest.org/quickstart/mutators/](https://pitest.org/quickstart/mutators/)
 
-[^4]: Hamlet, R. G. (1977). _Testing Programs with the Aid of a Compiler_. IEEE TSE. [https://doi.org/10.1109/TSE.1977.231145](https://doi.org/10.1109/TSE.1977.231145)
+[^4]: PIT Mutation Testing. _Basic Concepts_. [https://pitest.org/quickstart/basic_concepts/](https://pitest.org/quickstart/basic_concepts/)
 
-[^5]: PIT Mutation Testing. _Basic Concepts_ e _Mutation Operators_. [https://pitest.org/quickstart/basic_concepts/](https://pitest.org/quickstart/basic_concepts/)
+[^5]: Stryker Mutator. _Mutant states and metrics_. [https://stryker-mutator.io/docs/mutation-testing-elements/mutant-states-and-metrics/](https://stryker-mutator.io/docs/mutation-testing-elements/mutant-states-and-metrics/)
 
-[^6]: Offutt, A. J. et al. (1996). _An Experimental Determination of Sufficient Mutant Operators_. ACM TOSEM. [https://doi.org/10.1145/227607.227610](https://doi.org/10.1145/227607.227610)
+[^6]: Just, R. et al. (2014). _Are Mutants a Valid Substitute for Real Faults in Software Testing?_ FSE 2014. [https://homes.cs.washington.edu/~mernst/pubs/mutation-effectiveness-fse2014-abstract.html](https://homes.cs.washington.edu/~mernst/pubs/mutation-effectiveness-fse2014-abstract.html)
 
-[^7]: Stryker Mutator. _Mutant states and metrics_. [https://stryker-mutator.io/docs/mutation-testing-elements/mutant-states-and-metrics/](https://stryker-mutator.io/docs/mutation-testing-elements/mutant-states-and-metrics/)
+[^7]: Stryker Mutator. _Página inicial_. [https://stryker-mutator.io/](https://stryker-mutator.io/)
 
-[^8]: Just, R. et al. (2014). _Are Mutants a Valid Substitute for Real Faults in Software Testing?_ FSE 2014. [https://doi.org/10.1145/2635868.2635929](https://doi.org/10.1145/2635868.2635929)
+[^8]: mutmut. _Mutation testing system for Python_. [https://github.com/boxed/mutmut](https://github.com/boxed/mutmut)
 
-[^9]: mutmut. _Mutation testing system for Python_. [https://github.com/boxed/mutmut](https://github.com/boxed/mutmut)
-
-[^10]: Petrović, G., & Ivanković, M. (2018). _State of Mutation Testing at Google_. ICSE-SEIP 2018. [https://doi.org/10.1145/3183519.3183521](https://doi.org/10.1145/3183519.3183521)
+[^9]: Petrović, G., & Ivanković, M. (2018). _State of Mutation Testing at Google_. ICSE-SEIP 2018. [https://storage.googleapis.com/gweb-research2023-media/pubtools/4203.pdf](https://storage.googleapis.com/gweb-research2023-media/pubtools/4203.pdf)
 
 ---
