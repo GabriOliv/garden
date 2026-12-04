@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 800 370" width="800" height="370" role="img" aria-labelledby="tg-t tg-d">
+  <title id="tg-t">O trace de uma matrícula, do 201 ao e-mail · estilo Dossier</title>
+  <desc id="tg-d">Quatro fases sobre o fluxo de matrícula de uma escola de idiomas, desenhado como cascata de seis spans num eixo de tempo ilustrativo: a chamada POST, a gravação no banco, a publicação na fila, o processamento pelo worker, a geração do contrato em PDF e o envio do e-mail. Fase 1: o teste antigo enxerga só a chamada e o banco, e o resto fica tracejado, fora do alcance dele. Fase 2: o trace mostra os seis spans com o mesmo trace id, e uma ligação leva o contexto da publicação ao worker através da fila. Fase 3: um seletor destaca o span do worker e exige pelo menos um; outro destaca o envio do e-mail e confere a duração contra um orçamento ilustrativo de 3 segundos. Fase 4: sem o contexto na mensagem, a ligação se rompe, o worker abre um trace novo sem pai e o seletor não encontra nenhum span do worker no trace da matrícula.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans:wght@400&amp;display=swap');
+    svg { --paper:#f4f4f1; --panel:#e6e6e1; --ink:#0b0c0e; --ink-muted:#50535a; --rule-soft:#c6c7c1; --signal:#002fa7; --signal-tint:#d7dff3; --contrast-error:#b42318; }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper:#0a0b0d; --panel:#16181d; --ink:#eeeeea; --ink-muted:#9ea1a8; --rule-soft:#2c2f36; --signal:#2b7fff; --signal-tint:#101a3c; --contrast-error:#ff6a55; }
+    }
+    .bg { fill: var(--paper); }
+    .gridpt { fill: var(--rule-soft); }
+    .hair { fill: none; stroke: var(--ink); stroke-width: 1; }
+    .soft { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
+    .tab { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
+    .tab-on { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1; }
+    .sigfill { fill: var(--signal); }
+    .tg-span { fill: var(--panel); stroke: var(--ink); stroke-width: 1; }
+    .tg-ghost { fill: none; stroke: var(--ink-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+    .tg-sel { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1.5; }
+    .tg-lost { fill: url(#tg-hatch); stroke: var(--contrast-error); stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .tg-link { fill: none; stroke: var(--signal); stroke-width: 1.5; stroke-dasharray: 4 3; animation: tg-march 1.2s linear infinite; }
+    .tg-broken { fill: none; stroke: var(--contrast-error); stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .tg-x { fill: none; stroke: var(--contrast-error); stroke-width: 2; }
+    .tg-cut { fill: none; stroke: var(--ink-muted); stroke-width: 1; stroke-dasharray: 2 3; }
+    .tg-budget { fill: none; stroke: var(--contrast-error); stroke-width: 1; stroke-dasharray: 4 3; }
+    .tg-tick { fill: none; stroke: var(--signal); stroke-width: 2; }
+    .pt-ground { fill: var(--paper); }
+    .pt-ink { stroke: var(--contrast-error); stroke-width: 1; opacity: .5; }
+    .label { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 10px; font-weight: 500; letter-spacing: .12em; fill: var(--ink); }
+    .body { font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; font-size: 12px; fill: var(--ink); }
+    .muted { fill: var(--ink-muted); }
+    .lsig { fill: var(--signal); }
+    .lerr { fill: var(--contrast-error); }
+    .end { text-anchor: end; }
+    .mid { text-anchor: middle; }
+    @keyframes tg-march { to { stroke-dashoffset: -14; } }
+    @keyframes tg-k1 { 0%{opacity:1} 24%{opacity:1} 25%{opacity:0} 99%{opacity:0} 100%{opacity:1} }
+    @keyframes tg-k2 { 0%{opacity:0} 24%{opacity:0} 25%{opacity:1} 49%{opacity:1} 50%{opacity:0} 100%{opacity:0} }
+    @keyframes tg-k3 { 0%{opacity:0} 49%{opacity:0} 50%{opacity:1} 74%{opacity:1} 75%{opacity:0} 100%{opacity:0} }
+    @keyframes tg-k4 { 0%{opacity:0} 74%{opacity:0} 75%{opacity:1} 99%{opacity:1} 100%{opacity:0} }
+    @keyframes tg-k23 { 0%{opacity:0} 24%{opacity:0} 25%{opacity:1} 74%{opacity:1} 75%{opacity:0} 100%{opacity:0} }
+    @keyframes tg-k234 { 0%{opacity:0} 24%{opacity:0} 25%{opacity:1} 99%{opacity:1} 100%{opacity:0} }
+    .tg-p1 { opacity:1; animation: tg-k1 20s linear infinite; }
+    .tg-p2 { opacity:0; animation: tg-k2 20s linear infinite; }
+    .tg-p3 { opacity:0; animation: tg-k3 20s linear infinite; }
+    .tg-p4 { opacity:0; animation: tg-k4 20s linear infinite; }
+    .tg-p23 { opacity:0; animation: tg-k23 20s linear infinite; }
+    .tg-p234 { opacity:0; animation: tg-k234 20s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .tg-p1 { animation: none; opacity: 1; }
+      .tg-p2, .tg-p3, .tg-p4, .tg-p23, .tg-p234 { animation: none; opacity: 0; }
+      .tg-link { animation: none; }
+    }
+  </style>
+  <defs>
+    <pattern id="tg-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect class="pt-ground" width="5" height="5"/><line class="pt-ink" x1="0" y1="0" x2="0" y2="5"/>
+    </pattern>
+    <pattern id="tg-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle class="gridpt" cx="8" cy="8" r=".6"/></pattern>
+  </defs>
+  <rect class="bg" x="0" y="40" width="800" height="370"/>
+  <rect x="0" y="40" width="800" height="370" fill="url(#tg-grid)"/>
+
+  <!-- abas -->
+  <rect class="tab" x="24" y="46" width="182" height="22"/>
+  <g class="tg-p1"><rect class="tab-on" x="24" y="46" width="182" height="22"/><rect class="sigfill" x="24" y="65" width="182" height="3"/></g>
+  <text class="label" x="34" y="61"><tspan class="lsig">01</tspan> O TESTE ANTIGO</text>
+  <rect class="tab" x="212" y="46" width="182" height="22"/>
+  <g class="tg-p2"><rect class="tab-on" x="212" y="46" width="182" height="22"/><rect class="sigfill" x="212" y="65" width="182" height="3"/></g>
+  <text class="label" x="222" y="61"><tspan class="lsig">02</tspan> O TRACE</text>
+  <rect class="tab" x="400" y="46" width="182" height="22"/>
+  <g class="tg-p3"><rect class="tab-on" x="400" y="46" width="182" height="22"/><rect class="sigfill" x="400" y="65" width="182" height="3"/></g>
+  <text class="label" x="410" y="61"><tspan class="lsig">03</tspan> AS ASSERÇÕES</text>
+  <rect class="tab" x="588" y="46" width="188" height="22"/>
+  <g class="tg-p4"><rect class="tab-on" x="588" y="46" width="188" height="22"/><rect class="sigfill" x="588" y="65" width="188" height="3"/></g>
+  <text class="label" x="598" y="61"><tspan class="lsig">04</tspan> CONTEXTO PERDIDO</text>
+
+  <!-- cabeçalho do trace -->
+  <text class="label muted" x="24" y="88">SPAN</text>
+  <text class="label muted tg-p1" x="776" y="88" text-anchor="end">O TESTE VÊ ATÉ O 201</text>
+  <text class="label lsig tg-p23" x="776" y="88" text-anchor="end">TRACE ID 4BF92F… · 6 SPANS</text>
+  <text class="label lerr tg-p4" x="776" y="88" text-anchor="end">TRACE 4BF92F… · WORKER: 0 SPANS</text>
+
+  <!-- rótulos das linhas -->
+  <text class="label" x="24" y="109">POST /MATRICULAS</text>
+  <text class="label" x="36" y="139">INSERT NO BANCO</text>
+  <text class="label" x="36" y="169">PUBLICAR NA FILA</text>
+  <text class="label" x="24" y="199">WORKER: PROCESSAR</text>
+  <text class="label" x="36" y="229">GERAR CONTRATO</text>
+  <text class="label" x="36" y="259">ENVIAR E-MAIL</text>
+  <line class="soft" x1="30" y1="114" x2="30" y2="164"/>
+  <line class="soft" x1="30" y1="204" x2="30" y2="254"/>
+
+  <!-- spans sempre visíveis: o que o teste antigo já via -->
+  <rect class="tg-span" x="230" y="96" width="140" height="18"/>
+  <rect class="tg-span" x="245" y="126" width="55" height="18"/>
+  <text class="label lsig tg-p1" x="378" y="109">201</text>
+
+  <!-- fase 1: o resto fica fora do alcance -->
+  <g class="tg-p1">
+    <line class="tg-cut" x1="372" y1="90" x2="372" y2="270"/>
+    <rect class="tg-ghost" x="305" y="156" width="55" height="18"/>
+    <rect class="tg-ghost" x="430" y="186" width="290" height="18"/>
+    <rect class="tg-ghost" x="440" y="216" width="140" height="18"/>
+    <rect class="tg-ghost" x="590" y="246" width="120" height="18"/>
+    <text class="label muted mid" x="575" y="199">FORA DO ALCANCE DO TESTE</text>
+  </g>
+
+  <!-- fases 2 a 4: a publicação faz parte do trace -->
+  <rect class="tg-span tg-p234" x="305" y="156" width="55" height="18"/>
+
+  <!-- fases 2 e 3: o worker no mesmo trace -->
+  <g class="tg-p23">
+    <rect class="tg-span" x="430" y="186" width="290" height="18"/>
+    <rect class="tg-span" x="440" y="216" width="140" height="18"/>
+    <rect class="tg-span" x="590" y="246" width="120" height="18"/>
+    <path class="tg-link" d="M360 165 C395 165 395 195 430 195"/>
+    <text class="label muted mid" x="395" y="229">FILA</text>
+  </g>
+  <text class="label lsig tg-p2" x="575" y="199" text-anchor="middle">CONTEXTO DE CRIAÇÃO</text>
+
+  <!-- fase 3: seletores e checagens -->
+  <g class="tg-p3">
+    <rect class="tg-sel" x="430" y="186" width="290" height="18"/>
+    <text class="label lsig mid" x="575" y="199">SELETOR: WORKER · ≥ 1</text>
+    <path class="tg-tick" d="M730 194 L735 200 L745 188"/>
+    <rect class="tg-sel" x="590" y="246" width="120" height="18"/>
+    <text class="label lsig mid" x="650" y="259">&lt; 3 S</text>
+    <line class="tg-budget" x1="740" y1="238" x2="740" y2="272"/>
+    <text class="label lerr end" x="776" y="290">ORÇAMENTO 3 S</text>
+  </g>
+
+  <!-- fase 4: contexto perdido, trace órfão -->
+  <g class="tg-p4">
+    <path class="tg-broken" d="M360 165 C395 165 395 195 430 195"/>
+    <path class="tg-x" d="M388 173 L402 187 M402 173 L388 187"/>
+    <rect class="tg-lost" x="430" y="186" width="290" height="18"/>
+    <rect class="tg-lost" x="440" y="216" width="140" height="18"/>
+    <rect class="tg-lost" x="590" y="246" width="120" height="18"/>
+    <rect class="bg" x="492" y="190" width="166" height="11"/>
+    <text class="label lerr mid" x="575" y="199">TRACE NOVO · SEM PAI</text>
+  </g>
+
+  <!-- eixo -->
+  <line class="hair" x1="220" y1="272" x2="776" y2="272"/>
+  <text class="label muted" x="220" y="290">TEMPO · ESCALA ILUSTRATIVA</text>
+
+  <!-- legendas -->
+  <line class="soft" x1="24" y1="300" x2="776" y2="300"/>
+  <g class="tg-p1">
+    <text class="label lsig" x="24" y="322">FASE 01 · O TESTE ANTIGO</text>
+    <text class="body" x="24" y="345">O teste chama a API, recebe 201 e confere a linha no banco. Fica verde.</text>
+    <text class="body" x="24" y="364">A fila, o worker, o contrato e o e-mail acontecem depois, fora do alcance dele.</text>
+    <text class="label muted" x="24" y="390">O 201 É O COMPROVANTE DO BALCÃO</text>
+  </g>
+  <g class="tg-p2">
+    <text class="label lsig" x="24" y="322">FASE 02 · O TRACE</text>
+    <text class="body" x="24" y="345">Cada etapa vira um span com início e fim, todos com o mesmo trace id.</text>
+    <text class="body" x="24" y="364">O produtor anexa o contexto à mensagem, e o span do worker se liga a ele.</text>
+    <text class="label lsig" x="24" y="390">SEIS SPANS · UM TRACE</text>
+  </g>
+  <g class="tg-p3">
+    <text class="label lsig" x="24" y="322">FASE 03 · AS ASSERÇÕES</text>
+    <text class="body" x="24" y="345">Um seletor acha o span do worker e exige pelo menos um no trace da matrícula.</text>
+    <text class="body" x="24" y="364">Outro pega o envio do e-mail e confere a duração contra o orçamento.</text>
+    <text class="label muted" x="24" y="390">ORÇAMENTO DE 3 S · VALOR ILUSTRATIVO</text>
+  </g>
+  <g class="tg-p4">
+    <text class="label lerr" x="24" y="322">FASE 04 · CONTEXTO PERDIDO</text>
+    <text class="body" x="24" y="345">Sem o contexto na mensagem, o worker abre um span sem pai, em outro trace.</text>
+    <text class="body" x="24" y="364">O seletor não acha o worker no trace da matrícula e o teste fica vermelho.</text>
+    <text class="label lerr" x="24" y="390">O VERMELHO APONTA A INSTRUMENTAÇÃO</text>
+  </g>
+</svg>
