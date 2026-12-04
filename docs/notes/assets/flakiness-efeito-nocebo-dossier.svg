@@ -1,240 +1,226 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 800 350" width="800" height="350" role="img" aria-labelledby="fn-t fn-d">
-  <title id="fn-t">Flakiness e efeito nocebo: quando o vermelho vira ruído — estilo Dossier</title>
-  <desc id="fn-d">Quatro fases de um pipeline com os últimos vinte builds. Na primeira, quase tudo passa e o único vermelho é investigado. Na segunda, um teste instável falha de vez em quando, a segunda execução passa e a confiança do time no vermelho cai. Na terceira, uma falha real aparece no meio das falhas instáveis e é ignorada. Na quarta, os testes instáveis vão para uma quarentena com limite de oito, o pipeline principal fica limpo e o vermelho volta a ser investigado. Uma barra mostra a confiança do time no vermelho em cada fase. Escala ilustrativa.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 800 470" width="800" height="470" role="img" aria-labelledby="fn-t fn-d">
+  <title id="fn-t">Efeito nocebo na flakiness · estilo Dossier</title>
+  <desc id="fn-d">Quatro fases. No histórico de 16 commits, quase tudo passa de primeira e um vermelho isolado manda abrir o log. Depois, falhas instáveis passam ao rodar de novo e rodar de novo vira hábito. Na fase três, a partir de um commit de sexta, três vermelhos seguidos ainda são lidos como ruído e o merge entra. Na quarentena, o teste sai da faixa principal com limite e prazo, a espera fixa vira consulta à fila e o vermelho volta a significar defeito.</desc>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans:wght@400&amp;display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans:wght@400&amp;family=IBM+Plex+Sans+Condensed:wght@600&amp;display=swap');
     svg { --paper:#f4f4f1; --panel:#e6e6e1; --ink:#0b0c0e; --ink-muted:#50535a; --rule-soft:#c6c7c1; --signal:#002fa7; --signal-tint:#d7dff3; --contrast-error:#b42318; }
     @media (prefers-color-scheme: dark) {
       svg { --paper:#0a0b0d; --panel:#16181d; --ink:#eeeeea; --ink-muted:#9ea1a8; --rule-soft:#2c2f36; --signal:#2b7fff; --signal-tint:#101a3c; --contrast-error:#ff6a55; }
     }
-    .bg { fill: var(--paper); }
-    .gridpt { fill: var(--rule-soft); }
-    .hair { fill: none; stroke: var(--ink); stroke-width: 1; }
-    .soft { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
-    .tab { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
-    .tab-on { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1; }
-    .pass { fill: var(--panel); stroke: var(--ink); stroke-width: 1; }
-    .flaky { fill: url(#fn-hatch); stroke: var(--contrast-error); stroke-width: 1; stroke-dasharray: 3 2; }
-    .real { fill: var(--contrast-error); stroke: var(--contrast-error); stroke-width: 1; }
-    .slot { fill: none; stroke: var(--rule-soft); stroke-width: 1; stroke-dasharray: 3 3; }
-    .track { fill: var(--panel); stroke: var(--rule-soft); stroke-width: 1; }
-    .sigfill { fill: var(--signal); }
-    .errfill { fill: var(--contrast-error); }
-    .ptr-sig { fill: var(--signal); }
-    .ptr-err { fill: var(--contrast-error); }
-    .pt-ground { fill: var(--paper); }
-    .pt-err { stroke: var(--contrast-error); stroke-width: 1; }
-    .label { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 10px; font-weight: 500; letter-spacing: .12em; fill: var(--ink); }
-    .body { font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; font-size: 12px; fill: var(--ink); }
-    .muted { fill: var(--ink-muted); }
-    .lsig { fill: var(--signal); }
-    .lerr { fill: var(--contrast-error); }
-    .end { text-anchor: end; }
-    .mid { text-anchor: middle; }
-    @keyframes fn-p0 { 0%, 24% { opacity: 1 } 25%, 100% { opacity: 0 } }
-    @keyframes fn-p1 { 0%, 25% { opacity: 0 } 26%, 49% { opacity: 1 } 50%, 100% { opacity: 0 } }
-    @keyframes fn-p2 { 0%, 50% { opacity: 0 } 51%, 74% { opacity: 1 } 75%, 100% { opacity: 0 } }
-    @keyframes fn-p3 { 0%, 75% { opacity: 0 } 76%, 99% { opacity: 1 } 100% { opacity: 0 } }
-    .fn-p0 { opacity: 0; animation: fn-p0 20s linear infinite; }
-    .fn-p1 { opacity: 0; animation: fn-p1 20s linear infinite; }
-    .fn-p2 { opacity: 0; animation: fn-p2 20s linear infinite; }
-    .fn-p3 { opacity: 0; animation: fn-p3 20s linear infinite; }
+    .fn-bg { fill: var(--paper); }
+    .fn-gridpt { fill: var(--rule-soft); }
+    .fn-soft { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
+    .fn-tab { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
+    .fn-tab-on { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1; }
+    .fn-plate { fill: var(--panel); stroke: var(--ink); stroke-width: 1; }
+    .fn-box { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+    .fn-box-sig { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1; }
+    .fn-sq { fill: var(--panel); stroke: var(--ink); stroke-width: 1; }
+    .fn-sq-sig { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1; }
+    .fn-sq-err { fill: var(--contrast-error); stroke: var(--contrast-error); stroke-width: 1; }
+    .fn-track { fill: var(--panel); stroke: var(--rule-soft); stroke-width: 1; }
+    .fn-sigfill { fill: var(--signal); }
+    .fn-label { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 10px; font-weight: 500; letter-spacing: .12em; fill: var(--ink); }
+    .fn-body { font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; font-size: 12px; fill: var(--ink); }
+    .fn-lsig { fill: var(--signal); }
+    .fn-lerr { fill: var(--contrast-error); }
+    .fn-muted { fill: var(--ink-muted); }
+    .fn-end { text-anchor: end; }
+    .fn-mid { text-anchor: middle; }
+    .fn-p1 { opacity: 0; animation: fn-k1 24s linear infinite; }
+    .fn-p2 { opacity: 0; animation: fn-k2 24s linear infinite; }
+    .fn-p3 { opacity: 0; animation: fn-k3 24s linear infinite; }
+    .fn-p4 { opacity: 0; animation: fn-k4 24s linear infinite; }
+    @keyframes fn-k1 { 0%{opacity:1} 24%{opacity:1} 26%{opacity:0} 100%{opacity:0} }
+    @keyframes fn-k2 { 0%{opacity:0} 24%{opacity:0} 26%{opacity:1} 49%{opacity:1} 51%{opacity:0} 100%{opacity:0} }
+    @keyframes fn-k3 { 0%{opacity:0} 49%{opacity:0} 51%{opacity:1} 74%{opacity:1} 76%{opacity:0} 100%{opacity:0} }
+    @keyframes fn-k4 { 0%{opacity:0} 74%{opacity:0} 76%{opacity:1} 100%{opacity:1} }
     @media (prefers-reduced-motion: reduce) {
-      .fn-p0, .fn-p1, .fn-p2, .fn-p3 { animation: none; }
-      .fn-p0 { opacity: 1; }
+      .fn-p1, .fn-p2, .fn-p3, .fn-p4 { animation: none; }
+      .fn-p1 { opacity: 1; }
+      .fn-p2, .fn-p3, .fn-p4 { opacity: 0; }
     }
   </style>
   <defs>
-    <pattern id="fn-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <rect class="pt-ground" width="4" height="4"/><line class="pt-err" x1="0" y1="0" x2="0" y2="4"/>
-    </pattern>
-    <pattern id="fn-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle class="gridpt" cx="8" cy="8" r=".6"/></pattern>
+    <pattern id="fn-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle class="fn-gridpt" cx="8" cy="8" r=".6"/></pattern>
   </defs>
-  <rect class="bg" y="40" width="800" height="350"/>
-  <rect y="40" width="800" height="350" fill="url(#fn-grid)"/>
+  <rect class="fn-bg" y="40" width="800" height="470"/>
+  <rect y="40" width="800" height="470" fill="url(#fn-grid)"/>
 
-  <!-- Abas: uma fase por aba -->
-  <rect class="tab" x="24" y="46" width="182" height="22"/>
-  <g class="fn-p0"><rect class="tab-on" x="24" y="46" width="182" height="22"/><rect class="sigfill" x="24" y="65" width="182" height="3"/></g>
-  <text class="label" x="34" y="61"><tspan class="lsig">01</tspan> CONFIANÇA</text>
-  <rect class="tab" x="214" y="46" width="182" height="22"/>
-  <g class="fn-p1"><rect class="tab-on" x="214" y="46" width="182" height="22"/><rect class="sigfill" x="214" y="65" width="182" height="3"/></g>
-  <text class="label" x="224" y="61"><tspan class="lsig">02</tspan> RUÍDO</text>
-  <rect class="tab" x="404" y="46" width="182" height="22"/>
-  <g class="fn-p2"><rect class="tab-on" x="404" y="46" width="182" height="22"/><rect class="sigfill" x="404" y="65" width="182" height="3"/></g>
-  <text class="label" x="414" y="61"><tspan class="lsig">03</tspan> DESSENSIBILIZAÇÃO</text>
-  <rect class="tab" x="594" y="46" width="182" height="22"/>
-  <g class="fn-p3"><rect class="tab-on" x="594" y="46" width="182" height="22"/><rect class="sigfill" x="594" y="65" width="182" height="3"/></g>
-  <text class="label" x="604" y="61"><tspan class="lsig">04</tspan> QUARENTENA</text>
+  <!-- abas numeradas -->
+  <rect class="fn-tab" x="24" y="56" width="178" height="22"/>
+  <rect class="fn-tab" x="214" y="56" width="178" height="22"/>
+  <rect class="fn-tab" x="404" y="56" width="178" height="22"/>
+  <rect class="fn-tab" x="594" y="56" width="178" height="22"/>
+  <g class="fn-p1"><rect class="fn-tab-on" x="24" y="56" width="178" height="22"/><rect class="fn-sigfill" x="24" y="75" width="178" height="3"/></g>
+  <g class="fn-p2"><rect class="fn-tab-on" x="214" y="56" width="178" height="22"/><rect class="fn-sigfill" x="214" y="75" width="178" height="3"/></g>
+  <g class="fn-p3"><rect class="fn-tab-on" x="404" y="56" width="178" height="22"/><rect class="fn-sigfill" x="404" y="75" width="178" height="3"/></g>
+  <g class="fn-p4"><rect class="fn-tab-on" x="594" y="56" width="178" height="22"/><rect class="fn-sigfill" x="594" y="75" width="178" height="3"/></g>
+  <text class="fn-label" x="34" y="71"><tspan class="fn-lsig">01</tspan> SIGNIFICA</text>
+  <text class="fn-label" x="224" y="71"><tspan class="fn-lsig">02</tspan> PISCA</text>
+  <text class="fn-label" x="414" y="71"><tspan class="fn-lsig">03</tspan> SE REPETE</text>
+  <text class="fn-label" x="604" y="71"><tspan class="fn-lsig">04</tspan> QUARENTENA</text>
 
-  <!-- Pista principal: últimos 20 builds -->
-  <text class="label muted" x="24" y="92">PIPELINE PRINCIPAL · ÚLTIMOS 20 BUILDS</text>
-  <text class="label muted end" x="776" y="92">MAIS RECENTE →</text>
-  <g class="fn-p0">
-    <rect class="pass" x="40" y="112" width="30" height="30"/>
-    <rect class="pass" x="76" y="112" width="30" height="30"/>
-    <rect class="pass" x="112" y="112" width="30" height="30"/>
-    <rect class="pass" x="148" y="112" width="30" height="30"/>
-    <rect class="pass" x="184" y="112" width="30" height="30"/>
-    <rect class="pass" x="220" y="112" width="30" height="30"/>
-    <rect class="pass" x="256" y="112" width="30" height="30"/>
-    <rect class="pass" x="292" y="112" width="30" height="30"/>
-    <rect class="pass" x="328" y="112" width="30" height="30"/>
-    <rect class="pass" x="364" y="112" width="30" height="30"/>
-    <rect class="pass" x="400" y="112" width="30" height="30"/>
-    <rect class="pass" x="436" y="112" width="30" height="30"/>
-    <rect class="real" x="472" y="112" width="30" height="30"/>
-    <rect class="pass" x="508" y="112" width="30" height="30"/>
-    <rect class="pass" x="544" y="112" width="30" height="30"/>
-    <rect class="pass" x="580" y="112" width="30" height="30"/>
-    <rect class="pass" x="616" y="112" width="30" height="30"/>
-    <rect class="pass" x="652" y="112" width="30" height="30"/>
-    <rect class="pass" x="688" y="112" width="30" height="30"/>
-    <rect class="pass" x="724" y="112" width="30" height="30"/>
-    <text class="label lsig mid" x="487.0" y="104">INVESTIGA</text>
-    <path class="ptr-sig" d="M483.0 106 L491.0 106 L487.0 110 Z"/>
-  </g>
+  <!-- faixa principal -->
+  <rect class="fn-plate" x="24" y="92" width="752" height="184"/>
+  <text class="fn-label" x="36" y="110">HISTÓRICO DO PIPELINE · ÚLTIMOS 16 COMMITS</text>
+  <text class="fn-label fn-end" x="764" y="110">MAIS RECENTE →</text>
+  <rect class="fn-sq" x="36" y="118" width="9" height="9"/>
+  <text class="fn-label fn-muted" x="52" y="126">PASSOU</text>
+  <rect class="fn-sq-sig" x="112" y="118" width="9" height="9"/>
+  <text class="fn-label fn-muted" x="128" y="126">FALHA INSTÁVEL · PASSA AO RODAR DE NOVO</text>
+  <rect class="fn-sq-err" x="424" y="118" width="9" height="9"/>
+  <text class="fn-label fn-muted" x="440" y="126">FALHA QUE SE REPETE</text>
+  <line class="fn-soft" x1="40" y1="242" x2="760" y2="242"/>
+
+  <!-- fase 01: quase tudo passa; um vermelho isolado -->
   <g class="fn-p1">
-    <rect class="pass" x="40" y="112" width="30" height="30"/>
-    <rect class="pass" x="76" y="112" width="30" height="30"/>
-    <rect class="pass" x="112" y="112" width="30" height="30"/>
-    <rect class="flaky" x="148" y="112" width="30" height="30"/>
-    <rect class="pass" x="184" y="112" width="30" height="30"/>
-    <rect class="pass" x="220" y="112" width="30" height="30"/>
-    <rect class="pass" x="256" y="112" width="30" height="30"/>
-    <rect class="flaky" x="292" y="112" width="30" height="30"/>
-    <rect class="pass" x="328" y="112" width="30" height="30"/>
-    <rect class="pass" x="364" y="112" width="30" height="30"/>
-    <rect class="flaky" x="400" y="112" width="30" height="30"/>
-    <rect class="pass" x="436" y="112" width="30" height="30"/>
-    <rect class="pass" x="472" y="112" width="30" height="30"/>
-    <rect class="pass" x="508" y="112" width="30" height="30"/>
-    <rect class="flaky" x="544" y="112" width="30" height="30"/>
-    <rect class="pass" x="580" y="112" width="30" height="30"/>
-    <rect class="pass" x="616" y="112" width="30" height="30"/>
-    <rect class="flaky" x="652" y="112" width="30" height="30"/>
-    <rect class="pass" x="688" y="112" width="30" height="30"/>
-    <rect class="pass" x="724" y="112" width="30" height="30"/>
-    <rect class="pass" x="156" y="148" width="14" height="10"/>
-    <rect class="pass" x="300" y="148" width="14" height="10"/>
-    <rect class="pass" x="408" y="148" width="14" height="10"/>
-    <rect class="pass" x="552" y="148" width="14" height="10"/>
-    <rect class="pass" x="660" y="148" width="14" height="10"/>
-    <text class="label muted" x="24" y="172">↳ RODA DE NOVO, PASSA</text>
+    <rect class="fn-sq" x="40" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="86" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="132" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="178" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="224" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="270" y="204" width="30" height="30"/>
+    <rect class="fn-sq-err" x="316" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="362" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="408" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="454" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="500" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="546" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="592" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="638" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="684" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="730" y="204" width="30" height="30"/>
+    <text class="fn-label fn-lerr" x="36" y="264">ABRE O LOG</text>
+  </g>
+
+  <!-- fase 02: falha instável no primeiro run, verde no segundo -->
+  <g class="fn-p2">
+    <rect class="fn-sq" x="40" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="86" y="204" width="30" height="30"/>
+    <rect class="fn-sq-sig" x="132" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="178" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="224" y="204" width="30" height="30"/>
+    <rect class="fn-sq-sig" x="270" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="316" y="204" width="30" height="30"/>
+    <rect class="fn-sq-sig" x="362" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="408" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="454" y="204" width="30" height="30"/>
+    <rect class="fn-sq-sig" x="500" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="546" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="592" y="204" width="30" height="30"/>
+    <rect class="fn-sq-sig" x="638" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="684" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="730" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="132" y="170" width="30" height="30"/>
+    <rect class="fn-sq" x="270" y="170" width="30" height="30"/>
+    <rect class="fn-sq" x="362" y="170" width="30" height="30"/>
+    <rect class="fn-sq" x="500" y="170" width="30" height="30"/>
+    <rect class="fn-sq" x="638" y="170" width="30" height="30"/>
+    <text class="fn-label fn-lsig" x="36" y="264">↳ RODA DE NOVO, PASSA</text>
+  </g>
+
+  <!-- fase 03: a partir do commit de sexta, três vermelhos seguidos -->
+  <g class="fn-p3">
+    <rect class="fn-sq" x="40" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="86" y="204" width="30" height="30"/>
+    <rect class="fn-sq-sig" x="132" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="178" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="224" y="204" width="30" height="30"/>
+    <rect class="fn-sq-sig" x="270" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="316" y="204" width="30" height="30"/>
+    <rect class="fn-sq-sig" x="362" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="408" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="132" y="170" width="30" height="30"/>
+    <rect class="fn-sq" x="270" y="170" width="30" height="30"/>
+    <rect class="fn-sq" x="362" y="170" width="30" height="30"/>
+    <rect class="fn-sq-err" x="454" y="204" width="30" height="30"/>
+    <rect class="fn-sq-err" x="500" y="204" width="30" height="30"/>
+    <rect class="fn-sq-err" x="546" y="204" width="30" height="30"/>
+    <rect class="fn-sq-err" x="592" y="204" width="30" height="30"/>
+    <rect class="fn-sq-err" x="638" y="204" width="30" height="30"/>
+    <rect class="fn-sq-err" x="684" y="204" width="30" height="30"/>
+    <rect class="fn-sq-err" x="730" y="204" width="30" height="30"/>
+    <rect class="fn-sq-err" x="454" y="170" width="30" height="30"/>
+    <rect class="fn-sq-err" x="500" y="170" width="30" height="30"/>
+    <rect class="fn-sq-err" x="546" y="170" width="30" height="30"/>
+    <rect class="fn-sq-err" x="592" y="170" width="30" height="30"/>
+    <rect class="fn-sq-err" x="638" y="170" width="30" height="30"/>
+    <rect class="fn-sq-err" x="684" y="170" width="30" height="30"/>
+    <rect class="fn-sq-err" x="730" y="170" width="30" height="30"/>
+    <rect class="fn-sq-err" x="454" y="136" width="30" height="30"/>
+    <rect class="fn-sq-err" x="500" y="136" width="30" height="30"/>
+    <rect class="fn-sq-err" x="546" y="136" width="30" height="30"/>
+    <rect class="fn-sq-err" x="592" y="136" width="30" height="30"/>
+    <rect class="fn-sq-err" x="638" y="136" width="30" height="30"/>
+    <rect class="fn-sq-err" x="684" y="136" width="30" height="30"/>
+    <rect class="fn-sq-err" x="730" y="136" width="30" height="30"/>
+    <text class="fn-label fn-muted fn-mid" x="469" y="254">COMMIT DE SEXTA</text>
+    <text class="fn-label fn-lerr" x="36" y="264">TRÊS VERMELHOS · MERGE APROVADO</text>
+  </g>
+
+  <!-- fase 04: teste na quarentena, faixa principal verde na 1ª tentativa -->
+  <g class="fn-p4">
+    <rect class="fn-sq" x="40" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="86" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="132" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="178" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="224" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="270" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="316" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="362" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="408" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="454" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="500" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="546" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="592" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="638" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="684" y="204" width="30" height="30"/>
+    <rect class="fn-sq" x="730" y="204" width="30" height="30"/>
+    <text class="fn-label fn-lerr" x="36" y="264">VERMELHO VOLTA A SIGNIFICAR DEFEITO</text>
+  </g>
+
+  <!-- caixa do teste da confirmação -->
+  <rect class="fn-box" x="24" y="292" width="400" height="86"/>
+  <text class="fn-label" x="36" y="310">O TESTE DA CONFIRMAÇÃO</text>
+  <g class="fn-p1"><text class="fn-label fn-muted" x="36" y="334">ESPERA FIXA · 2 s</text></g>
+  <g class="fn-p2"><text class="fn-label fn-muted" x="36" y="334">ESPERA FIXA · 2 s</text></g>
+  <g class="fn-p3"><text class="fn-label fn-muted" x="36" y="334">ESPERA FIXA · 2 s</text></g>
+  <g class="fn-p4"><text class="fn-label fn-lsig" x="36" y="334">CONSULTA A FILA · INTERVALO CURTO · LIMITE ALTO</text></g>
+
+  <!-- barra de confiança -->
+  <rect class="fn-box" x="440" y="292" width="336" height="86"/>
+  <text class="fn-label" x="452" y="310">CONFIANÇA DO TIME NO VERMELHO</text>
+  <rect class="fn-track" x="452" y="322" width="170" height="12"/>
+  <rect class="fn-sigfill fn-p1" x="452" y="322" width="153" height="12"/>
+  <rect class="fn-sigfill fn-p2" x="452" y="322" width="77" height="12"/>
+  <rect class="fn-sigfill fn-p3" x="452" y="322" width="26" height="12"/>
+  <rect class="fn-sigfill fn-p4" x="452" y="322" width="119" height="12"/>
+  <text class="fn-label fn-muted" x="634" y="332">ESCALA ILUSTRATIVA</text>
+
+  <!-- quarentena: só na fase 04, fora da faixa principal -->
+  <g class="fn-p4">
+    <rect class="fn-box-sig" x="24" y="392" width="752" height="36"/>
+    <text class="fn-label fn-lsig" x="36" y="414">QUARENTENA · LIMITE E PRAZO</text>
+    <text class="fn-label fn-muted fn-end" x="764" y="414">TESTE DA CONFIRMAÇÃO · FORA DA FAIXA PRINCIPAL</text>
+  </g>
+
+  <!-- legendas de rodapé -->
+  <line class="fn-soft" x1="24" y1="440" x2="776" y2="440"/>
+  <g class="fn-p1">
+    <text class="fn-label fn-lsig" x="24" y="458">FASE 01 · O VERMELHO TEM SIGNIFICADO</text>
+    <text class="fn-body" x="24" y="476">Quase todo commit passa de primeira. Quando um fica vermelho, alguém abre o log.</text>
   </g>
   <g class="fn-p2">
-    <rect class="pass" x="40" y="112" width="30" height="30"/>
-    <rect class="pass" x="76" y="112" width="30" height="30"/>
-    <rect class="flaky" x="112" y="112" width="30" height="30"/>
-    <rect class="pass" x="148" y="112" width="30" height="30"/>
-    <rect class="pass" x="184" y="112" width="30" height="30"/>
-    <rect class="flaky" x="220" y="112" width="30" height="30"/>
-    <rect class="pass" x="256" y="112" width="30" height="30"/>
-    <rect class="pass" x="292" y="112" width="30" height="30"/>
-    <rect class="flaky" x="328" y="112" width="30" height="30"/>
-    <rect class="pass" x="364" y="112" width="30" height="30"/>
-    <rect class="pass" x="400" y="112" width="30" height="30"/>
-    <rect class="flaky" x="436" y="112" width="30" height="30"/>
-    <rect class="pass" x="472" y="112" width="30" height="30"/>
-    <rect class="real" x="508" y="112" width="30" height="30"/>
-    <rect class="pass" x="544" y="112" width="30" height="30"/>
-    <rect class="flaky" x="580" y="112" width="30" height="30"/>
-    <rect class="pass" x="616" y="112" width="30" height="30"/>
-    <rect class="pass" x="652" y="112" width="30" height="30"/>
-    <rect class="flaky" x="688" y="112" width="30" height="30"/>
-    <rect class="pass" x="724" y="112" width="30" height="30"/>
-    <text class="label lerr mid" x="523.0" y="104">FALHA REAL · IGNORADA</text>
-    <path class="ptr-err" d="M519.0 106 L527.0 106 L523.0 110 Z"/>
-    <rect class="pass" x="120" y="148" width="14" height="10"/>
-    <rect class="pass" x="228" y="148" width="14" height="10"/>
-    <rect class="pass" x="336" y="148" width="14" height="10"/>
-    <rect class="pass" x="444" y="148" width="14" height="10"/>
-    <rect class="pass" x="588" y="148" width="14" height="10"/>
-    <rect class="pass" x="696" y="148" width="14" height="10"/>
-    <text class="label muted" x="24" y="172">↳ RODA DE NOVO, PASSA</text>
+    <text class="fn-label fn-lsig" x="24" y="458">FASE 02 · O TESTE COMEÇA A PISCAR</text>
+    <text class="fn-body" x="24" y="476">Com o mesmo código, o teste da confirmação falha e passa. Rodar de novo vira hábito.</text>
   </g>
   <g class="fn-p3">
-    <rect class="pass" x="40" y="112" width="30" height="30"/>
-    <rect class="pass" x="76" y="112" width="30" height="30"/>
-    <rect class="pass" x="112" y="112" width="30" height="30"/>
-    <rect class="pass" x="148" y="112" width="30" height="30"/>
-    <rect class="pass" x="184" y="112" width="30" height="30"/>
-    <rect class="pass" x="220" y="112" width="30" height="30"/>
-    <rect class="pass" x="256" y="112" width="30" height="30"/>
-    <rect class="pass" x="292" y="112" width="30" height="30"/>
-    <rect class="pass" x="328" y="112" width="30" height="30"/>
-    <rect class="pass" x="364" y="112" width="30" height="30"/>
-    <rect class="pass" x="400" y="112" width="30" height="30"/>
-    <rect class="pass" x="436" y="112" width="30" height="30"/>
-    <rect class="pass" x="472" y="112" width="30" height="30"/>
-    <rect class="pass" x="508" y="112" width="30" height="30"/>
-    <rect class="pass" x="544" y="112" width="30" height="30"/>
-    <rect class="pass" x="580" y="112" width="30" height="30"/>
-    <rect class="real" x="616" y="112" width="30" height="30"/>
-    <rect class="pass" x="652" y="112" width="30" height="30"/>
-    <rect class="pass" x="688" y="112" width="30" height="30"/>
-    <rect class="pass" x="724" y="112" width="30" height="30"/>
-    <text class="label lsig end" x="646.0" y="104">INVESTIGA</text>
-    <path class="ptr-sig" d="M627.0 106 L635.0 106 L631.0 110 Z"/>
+    <text class="fn-label fn-lsig" x="24" y="458">FASE 03 · TRÊS VERMELHOS NO MESMO COMMIT</text>
+    <text class="fn-body" x="24" y="476">A falha se repete desde um commit, mas a fama do teste decide a leitura. O merge entra.</text>
   </g>
-
-  <!-- Quarentena: até 8 testes -->
-  <text class="label muted" x="24" y="196">QUARENTENA · ATÉ 8 TESTES · FORA DO PIPELINE PRINCIPAL</text>
-  <rect class="slot" x="40" y="204" width="30" height="22"/>
-  <rect class="slot" x="76" y="204" width="30" height="22"/>
-  <rect class="slot" x="112" y="204" width="30" height="22"/>
-  <rect class="slot" x="148" y="204" width="30" height="22"/>
-  <rect class="slot" x="184" y="204" width="30" height="22"/>
-  <rect class="slot" x="220" y="204" width="30" height="22"/>
-  <rect class="slot" x="256" y="204" width="30" height="22"/>
-  <rect class="slot" x="292" y="204" width="30" height="22"/>
-  <g class="fn-p3">
-    <rect class="flaky" x="40" y="204" width="30" height="22"/>
-    <rect class="flaky" x="76" y="204" width="30" height="22"/>
-    <rect class="flaky" x="112" y="204" width="30" height="22"/>
-    <rect class="flaky" x="148" y="204" width="30" height="22"/>
-    <rect class="flaky" x="184" y="204" width="30" height="22"/>
-    <text class="label lsig" x="334" y="219">DONO E PRAZO PARA CADA UM</text>
-  </g>
-
-  <!-- Legenda -->
-  <rect class="pass" x="24" y="240" width="10" height="10"/>
-  <text class="label muted" x="40" y="249">PASSOU</text>
-  <rect class="flaky" x="120" y="240" width="10" height="10"/>
-  <text class="label muted" x="136" y="249">FALHA INSTÁVEL</text>
-  <rect class="real" x="270" y="240" width="10" height="10"/>
-  <text class="label muted" x="286" y="249">FALHA REAL</text>
-  <text class="label muted end" x="776" y="249">ESCALA ILUSTRATIVA</text>
-
-  <!-- Confiança do time no vermelho -->
-  <text class="label" x="24" y="272">CONFIANÇA DO TIME NO VERMELHO</text>
-  <rect class="track" x="24" y="280" width="752" height="12"/>
-  <rect class="sigfill fn-p0" x="24" y="280" width="662" height="12"/>
-  <rect class="sigfill fn-p1" x="24" y="280" width="338" height="12"/>
-  <rect class="errfill fn-p2" x="24" y="280" width="113" height="12"/>
-  <rect class="sigfill fn-p3" x="24" y="280" width="564" height="12"/>
-
-  <line class="soft" x1="24" y1="304" x2="776" y2="304"/>
-
-  <!-- Legenda de cada fase -->
-  <g class="fn-p0">
-  <text class="label lsig" x="24" y="324">FASE 01 — UM VERMELHO, UMA INVESTIGAÇÃO</text>
-  <text class="body" x="24" y="344">Quase todo build passa. Quando um fica vermelho, alguém abre o log no mesmo minuto.</text>
-  <text class="body" x="24" y="362">O vermelho tem significado porque quase nunca aparece sem motivo.</text>
-  </g>
-  <g class="fn-p1">
-  <text class="label lsig" x="24" y="324">FASE 02 — O TESTE DO PIX COMEÇA A PISCAR</text>
-  <text class="body" x="24" y="344">Falhas intermitentes com o mesmo código. A segunda execução passa, e o time aprende a rodar de novo.</text>
-  <text class="body" x="24" y="362">Cada alarme falso ensina que o vermelho pode esperar.</text>
-  </g>
-  <g class="fn-p2">
-  <text class="label lerr" x="24" y="324">FASE 03 — A FALHA REAL CHEGA NO MEIO DO RUÍDO</text>
-  <text class="body" x="24" y="344">Uma regressão de verdade deixa o build vermelho três vezes seguidas, e ninguém abre o log.</text>
-  <text class="body" x="24" y="362">A fama do teste decide a leitura antes da investigação. O defeito entra com aprovação de administrador.</text>
-  </g>
-  <g class="fn-p3">
-  <text class="label lsig" x="24" y="324">FASE 04 — QUARENTENA COM LIMITE</text>
-  <text class="body" x="24" y="344">Os testes instáveis saem do pipeline principal, cada um com dono e prazo para a correção.</text>
-  <text class="body" x="24" y="362">No máximo oito na quarentena, como sugere Fowler. No pipeline principal, vermelho volta a significar defeito.</text>
+  <g class="fn-p4">
+    <text class="fn-label fn-lsig" x="24" y="458">FASE 04 · QUARENTENA E CORREÇÃO</text>
+    <text class="fn-body" x="24" y="476">O teste sai do pipeline principal com limite e prazo, e a espera fixa vira consulta à fila.</text>
   </g>
 </svg>
