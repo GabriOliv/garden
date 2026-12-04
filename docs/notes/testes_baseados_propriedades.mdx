@@ -1,0 +1,233 @@
+---
+sidebar_position: 41
+title: Property-Based Testing
+description: Como deixar o computador sortear cem entradas por teste, conferir se a regra do sistema continua de pé e devolver o menor exemplo que a quebra.
+tags: [stageA, notes, qa, theory, test_cases, unit_testing, automation]
+draft: false
+---
+
+import { Referencia, Referencias } from "@site/src/components/Referencias";
+import { DataTable, Quote, Timeline } from "@gabrioliv/dossier";
+
+# Property-Based Testing
+
+_Em vez de escolher os exemplos, você escreve a regra e deixa a máquina caçar a exceção_
+
+{frontMatter.description}
+
+---
+
+São dez da noite, e o mercadinho da esquina já baixou metade da porta. Jussara passou o dia no caixa e não vai refazer as quatrocentas vendas do turno para saber se errou alguma. Ela confere uma conta só: o dinheiro na gaveta tem que ser igual ao fundo de troco da manhã, mais o que entrou em dinheiro, menos as sangrias que o gerente recolheu à tarde. Se a conta fecha, o dia provavelmente está certo. Se falta dinheiro, ela sabe que existe um erro antes de saber onde ele está. Uma regra que vale para qualquer dia e qualquer cliente faz o trabalho de quatrocentas conferências.
+
+Se você escreve código, provavelmente testa de outro jeito. Escolhe algumas entradas, calcula a resposta de cabeça e confere se o programa concorda. É o teste baseado em exemplos, e ele protege bem as entradas que você escolheu. O defeito que escapa costuma morar numa entrada que ninguém pensou em escrever.
+
+Tiago cuida da função que divide a conta do bar num aplicativo de rachar despesas entre amigos. Os testes dele cobrem 100 reais para 2 pessoas, com 50 para cada, e 90 reais para 3, com 30 para cada. Tudo verde. Na primeira sexta-feira em produção, três amigos dividem uma conta de 100 reais, a função devolve três partes de 33,33, e a soma dá 99,99. Um centavo some. Os exemplos do Tiago eram todos divisões exatas, porque são esses os números que a gente escolhe quando faz conta de cabeça.
+
+O teste baseado em propriedades muda a pergunta. Em vez de perguntar qual é a saída para esta entrada, ele pergunta que regra precisa valer para qualquer entrada. A documentação da fast-check, biblioteca de testes para JavaScript e TypeScript, define propriedade como uma afirmação sobre a relação entre a entrada e a saída do código que deve valer para todos os conjuntos de entradas[^1]. Quando a regra fala de algo que continua verdadeiro aconteça o que acontecer, ela também é chamada de invariante. Na função do Tiago, a propriedade é a conta da Jussara em miniatura: a soma das partes é igual ao total.
+
+A técnica nasceu em setembro de 2000, em Montreal, quando Koen Claessen e John Hughes apresentaram o QuickCheck na ICFP, a conferência internacional de programação funcional da ACM[^2]. No resumo do artigo, as propriedades são escritas como funções da linguagem Haskell e testadas automaticamente com entradas aleatórias, e o programador pode definir os próprios geradores de dados de teste. Vinte anos depois, Hughes escreveu que o método, pioneiro no QuickCheck, passou a ser suportado por várias ferramentas em muitas linguagens de programação[^3]. Em 2015, Thomas Arts, Hughes, Ulf Norell e Hans Svensson relataram um projeto para a Volvo Cars em que traduziram mais de 3.000 páginas de especificação de componentes críticos do AUTOSAR em modelos do QuickCheck e testaram implementações de vários fornecedores[^4]. Os testes gerados expuseram mais de 200 problemas, levados à Volvo e aos fornecedores.
+
+<Timeline
+  events={[
+    { at: "2000", label: "QuickCheck", note: "Claessen e Hughes, para Haskell, na ICFP" },
+    { at: "2015", label: "AUTOSAR na Volvo", note: "mais de 200 problemas expostos" },
+    { at: "2016", label: "How Hypothesis Works", note: "MacIver explica o encolhimento por bytes" },
+    { at: "2019", label: "Hypothesis no JOSS", note: "MacIver e Hatfield-Dodds, para Python" },
+    { at: "2020", label: "How to Specify It!", note: "Hughes compara cinco tipos de propriedade", active: true },
+  ]}
+/>
+
+Com a regra escrita, Tiago precisa de entradas, e quem as fornece é o gerador, a parte da ferramenta que sorteia os valores: um total em centavos, um número de pessoas. Na fast-check, os geradores se chamam _arbitraries_ e podem ser combinados para montar valores mais complexos[^1], como uma lista de itens da conta, cada um com preço e quantidade. O sorteio não é uniforme. Por padrão, a fast-check gera com mais frequência valores pequenos ou extremos, e um inteiro como 1 ou 2 aparece mais do que 171414468[^5].
+
+O gerador também guarda as regras do domínio. Uma conta não tem total negativo e não se divide entre zero pessoas, e o gerador do Tiago só produz contas assim. Hughes faz um alerta sobre essa parte: geradores e funções de encolhimento também têm defeitos, e um erro neles provoca, em outras propriedades, muitas falhas difíceis de depurar[^3]. No tutorial, ele escreve uma propriedade só para conferir que o gerador produz dados válidos, porque dado inválido gera falso positivo em propriedades que nada têm a ver com o defeito.
+
+A fast-check sorteia 100 entradas por teste, e o número pode ser mudado no projeto inteiro ou num teste só[^1]. A Hypothesis, biblioteca equivalente para Python, também usa 100 exemplos por padrão[^6]. Para o Tiago, isso dá cem contas sorteadas a cada execução da suíte, sem que ele escreva nenhuma.
+
+Na primeira execução, a propriedade do Tiago falha numa entrada que ninguém quer ler, algo como 8.317 centavos divididos entre 11 pessoas (os números deste exemplo são ilustrativos). Achar o defeito a partir dela daria trabalho. A ferramenta, então, encolhe a entrada, o que em inglês se chama _shrinking_. Hughes descreve o processo como uma busca gulosa e sistemática por um teste mais simples que ainda falhe: listas perdem elementos, e números descem em direção ao zero[^3]. No exemplo do artigo dele, a propriedade errada de que inverter uma lista devolve a mesma lista falha depois de 5 testes e 3 encolhimentos, com a lista 0, 1, o menor par de inteiros diferentes capaz de derrubá-la. Para Hughes, o encolhimento é uma das características mais úteis da técnica, porque cada parte do contraexemplo final tem a ver com a falha.
+
+A Hypothesis chega ao mesmo lugar por outro caminho. David MacIver, seu autor, explicou em 2016 que ela encolhe a sequência de bytes de onde os valores são tirados, e não o valor pronto, porque encolher a entrada basta para encolher a saída[^7]. A biblioteca foi descrita em 2019 num artigo de MacIver e Zac Hatfield-Dodds no _Journal of Open Source Software_[^8].
+
+No caso do Tiago, a entrada encolhida seria 1 centavo para 2 pessoas. A função arredonda cada parte para baixo, entrega 0 centavo a cada um e esquece o resto da divisão. O defeito cabe numa linha. Como as entradas são sorteadas, as ferramentas guardam o caminho de volta até ele. A fast-check imprime a semente e o caminho da execução que falhou, para que o teste rode de novo direto no contraexemplo reduzido[^9], e a Hypothesis guarda as falhas numa base local e as repete nas execuções seguintes[^6].
+
+<Figure title="DO EXEMPLO À PROPRIEDADE">
+  ![image](./assets/testes-baseados-propriedades-dossier.svg)
+</Figure>
+
+Antes de tudo isso, alguém precisa achar a propriedade, e essa é a parte difícil. O exemplo é fácil de escrever porque você já sabe a resposta, e a regra exige saber o que o código deve garantir. Hughes dedicou a esse problema o tutorial _How to Specify It!_, de 2020[^3]. Ele começa pelo caminho que parece óbvio, calcular o resultado esperado dentro do teste. Para testar a inversão de uma lista, o teste teria uma segunda função de inversão, que não é mais fácil de escrever do que a primeira. Hughes chama essa abordagem de custosa, porque a réplica pode ser tão complexa quanto o código testado, e de pouco valor, porque os enganos da implementação tendem a se repetir no teste.
+
+<Quote source="John Hughes, How to Specify It! (2020)">
+  <span className="ds-hl">Avoid replicating your code in your tests.</span>
+</Quote>
+
+No lugar disso, ele apresenta cinco abordagens e as põe à prova contra oito versões defeituosas de uma árvore binária de busca, com defeitos que vão do sutil ao gritante.
+
+<DataTable
+  caption="Os cinco tipos de propriedade de Hughes, com exemplos ilustrativos na conta do Tiago"
+  columns={[
+    { key: "t", label: "Tipo" },
+    { key: "h", label: "O que confere, segundo Hughes" },
+    { key: "c", label: "Na conta do Tiago" },
+  ]}
+  rows={[
+    { t: "Validade", h: "Toda operação devolve um resultado válido", c: "Nenhuma parte é negativa" },
+    { t: "Pós-condição", h: "Uma relação esperada entre os argumentos e o resultado", c: "A soma das partes é igual ao total" },
+    { t: "Metamórfica", h: "Chamadas relacionadas dão resultados relacionados", c: "Trocar a ordem das pessoas não muda o conjunto das partes" },
+    { t: "Indutiva", h: "Relaciona uma chamada a chamadas com argumentos menores", c: "Um centavo a mais no total muda uma única parte, em um centavo" },
+    { t: "Baseada em modelo", h: "Compara o resultado com uma operação abstrata mais simples", c: "A divisão rápida dá as mesmas partes do rodízio centavo a centavo" },
+  ]}
+/>
+
+O resultado favoreceu os modelos. As propriedades de validade deixaram passar cinco dos oito defeitos. Cada defeito foi pego por pelo menos uma pós-condição, uma propriedade metamórfica e uma baseada em modelo, e as baseadas em modelo acharam os defeitos bem mais rápido. A conclusão de Hughes é que, com pouco tempo, propriedades baseadas em modelo, junto com as de validade, dão o melhor retorno. Quando o modelo é caro de construir ou parecido demais com a implementação, as metamórficas são a alternativa, ao custo de escrever muito mais propriedades. A nota sobre [evals e testes metamórficos](./evals_testes_metamorficos) mostra essa família de regras em sistemas que não têm resposta certa conhecida.
+
+Para o Tiago, o modelo é a versão lenta e óbvia da divisão: distribuir a conta centavo por centavo, em rodízio entre as pessoas, até acabar. Ninguém poria isso em produção, mas dá para conferir de olho, e a função rápida tem que chegar às mesmas partes.
+
+<Figure title="QUAL PROPRIEDADE ESCREVER PRIMEIRO" full>
+
+```mermaid
+%%{init:{'flowchart':{'useMaxWidth':'true'}}}%%
+flowchart LR
+
+	q{"Existe um modelo<br>mais simples que<br>a implementação?"}:::inverse
+	m["<b>Modelo</b><br>mais validade<br>do gerador"]:::signal
+	r{"Chamadas relacionadas<br>dão resultados<br>relacionados?"}:::inverse
+	mt["<b>Metamórficas</b><br>várias, que valem<br>em conjunto"]:::panel
+	p["<b>Pós-condições</b><br>uma relação entre<br>entrada e saída"]:::panel
+	c["<b>Cópia do código</b><br>o teste repete<br>o engano"]:::error
+
+	q l0@==>|"sim"| m
+	q -->|"não ou caro"| r
+	r l1@==>|"sim"| mt
+	r -->|"não"| p
+	p -.->|"se a relação<br>recalcula tudo"| c
+
+	l0@{ animate: true }
+	l1@{ animate: true }
+```
+
+</Figure>
+
+Os exemplos continuam na suíte. Na leitura deste texto, eles fazem algo que regra geral nenhuma faz: mostram a quem chega ao código que 100 reais para 3 pessoas viram 33,34, 33,33 e 33,33. O exemplo fixa o caso que todo mundo conhece, e a propriedade varre o terreno em volta dele. Se você quer saber se os testes que já tem pegam defeitos, a nota sobre [testes de mutação](./testes_mutacao) mostra um jeito de medir.
+
+Jussara fecha o caixa com uma regra, e quando a conta não bate ela não recomeça do zero. Confere a manhã, depois a tarde, depois a hora em que a diferença apareceu, até chegar à venda. O encolhimento faz isso por você. Escolha amanhã uma função do seu código com uma regra clara, como a soma das partes ser igual ao total, ordenar duas vezes dar o mesmo que ordenar uma, ou codificar e decodificar devolver o original. Escreva a regra como propriedade, deixe o gerador sortear as cem entradas e veja o que volta. Se a ferramenta só confirmar o que você já sabia, a regra fica escrita no código. Se ela devolver um centavo perdido, vem junto o menor exemplo que o perde.
+
+---
+
+## Mapa Mental
+
+- **🧾 O caixa da Jussara**
+  - Uma conta só fecha o turno inteiro
+  - A regra avisa do erro antes de dizer onde ele está
+- **🍺 Teste baseado em exemplos**
+  - Você escolhe a entrada e calcula a resposta
+  - Tiago testa só divisões exatas e perde um centavo
+- **📐 Propriedade**
+  - Relação entre entrada e saída que vale para todas as entradas
+  - A soma das partes é igual ao total
+- **📜 Origem e difusão**
+  - QuickCheck, Claessen e Hughes, ICFP 2000
+  - Ferramentas em muitas linguagens
+  - AUTOSAR na Volvo Cars, mais de 200 problemas
+- **🎲 Geradores**
+  - Arbitraries combinados montam entradas maiores
+  - Viés para valores pequenos ou extremos
+  - O gerador respeita o domínio e também precisa de teste
+  - 100 execuções por padrão na fast-check e na Hypothesis
+- **🪜 Encolhimento**
+  - Busca gulosa pelo menor caso que ainda falha
+  - 1 centavo para 2 pessoas mostra o arredondamento
+  - Semente e base de falhas para repetir o caso
+- **🧩 Achar a propriedade**
+  - Não replicar o código no teste
+  - Validade, pós-condição, metamórfica, indutiva e modelo
+  - Modelo achou todos os defeitos e mais rápido
+- **🤝 Exemplos e propriedades juntos**
+  - O exemplo documenta o caso conhecido
+  - A propriedade varre o terreno em volta
+
+---
+
+## Referências
+
+<Referencias>
+
+<Referencia tipo="Artigo" tema="Origem do QuickCheck">
+
+Claessen, K., & Hughes, J. (2000). QuickCheck: a lightweight tool for random testing of Haskell programs. _Proceedings of the 5th ACM SIGPLAN International Conference on Functional Programming (ICFP '00)_, 268-279. Registro no repositório da Chalmers University of Technology.
+
+[https://research.chalmers.se/publication/237427](https://research.chalmers.se/publication/237427)
+
+</Referencia>
+
+<Referencia tipo="Artigo" tema="Tipos de propriedade e encolhimento">
+
+Hughes, J. (2020). How to Specify It! A Guide to Writing Properties of Pure Functions. _Trends in Functional Programming (TFP 2019)_, Lecture Notes in Computer Science, 12053, 58-83. Registro e texto completo no repositório da Chalmers University of Technology.
+
+[https://research.chalmers.se/publication/517894](https://research.chalmers.se/publication/517894)
+
+</Referencia>
+
+<Referencia tipo="Artigo" tema="QuickCheck na indústria">
+
+Arts, T., Hughes, J., Norell, U., & Svensson, H. (2015). Testing AUTOSAR software with QuickCheck. _2015 IEEE Eighth International Conference on Software Testing, Verification and Validation Workshops (ICSTW)_. Registro no repositório da Chalmers University of Technology.
+
+[https://research.chalmers.se/publication/219899](https://research.chalmers.se/publication/219899)
+
+</Referencia>
+
+<Referencia tipo="Artigo" tema="Hypothesis">
+
+MacIver, D. R., & Hatfield-Dodds, Z. (2019). Hypothesis: A new approach to property-based testing. _Journal of Open Source Software_, 4(43), 1891.
+
+[https://joss.theoj.org/papers/10.21105/joss.01891](https://joss.theoj.org/papers/10.21105/joss.01891)
+
+</Referencia>
+
+<Referencia tipo="Referência" tema="Encolhimento na Hypothesis">
+
+MacIver, D. R. (2016). How Hypothesis Works. _Hypothesis Works_.
+
+[https://hypothesis.works/articles/how-hypothesis-works/](https://hypothesis.works/articles/how-hypothesis-works/)
+
+</Referencia>
+
+<Referencia tipo="Referência" tema="Configuração da Hypothesis">
+
+Hypothesis. Documentação: API reference (settings, max_examples, database).
+
+[https://hypothesis.readthedocs.io/en/latest/reference/api.html](https://hypothesis.readthedocs.io/en/latest/reference/api.html)
+
+</Referencia>
+
+<Referencia tipo="Referência" tema="fast-check">
+
+fast-check. Documentação: What is Property-Based Testing?, Values e Read test reports.
+
+[https://fast-check.dev/docs/introduction/what-is-property-based-testing/](https://fast-check.dev/docs/introduction/what-is-property-based-testing/)
+
+[https://fast-check.dev/docs/core-blocks/plugins/values/](https://fast-check.dev/docs/core-blocks/plugins/values/)
+
+[https://fast-check.dev/docs/tutorials/quick-start/read-test-reports/](https://fast-check.dev/docs/tutorials/quick-start/read-test-reports/)
+
+</Referencia>
+
+</Referencias>
+
+[^1]: fast-check. _What is Property-Based Testing?_ [https://fast-check.dev/docs/introduction/what-is-property-based-testing/](https://fast-check.dev/docs/introduction/what-is-property-based-testing/)
+
+[^2]: Claessen, K., & Hughes, J. (2000). _QuickCheck: a lightweight tool for random testing of Haskell programs_. ICFP '00. [https://research.chalmers.se/publication/237427](https://research.chalmers.se/publication/237427)
+
+[^3]: Hughes, J. (2020). _How to Specify It! A Guide to Writing Properties of Pure Functions_. TFP 2019, LNCS 12053. [https://research.chalmers.se/publication/517894](https://research.chalmers.se/publication/517894)
+
+[^4]: Arts, T., Hughes, J., Norell, U., & Svensson, H. (2015). _Testing AUTOSAR software with QuickCheck_. ICSTW 2015. [https://research.chalmers.se/publication/219899](https://research.chalmers.se/publication/219899)
+
+[^5]: fast-check. _Values_ (plugin `unbiased` e o viés padrão da geração). [https://fast-check.dev/docs/core-blocks/plugins/values/](https://fast-check.dev/docs/core-blocks/plugins/values/)
+
+[^6]: Hypothesis. _API reference_ (`max_examples` e `database`). [https://hypothesis.readthedocs.io/en/latest/reference/api.html](https://hypothesis.readthedocs.io/en/latest/reference/api.html)
+
+[^7]: MacIver, D. R. (2016). _How Hypothesis Works_. [https://hypothesis.works/articles/how-hypothesis-works/](https://hypothesis.works/articles/how-hypothesis-works/)
+
+[^8]: MacIver, D. R., & Hatfield-Dodds, Z. (2019). _Hypothesis: A new approach to property-based testing_. Journal of Open Source Software, 4(43), 1891. [https://joss.theoj.org/papers/10.21105/joss.01891](https://joss.theoj.org/papers/10.21105/joss.01891)
+
+[^9]: fast-check. _Read test reports_. [https://fast-check.dev/docs/tutorials/quick-start/read-test-reports/](https://fast-check.dev/docs/tutorials/quick-start/read-test-reports/)
+
+---

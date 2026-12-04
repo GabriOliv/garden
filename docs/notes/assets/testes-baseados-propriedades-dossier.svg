@@ -1,0 +1,277 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 800 400" width="800" height="400" role="img" aria-labelledby="pb-t pb-d">
+  <title id="pb-t">Do exemplo à propriedade: gerador, falha e encolhimento, estilo Dossier</title>
+  <desc id="pb-d">Gráfico de total da conta em centavos por número de pessoas, em quatro fases. Na primeira, dois exemplos escolhidos à mão, 100 reais para 2 pessoas e 90 reais para 3, passam na propriedade de que a soma das partes é igual ao total. Na segunda, um gerador sorteia cem entradas, com mais pontos perto dos valores pequenos e dos extremos. Na terceira, uma entrada sorteada, 8.317 centavos para 11 pessoas, quebra a propriedade. Na quarta, o encolhimento reduz essa entrada passo a passo até 1 centavo para 2 pessoas, em que as partes somam 0. Escala e valores ilustrativos.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans:wght@400&amp;display=swap');
+    svg { --paper:#f4f4f1; --panel:#e6e6e1; --ink:#0b0c0e; --ink-muted:#50535a; --rule-soft:#c6c7c1; --signal:#002fa7; --signal-tint:#d7dff3; --contrast-error:#b42318; }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper:#0a0b0d; --panel:#16181d; --ink:#eeeeea; --ink-muted:#9ea1a8; --rule-soft:#2c2f36; --signal:#2b7fff; --signal-tint:#101a3c; --contrast-error:#ff6a55; }
+    }
+    .bg { fill: var(--paper); }
+    .gridpt { fill: var(--rule-soft); }
+    .hair { fill: none; stroke: var(--ink); stroke-width: 1; }
+    .soft { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
+    .ptr { fill: var(--ink); }
+    .tab { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
+    .tab-on { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1; }
+    .plate { fill: var(--panel); stroke: var(--ink); stroke-width: 1; }
+    .box { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+    .box-sig { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1; }
+    .box-err { fill: var(--paper); stroke: var(--contrast-error); stroke-width: 1.5; }
+    .ex { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1.5; }
+    .dot { fill: var(--ink-muted); }
+    .fail { fill: var(--contrast-error); }
+    .ring-err { fill: none; stroke: var(--contrast-error); stroke-width: 1.5; }
+    .path-err { fill: none; stroke: var(--contrast-error); stroke-width: 1; stroke-dasharray: 3 3; }
+    .sigfill { fill: var(--signal); }
+    .label { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 10px; font-weight: 500; letter-spacing: .12em; fill: var(--ink); }
+    .body { font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; font-size: 12px; fill: var(--ink); }
+    .muted { fill: var(--ink-muted); }
+    .lsig { fill: var(--signal); }
+    .lerr { fill: var(--contrast-error); }
+    .end { text-anchor: end; }
+    .mid { text-anchor: middle; }
+    @keyframes pb-k1 { 0%{opacity:1} 24%{opacity:1} 25%{opacity:0} 100%{opacity:0} }
+    @keyframes pb-k2 { 0%{opacity:0} 25%{opacity:0} 26%{opacity:1} 49%{opacity:1} 50%{opacity:0} 100%{opacity:0} }
+    @keyframes pb-k3 { 0%{opacity:0} 50%{opacity:0} 51%{opacity:1} 74%{opacity:1} 75%{opacity:0} 100%{opacity:0} }
+    @keyframes pb-k4 { 0%{opacity:0} 75%{opacity:0} 76%{opacity:1} 99%{opacity:1} 100%{opacity:0} }
+    @keyframes pb-k24 { 0%{opacity:0} 25%{opacity:0} 26%{opacity:1} 74%{opacity:1} 75%{opacity:.25} 99%{opacity:.25} 100%{opacity:0} }
+    @keyframes pb-k34 { 0%{opacity:0} 50%{opacity:0} 51%{opacity:1} 99%{opacity:1} 100%{opacity:0} }
+    .pb-p1 { opacity:1; animation: pb-k1 24s linear infinite; }
+    .pb-p2 { opacity:0; animation: pb-k2 24s linear infinite; }
+    .pb-p3 { opacity:0; animation: pb-k3 24s linear infinite; }
+    .pb-p4 { opacity:0; animation: pb-k4 24s linear infinite; }
+    .pb-p24 { opacity:0; animation: pb-k24 24s linear infinite; }
+    .pb-p34 { opacity:0; animation: pb-k34 24s linear infinite; }
+
+    @keyframes pb-s0 { 0%{opacity:0} 76%{opacity:0} 77%{opacity:1} 99%{opacity:1} 100%{opacity:0} }
+    .pb-s0 { opacity:0; animation: pb-s0 24s linear infinite; }
+    @keyframes pb-s1 { 0%{opacity:0} 79%{opacity:0} 80%{opacity:1} 99%{opacity:1} 100%{opacity:0} }
+    .pb-s1 { opacity:0; animation: pb-s1 24s linear infinite; }
+    @keyframes pb-s2 { 0%{opacity:0} 82%{opacity:0} 83%{opacity:1} 99%{opacity:1} 100%{opacity:0} }
+    .pb-s2 { opacity:0; animation: pb-s2 24s linear infinite; }
+    @keyframes pb-s3 { 0%{opacity:0} 85%{opacity:0} 86%{opacity:1} 99%{opacity:1} 100%{opacity:0} }
+    .pb-s3 { opacity:0; animation: pb-s3 24s linear infinite; }
+    @keyframes pb-s4 { 0%{opacity:0} 88%{opacity:0} 89%{opacity:1} 99%{opacity:1} 100%{opacity:0} }
+    .pb-s4 { opacity:0; animation: pb-s4 24s linear infinite; }
+    @keyframes pb-s5 { 0%{opacity:0} 91%{opacity:0} 92%{opacity:1} 99%{opacity:1} 100%{opacity:0} }
+    .pb-s5 { opacity:0; animation: pb-s5 24s linear infinite; }
+    @keyframes pb-s6 { 0%{opacity:0} 94%{opacity:0} 95%{opacity:1} 99%{opacity:1} 100%{opacity:0} }
+    .pb-s6 { opacity:0; animation: pb-s6 24s linear infinite; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <pattern id="pb-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle class="gridpt" cx="8" cy="8" r=".6"/></pattern>
+  </defs>
+  <rect class="bg" x="0" y="40" width="800" height="400"/>
+  <rect x="0" y="40" width="800" height="400" fill="url(#pb-grid)"/>
+  <rect class="tab" x="24" y="46" width="182" height="22"/>
+  <g class="pb-p1"><rect class="tab-on" x="24" y="46" width="182" height="22"/><rect class="sigfill" x="24" y="65" width="182" height="3"/></g>
+  <text class="label" x="34" y="61"><tspan class="lsig">01</tspan> EXEMPLOS</text>
+  <rect class="tab" x="214" y="46" width="182" height="22"/>
+  <g class="pb-p2"><rect class="tab-on" x="214" y="46" width="182" height="22"/><rect class="sigfill" x="214" y="65" width="182" height="3"/></g>
+  <text class="label" x="224" y="61"><tspan class="lsig">02</tspan> GERADOR</text>
+  <rect class="tab" x="404" y="46" width="182" height="22"/>
+  <g class="pb-p3"><rect class="tab-on" x="404" y="46" width="182" height="22"/><rect class="sigfill" x="404" y="65" width="182" height="3"/></g>
+  <text class="label" x="414" y="61"><tspan class="lsig">03</tspan> FALHA</text>
+  <rect class="tab" x="594" y="46" width="182" height="22"/>
+  <g class="pb-p4"><rect class="tab-on" x="594" y="46" width="182" height="22"/><rect class="sigfill" x="594" y="65" width="182" height="3"/></g>
+  <text class="label" x="604" y="61"><tspan class="lsig">04</tspan> ENCOLHIMENTO</text>
+  <rect class="plate" x="24" y="80" width="500" height="258"/>
+  <text class="label" x="34" y="96">CONTAS TESTADAS</text>
+  <text class="label muted end" x="514" y="96">ESCALA ILUSTRATIVA</text>
+  <line class="hair" x1="70" y1="294" x2="508" y2="294"/>
+  <path class="ptr" d="M508 290 L514 294 L508 298 Z"/>
+  <line class="hair" x1="70" y1="294" x2="70" y2="122"/>
+  <path class="ptr" d="M66 122 L70 116 L74 122 Z"/>
+  <line class="soft" x1="70" y1="294.0" x2="500" y2="294.0"/>
+  <text class="label muted end" x="62" y="297.0">1</text>
+  <line class="soft" x1="70" y1="248.2" x2="500" y2="248.2"/>
+  <text class="label muted end" x="62" y="251.2">4</text>
+  <line class="soft" x1="70" y1="187.1" x2="500" y2="187.1"/>
+  <text class="label muted end" x="62" y="190.1">8</text>
+  <line class="soft" x1="70" y1="126.0" x2="500" y2="126.0"/>
+  <text class="label muted end" x="62" y="129.0">12</text>
+  <text class="label muted mid" x="70.0" y="310">0</text>
+  <text class="label muted mid" x="285.0" y="310">R$ 50</text>
+  <text class="label muted mid" x="500.0" y="310">R$ 100</text>
+  <text class="label muted" x="80" y="122">PESSOAS</text>
+  <text class="label muted end" x="514" y="326">TOTAL EM CENTAVOS</text>
+  <g class="pb-p24">
+    <circle class="dot" cx="71.5" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="496.9" cy="263.5" r="2.2"/>
+    <circle class="dot" cx="105.0" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="313.1" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="113.6" cy="278.7" r="2.2"/>
+    <circle class="dot" cx="102.8" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="137.9" cy="248.2" r="2.2"/>
+    <circle class="dot" cx="142.6" cy="232.9" r="2.2"/>
+    <circle class="dot" cx="140.6" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="205.4" cy="278.7" r="2.2"/>
+    <circle class="dot" cx="494.0" cy="202.4" r="2.2"/>
+    <circle class="dot" cx="242.0" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="497.4" cy="232.9" r="2.2"/>
+    <circle class="dot" cx="127.7" cy="278.7" r="2.2"/>
+    <circle class="dot" cx="367.1" cy="232.9" r="2.2"/>
+    <circle class="dot" cx="473.7" cy="187.1" r="2.2"/>
+    <circle class="dot" cx="88.4" cy="202.4" r="2.2"/>
+    <circle class="dot" cx="70.3" cy="217.6" r="2.2"/>
+    <circle class="dot" cx="238.0" cy="248.2" r="2.2"/>
+    <circle class="dot" cx="383.9" cy="278.7" r="2.2"/>
+    <circle class="dot" cx="85.9" cy="126.0" r="2.2"/>
+    <circle class="dot" cx="168.0" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="243.1" cy="156.5" r="2.2"/>
+    <circle class="dot" cx="499.7" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="104.3" cy="217.6" r="2.2"/>
+    <circle class="dot" cx="338.0" cy="126.0" r="2.2"/>
+    <circle class="dot" cx="72.3" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="486.8" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="91.6" cy="156.5" r="2.2"/>
+    <circle class="dot" cx="433.1" cy="126.0" r="2.2"/>
+    <circle class="dot" cx="108.0" cy="171.8" r="2.2"/>
+    <circle class="dot" cx="464.0" cy="278.7" r="2.2"/>
+    <circle class="dot" cx="179.7" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="71.8" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="71.5" cy="278.7" r="2.2"/>
+    <circle class="dot" cx="357.4" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="88.0" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="398.3" cy="278.7" r="2.2"/>
+    <circle class="dot" cx="251.2" cy="263.5" r="2.2"/>
+    <circle class="dot" cx="433.7" cy="156.5" r="2.2"/>
+    <circle class="dot" cx="499.8" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="439.6" cy="126.0" r="2.2"/>
+    <circle class="dot" cx="254.0" cy="156.5" r="2.2"/>
+    <circle class="dot" cx="74.7" cy="263.5" r="2.2"/>
+    <circle class="dot" cx="207.5" cy="126.0" r="2.2"/>
+    <circle class="dot" cx="229.7" cy="263.5" r="2.2"/>
+    <circle class="dot" cx="89.7" cy="263.5" r="2.2"/>
+    <circle class="dot" cx="165.2" cy="187.1" r="2.2"/>
+    <circle class="dot" cx="316.2" cy="126.0" r="2.2"/>
+    <circle class="dot" cx="74.6" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="174.5" cy="126.0" r="2.2"/>
+    <circle class="dot" cx="407.8" cy="126.0" r="2.2"/>
+    <circle class="dot" cx="184.4" cy="126.0" r="2.2"/>
+    <circle class="dot" cx="95.2" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="375.7" cy="278.7" r="2.2"/>
+    <circle class="dot" cx="348.9" cy="202.4" r="2.2"/>
+    <circle class="dot" cx="71.7" cy="126.0" r="2.2"/>
+    <circle class="dot" cx="158.7" cy="232.9" r="2.2"/>
+    <circle class="dot" cx="489.8" cy="126.0" r="2.2"/>
+    <circle class="dot" cx="316.9" cy="248.2" r="2.2"/>
+    <circle class="dot" cx="289.6" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="168.1" cy="171.8" r="2.2"/>
+    <circle class="dot" cx="218.7" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="471.3" cy="248.2" r="2.2"/>
+    <circle class="dot" cx="112.9" cy="126.0" r="2.2"/>
+    <circle class="dot" cx="111.3" cy="171.8" r="2.2"/>
+    <circle class="dot" cx="402.3" cy="248.2" r="2.2"/>
+    <circle class="dot" cx="500.0" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="289.5" cy="263.5" r="2.2"/>
+    <circle class="dot" cx="462.0" cy="217.6" r="2.2"/>
+    <circle class="dot" cx="492.8" cy="171.8" r="2.2"/>
+    <circle class="dot" cx="73.0" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="500.0" cy="126.0" r="2.2"/>
+    <circle class="dot" cx="84.8" cy="126.0" r="2.2"/>
+    <circle class="dot" cx="210.5" cy="263.5" r="2.2"/>
+    <circle class="dot" cx="493.0" cy="126.0" r="2.2"/>
+    <circle class="dot" cx="252.9" cy="126.0" r="2.2"/>
+    <circle class="dot" cx="212.7" cy="126.0" r="2.2"/>
+    <circle class="dot" cx="70.7" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="70.1" cy="202.4" r="2.2"/>
+    <circle class="dot" cx="178.8" cy="126.0" r="2.2"/>
+    <circle class="dot" cx="328.0" cy="171.8" r="2.2"/>
+    <circle class="dot" cx="224.7" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="184.7" cy="126.0" r="2.2"/>
+    <circle class="dot" cx="183.7" cy="141.3" r="2.2"/>
+    <circle class="dot" cx="102.1" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="86.6" cy="217.6" r="2.2"/>
+    <circle class="dot" cx="129.6" cy="141.3" r="2.2"/>
+    <circle class="dot" cx="403.2" cy="171.8" r="2.2"/>
+    <circle class="dot" cx="78.6" cy="126.0" r="2.2"/>
+    <circle class="dot" cx="255.6" cy="126.0" r="2.2"/>
+    <circle class="dot" cx="252.2" cy="248.2" r="2.2"/>
+    <circle class="dot" cx="492.2" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="199.1" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="132.4" cy="126.0" r="2.2"/>
+    <circle class="dot" cx="339.9" cy="171.8" r="2.2"/>
+    <circle class="dot" cx="497.5" cy="156.5" r="2.2"/>
+    <circle class="dot" cx="70.9" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="71.8" cy="294.0" r="2.2"/>
+    <circle class="dot" cx="82.2" cy="294.0" r="2.2"/>
+  </g>
+  <g class="pb-p1">
+    <circle class="ex" cx="500.0" cy="278.7" r="6"/>
+    <text class="label lsig end" x="488.0" y="282.7">R$ 100 ÷ 2</text>
+    <circle class="ex" cx="457.0" cy="263.5" r="6"/>
+    <text class="label lsig end" x="445.0" y="267.5">R$ 90 ÷ 3</text>
+  </g>
+  <g class="pb-p34">
+    <circle class="fail" cx="427.6" cy="141.3" r="4"/>
+    <circle class="ring-err" cx="427.6" cy="141.3" r="10"/>
+  </g>
+  <text class="label lerr end pb-p3" x="411.6" y="145.3">8.317 ¢ ÷ 11</text>
+  <path class="path-err pb-p4" d="M427.6 141.3 L248.8 217.6 L159.4 263.5 L114.7 278.7 L81.1 278.7 L72.8 278.7 L70.0 278.7"/>
+  <circle class="fail pb-s1" cx="248.8" cy="217.6" r="3"/>
+  <circle class="fail pb-s2" cx="159.4" cy="263.5" r="3"/>
+  <circle class="fail pb-s3" cx="114.7" cy="278.7" r="3"/>
+  <circle class="fail pb-s4" cx="81.1" cy="278.7" r="3"/>
+  <circle class="fail pb-s5" cx="72.8" cy="278.7" r="3"/>
+  <circle class="fail pb-s6" cx="70.0" cy="278.7" r="3"/>
+  <g class="pb-s6"><circle class="ring-err" cx="70.0" cy="278.7" r="10"/><text class="label lerr" x="86.0" y="258.7">1 ¢ ÷ 2</text></g>
+  <rect class="box" x="540" y="80" width="236" height="74"/>
+  <text class="label muted" x="552" y="98">PROPRIEDADE</text>
+  <text class="body" x="552" y="122">soma das partes = total</text>
+  <text class="label muted" x="552" y="142">PARA QUALQUER CONTA</text>
+  <g class="pb-p1">
+    <rect class="box-sig" x="540" y="166" width="236" height="172"/>
+    <text class="label lsig" x="552" y="186">2 EXEMPLOS · PASSAM</text>
+    <text class="body" x="552" y="212">10000 ÷ 2 → 5000 + 5000</text>
+    <text class="body" x="552" y="234">9000 ÷ 3 → 3000 × 3</text>
+    <text class="body muted" x="552" y="256">só divisões exatas</text>
+    <text class="label muted" x="552" y="278">ESCOLHIDOS À MÃO</text>
+  </g>
+  <g class="pb-p2">
+    <rect class="box" x="540" y="166" width="236" height="172"/>
+    <text class="label lsig" x="552" y="186">100 ENTRADAS SORTEADAS</text>
+    <text class="body" x="552" y="212">mais pontos perto do zero</text>
+    <text class="body" x="552" y="234">e dos extremos</text>
+    <text class="body muted" x="552" y="256">contas válidas: total ≥ 0,</text>
+    <text class="body muted" x="552" y="278">pessoas ≥ 1</text>
+  </g>
+  <g class="pb-p3">
+    <rect class="box-err" x="540" y="166" width="236" height="172"/>
+    <text class="label lerr" x="552" y="186">FALHA ENCONTRADA</text>
+    <text class="body" x="552" y="212">8317 ÷ 11 → 756 × 11</text>
+    <text class="body" x="552" y="234">soma 8316 ≠ 8317</text>
+    <text class="body muted" x="552" y="256">entrada difícil de ler</text>
+    <text class="label muted" x="552" y="278">CONTRAEXEMPLO BRUTO</text>
+  </g>
+  <g class="pb-p4">
+    <rect class="box-err" x="540" y="166" width="236" height="172"/>
+    <text class="label lerr" x="552" y="186">MENOR CASO QUE FALHA</text>
+    <text class="body" x="552" y="212">1 ÷ 2 → 0 + 0</text>
+    <text class="body" x="552" y="234">soma 0 ≠ 1</text>
+    <text class="body muted" x="552" y="256">o resto da divisão some</text>
+    <text class="label muted" x="552" y="278">6 PASSOS DE ENCOLHIMENTO</text>
+  </g>
+  <g class="pb-p1">
+    <text class="label lsig" x="24" y="366">FASE 01 · EXEMPLOS</text>
+    <text class="body" x="24" y="390">O teste baseado em exemplos confere as entradas que alguém escolheu.</text>
+    <text class="body" x="24" y="409">As duas são divisões exatas, e por isso as duas passam.</text>
+  </g>
+  <g class="pb-p2">
+    <text class="label lsig" x="24" y="366">FASE 02 · GERADOR</text>
+    <text class="body" x="24" y="390">O gerador sorteia cem contas válidas por execução, com viés para</text>
+    <text class="body" x="24" y="409">valores pequenos e extremos, e a propriedade é conferida em cada uma.</text>
+  </g>
+  <g class="pb-p3">
+    <text class="label lsig" x="24" y="366">FASE 03 · FALHA</text>
+    <text class="body" x="24" y="390">Uma conta sorteada quebra a regra: a soma das partes fica um centavo</text>
+    <text class="body" x="24" y="409">abaixo do total. A entrada é grande demais para mostrar a causa.</text>
+  </g>
+  <g class="pb-p4">
+    <text class="label lsig" x="24" y="366">FASE 04 · ENCOLHIMENTO</text>
+    <text class="body" x="24" y="390">A ferramenta reduz total e pessoas enquanto a falha continua,</text>
+    <text class="body" x="24" y="409">até 1 centavo para 2 pessoas, em que o arredondamento salta à vista.</text>
+  </g>
+</svg>
