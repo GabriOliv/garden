@@ -60,8 +60,6 @@ function lastLdItem(html: string) {
   return items.reduce((a, b) => (b.position > a.position ? b : a));
 }
 
-const noSlash = (p: string) => p.replace(/\/+$/, "");
-
 /** Itens do breadcrumb depois da casinha, com texto e `href`; confere que o primeiro é a casinha. */
 async function crumbs(page: Page) {
   const nav = page.locator(BREADCRUMB);
@@ -197,9 +195,10 @@ test("CRUMB-08 JSON-LD BreadcrumbList termina na página atual, com URL e rótul
     expect(response!.status(), path).toBe(200);
     await expect(page.locator(BREADCRUMB), path).toBeVisible();
     const last = lastLdItem(await response!.text());
-    const url = noSlash(new URL(page.url()).pathname);
-    expect(url, path).toBe(noSlash(`/garden/${path}`));
-    expect(noSlash(new URL(last.item).pathname), path).toBe(url);
+    const url = new URL(page.url()).pathname;
+    expect(url, path).toBe(`/garden/${path}`);
+    // A URL do JSON-LD é a da página, sem barra a mais: `/garden/concepts`, não `/garden/concepts/`.
+    expect(new URL(last.item).pathname, path).toBe(url);
     expect(last.name, path).toBe(label);
   }
 });

@@ -9,12 +9,12 @@ import Link from "@docusaurus/Link";
 import { translate } from "@docusaurus/Translate";
 import HomeBreadcrumbItem from "@theme/DocBreadcrumbs/Items/Home";
 import DocBreadcrumbsStructuredData from "@theme/DocBreadcrumbs/StructuredData";
-import { visibleCrumbs } from "@site/src/lib/sections";
+import { canonicalCrumbs, visibleCrumbs } from "@site/src/lib/sections";
 import styles from "./styles.module.css";
 
 /**
  * Breadcrumb ejetado: casinha, seção da sidebar e categorias, sem o título da página.
- * O JSON-LD recebe o caminho original do Docusaurus, ainda com o título.
+ * O JSON-LD recebe o caminho original do Docusaurus, ainda com o título e com a URL canônica (sem barra final).
  */
 export default function DocBreadcrumbs(): ReactNode {
   const breadcrumbs = useSidebarBreadcrumbs();
@@ -28,7 +28,7 @@ export default function DocBreadcrumbs(): ReactNode {
   const crumbs = visibleCrumbs(breadcrumbs, sidebar?.name, pathname, baseUrl);
   return (
     <>
-      <DocBreadcrumbsStructuredData breadcrumbs={breadcrumbs} />
+      <DocBreadcrumbsStructuredData breadcrumbs={canonicalCrumbs(breadcrumbs, baseUrl)} />
       <nav
         className={clsx(ThemeClassNames.docs.docBreadcrumbs, styles.breadcrumbsContainer)}
         aria-label={translate({

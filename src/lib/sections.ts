@@ -15,6 +15,17 @@ export const SECTIONS: Record<string, Section> = {
 };
 
 /**
+ * Os mesmos itens com a barra final tirada do `href`, que é a URL canônica com `trailingSlash: false`.
+ * O Docusaurus gera `.../concepts/` para categorias; no GitHub Pages esse endereço não existe.
+ * A raiz (`/` ou o `baseUrl`) fica como está.
+ */
+export function canonicalCrumbs<T extends { href?: string }>(crumbs: readonly T[], baseUrl = "/"): T[] {
+  return crumbs.map((c) =>
+    !c.href || c.href === "/" || c.href === baseUrl ? c : { ...c, href: c.href.replace(/\/+$/, "") },
+  );
+}
+
+/**
  * Itens visíveis do breadcrumb, depois da casinha: tira o último item (a página atual)
  * e, quando a sidebar tem seção e a página não é o índice dela, põe a seção na frente.
  * Categoria com link não listado (`linkUnlisted`) fica sem `href`, como no tema original.

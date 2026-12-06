@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { visibleCrumbs } from "../src/lib/sections";
+import { canonicalCrumbs, visibleCrumbs } from "../src/lib/sections";
 
 /** Caminho de crumbs do Docusaurus para `studies/istqb/ctfl/ctfl_01`. */
 const CTFL_01 = [
@@ -73,4 +73,23 @@ test("LIB-08 categoria com link não listado fica sem href", () => {
   expect(visible.map((c) => c.label)).toEqual(["Estudos", "Oculta", "CTFL"]);
   expect(visible[1].href).toBeUndefined();
   expect(visible[2].href).toBe("/garden/studies/istqb/ctfl");
+});
+
+test("LIB-09 JSON-LD usa a URL canônica: tira a barra final, menos na raiz", () => {
+  const crumbs = [
+    { label: "Conceitos", href: "/garden/concepts/" },
+    { label: "Capítulo 1", href: "/garden/studies/istqb/ctfl/ctfl_01" },
+    { label: "Início", href: "/garden/" },
+    { label: "Sem link" },
+  ];
+  const out = canonicalCrumbs(crumbs, "/garden/");
+  expect(out.map((c) => c.href)).toEqual([
+    "/garden/concepts",
+    "/garden/studies/istqb/ctfl/ctfl_01",
+    "/garden/",
+    undefined,
+  ]);
+  expect(canonicalCrumbs([{ label: "Raiz", href: "/" }])[0].href).toBe("/");
+  // Não muda a lista de entrada, que o breadcrumb visível ainda usa.
+  expect(crumbs[0].href).toBe("/garden/concepts/");
 });
