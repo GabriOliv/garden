@@ -47,3 +47,30 @@ test("LIB-04 sidebar fora do mapa fica sem seção", () => {
 test("LIB-05 lista de um item só vira lista vazia", () => {
   expect(visibleCrumbs([{ label: "Exemplos", href: "/garden/exemplos" }], "defaultSidebar", "/exemplos/chrome")).toEqual([]);
 });
+
+test("LIB-06 tira o baseUrl do caminho atual", () => {
+  const page = [{ label: "Título", href: "/garden/concepts/testes_mutacao" }];
+  expect(visibleCrumbs(page, "concepts", "/garden/concepts/testes_mutacao", "/garden/")).toEqual([
+    { label: "Conceitos", href: "/concepts" },
+  ]);
+  expect(visibleCrumbs([{ label: "Conceitos", href: "/garden/concepts" }], "concepts", "/garden/concepts", "/garden/")).toEqual([]);
+});
+
+test("LIB-07 índice de seção com e sem barra no fim", () => {
+  const index = [{ label: "Estudos", href: "/garden/studies" }];
+  for (const path of ["/garden/studies", "/garden/studies/"]) {
+    expect(visibleCrumbs(index, "studies", path, "/garden/"), path).toEqual([]);
+  }
+});
+
+test("LIB-08 categoria com link não listado fica sem href", () => {
+  const crumbs = [
+    { type: "category", label: "Oculta", href: "/garden/studies/oculta", linkUnlisted: true },
+    { type: "category", label: "CTFL", href: "/garden/studies/istqb/ctfl" },
+    { type: "link", label: "Capítulo 1", href: "/garden/studies/istqb/ctfl/ctfl_01" },
+  ];
+  const visible = visibleCrumbs(crumbs, "studies", "/garden/studies/oculta/ctfl/ctfl_01", "/garden/");
+  expect(visible.map((c) => c.label)).toEqual(["Estudos", "Oculta", "CTFL"]);
+  expect(visible[1].href).toBeUndefined();
+  expect(visible[2].href).toBe("/garden/studies/istqb/ctfl");
+});

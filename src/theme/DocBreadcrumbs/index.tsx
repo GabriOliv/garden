@@ -25,14 +25,7 @@ export default function DocBreadcrumbs(): ReactNode {
   if (!breadcrumbs) {
     return null;
   }
-  const crumbs = visibleCrumbs(
-    breadcrumbs.map((item) => ({
-      label: item.label,
-      href: item.type === "category" && item.linkUnlisted ? undefined : item.href,
-    })),
-    sidebar?.name,
-    `/${pathname.startsWith(baseUrl) ? pathname.slice(baseUrl.length) : pathname}`,
-  );
+  const crumbs = visibleCrumbs(breadcrumbs, sidebar?.name, pathname, baseUrl);
   return (
     <>
       <DocBreadcrumbsStructuredData breadcrumbs={breadcrumbs} />

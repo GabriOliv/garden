@@ -3,6 +3,9 @@ export type Crumb = { label: string; href?: string };
 
 export type Section = { label: string; href: string };
 
+/** Item de `useSidebarBreadcrumbs()`: categoria ou página, com rótulo e caminho. */
+export type SidebarCrumb = Crumb & { type?: string; linkUnlisted?: boolean };
+
 /** Seção de cada sidebar de `sidebars.ts`: rótulo da navbar e caminho do índice, sem o `baseUrl`. */
 export const SECTIONS: Record<string, Section> = {
   overview: { label: "Sobre", href: "/overview" },
@@ -14,16 +17,22 @@ export const SECTIONS: Record<string, Section> = {
 /**
  * Itens visíveis do breadcrumb, depois da casinha: tira o último item (a página atual)
  * e, quando a sidebar tem seção e a página não é o índice dela, põe a seção na frente.
- * `currentPath` é o caminho da página sem o `baseUrl`, como `/concepts/testes_mutacao`.
+ * Categoria com link não listado (`linkUnlisted`) fica sem `href`, como no tema original.
+ * `pathname` é o caminho da página; `baseUrl` (`/garden/`) sai dele antes da comparação.
  */
 export function visibleCrumbs(
-  crumbs: readonly Crumb[],
+  crumbs: readonly SidebarCrumb[],
   sidebarName: string | undefined,
-  currentPath: string,
+  pathname: string,
+  baseUrl = "/",
 ): Crumb[] {
-  const categories = crumbs.slice(0, -1);
+  const categories = crumbs.slice(0, -1).map(({ label, href, type, linkUnlisted }) => ({
+    label,
+    href: type === "category" && linkUnlisted ? undefined : href,
+  }));
   const section = sidebarName ? SECTIONS[sidebarName] : undefined;
-  const path = currentPath.replace(/\/+$/, "") || "/";
+  const relative = pathname.startsWith(baseUrl) ? pathname.slice(baseUrl.length) : pathname.replace(/^\//, "");
+  const path = `/${relative}`.replace(/\/+$/, "") || "/";
   if (!section || path === section.href) return categories;
   return [section, ...categories];
 }
