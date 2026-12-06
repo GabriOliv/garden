@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { DOCS } from "./support/site";
 
@@ -19,13 +20,13 @@ function frontMatter(id: string) {
   return { title: field("title"), description: field("description") };
 }
 
-test("SEC-01 os 6 ensaios abrem em essays, e docs/notes não existe", async ({ request }) => {
+test("SEC-01 os 6 ensaios abrem em essays, e a pasta notes não existe", async ({ request }) => {
   for (const id of ESSAYS) {
     const res = await request.get(`${DOCS}essays/${id}`);
     expect(res.status(), id).toBe(200);
     expect(await res.text(), id).toContain("<h1");
   }
-  expect(existsSync("docs/notes")).toBe(false);
+  expect(existsSync(join("docs", "notes"))).toBe(false);
   expect((await request.get(`${DOCS}notes`)).status()).toBe(404);
 });
 

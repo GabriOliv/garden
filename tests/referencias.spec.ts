@@ -5,7 +5,7 @@ import { openIn, rgb, type Theme } from "./support/site";
 
 // Spec referencias-dossier: REF-01 a REF-12.
 const ROOT = join(__dirname, "..");
-const E2E = "docs/essays/e2e_useful";
+const E2E = "essays/e2e_useful";
 
 const T = {
   paper: { ink: "#0b0c0e", inkMuted: "#50535a", signal: "#002fa7", rule: "#0b0c0e", ruleSoft: "#c6c7c1" },
@@ -143,12 +143,12 @@ test("REF-12 link com texto próprio fica como está", async ({ page }) => {
 });
 
 test("REF-02 rótulos da nota Peltzman: ARTIGO e CONTEXTO PSICOLÓGICO", async ({ page }) => {
-  await page.goto("docs/essays/peltzman_effect");
+  await page.goto("essays/peltzman_effect");
   expect(await rows(page).locator(".ds-field-label").allInnerTexts()).toEqual(["ARTIGO", "CONTEXTO PSICOLÓGICO"]);
 });
 
 test("REF-03 READMEs do CTFL e do CT-TAS: rótulo REFERÊNCIA em toda linha, inclusive a frase final", async ({ page }) => {
-  for (const path of ["docs/studies/istqb/ctfl", "docs/studies/istqb/cttas"]) {
+  for (const path of ["studies/istqb/ctfl", "studies/istqb/cttas"]) {
     await page.goto(path);
     const r = rows(page);
     await expect(r).toHaveCount(4);
@@ -161,7 +161,7 @@ test("REF-03 READMEs do CTFL e do CT-TAS: rótulo REFERÊNCIA em toda linha, inc
 
 for (const theme of ["paper", "void"] as Theme[]) {
   test(`REF-07 subtemas do Hawthorne como comentário acima da citação, em ${theme}`, async ({ page }) => {
-    await openIn(page, "docs/essays/hawthorne_effect_on_documentation", theme);
+    await openIn(page, "essays/hawthorne_effect_on_documentation", theme);
     const r = rows(page);
     await expect(r).toHaveCount(2);
     for (const [i, [tema, cite]] of [

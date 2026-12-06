@@ -4,8 +4,8 @@ import { expect, test, type Page } from "@playwright/test";
 import { PAGES, TOKENS, openIn, rgb, type Theme } from "./support/site";
 
 /** Documento com h1, h2, h3, código em linha e bloco de código. */
-const DOC = "docs/concepts/test_coverage_sdlc";
-const DOC_CODE = "docs/concepts/testes_mutacao";
+const DOC = "concepts/test_coverage_sdlc";
+const DOC_CODE = "concepts/testes_mutacao";
 const ORIGIN = "http://127.0.0.1:4400";
 
 const firstFamily = (page: Page, selector: string) =>

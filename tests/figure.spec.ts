@@ -56,9 +56,9 @@ test("SVG-03 tema mantido e só as 3 tags da legenda saem do desenho", () => {
   }
 });
 
-const SDLC = "docs/concepts/test_coverage_sdlc";
-const JENGA = "docs/essays/software_ongoing_manual_testing";
-const HAWTHORNE = "docs/essays/hawthorne_effect_on_documentation";
+const SDLC = "concepts/test_coverage_sdlc";
+const JENGA = "essays/software_ongoing_manual_testing";
+const HAWTHORNE = "essays/hawthorne_effect_on_documentation";
 
 /** Legendas esperadas por nota, na ordem da página (FIG-04, FIG-05). */
 const LEGENDS: [string, string[]][] = [
@@ -271,7 +271,7 @@ test("FIG-14 as 5 notas com <Figure> usam o Figure do Garden, sem figure.ds-fig 
     ["software_ongoing_manual_testing", 1],
     ["e2e_useful", 1],
   ] as [string, number][]) {
-    await page.goto(`docs/${note === "test_coverage_sdlc" ? "concepts" : "essays"}/${note}`);
+    await page.goto(`${note === "test_coverage_sdlc" ? "concepts" : "essays"}/${note}`);
     await expect(page.locator("article .garden-fig-legend"), note).toHaveCount(legends);
     await expect(page.locator("article figure.ds-fig"), note).toHaveCount(0);
   }

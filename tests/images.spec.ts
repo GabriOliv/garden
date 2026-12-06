@@ -60,8 +60,8 @@ test("IMG-04 cards Conceitos e Ensaios com banner-flask-qa-dossier.svg", async (
   ownAnimated("docs/overview/assets/banner/banner-flask-qa-dossier.svg");
 });
 
-const JENGA = "docs/essays/software_ongoing_manual_testing";
-const SDLC = "docs/concepts/test_coverage_sdlc";
+const JENGA = "essays/software_ongoing_manual_testing";
+const SDLC = "concepts/test_coverage_sdlc";
 
 /** As imagens de `figure` de uma nota, com o `src` e o texto alternativo. */
 const figures = (page: Page) =>

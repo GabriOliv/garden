@@ -4,13 +4,13 @@ import { PAGES, TOKENS, openIn, rgb, type Theme } from "./support/site";
 /** Os estágios com página de tag (nenhuma nota usa `stageC`), com os textos da spec. */
 const STAGES = [
   { tag: "stageA", name: "Semente", label: "Estágio A · Semente", note: PAGES.about },
-  { tag: "stageB", name: "Broto", label: "Estágio B · Broto", note: "docs/essays/hawthorne_effect_on_documentation" },
+  { tag: "stageB", name: "Broto", label: "Estágio B · Broto", note: "essays/hawthorne_effect_on_documentation" },
   { tag: "stageD", name: "Fruto", label: "Estágio D · Fruto", note: PAGES.peltzman },
 ] as const;
 
 /** Chip de uma tag pelo fim do `href`. */
 const chip = (scope: Page | Locator, tag: string) =>
-  scope.locator(`a[rel="tag"][href$="/docs/tags/${tag}"]`);
+  scope.locator(`a[rel="tag"][href$="/tags/${tag}"]`);
 
 const footer = (page: Page) => page.locator("article footer");
 
@@ -31,7 +31,7 @@ test("TAGS-01 chip de estágio com o ícone de 16 px e o nome", async ({ page })
     await page.goto(note);
     await expectIconThenName(chip(footer(page), tag), name);
   }
-  await page.goto("docs/tags");
+  await page.goto("tags");
   for (const { tag, name } of STAGES) await expectIconThenName(chip(page, tag), name);
 });
 
@@ -47,11 +47,11 @@ test("TAGS-02 nome acessível do chip no rodapé é o label, sem repetir o nome"
 test("TAGS-09 nome acessível do chip no índice com o número de documentos", async ({ page }) => {
   for (const { tag, label } of STAGES) {
     // Contagem independente do chip: os documentos listados na página da tag.
-    await page.goto(`docs/tags/${tag}`);
+    await page.goto(`tags/${tag}`);
     const n = await page.locator("main article").count();
     expect(n).toBeGreaterThan(0);
 
-    await page.goto("docs/tags");
+    await page.goto("tags");
     await expect(chip(page, tag)).toHaveAccessibleName(new RegExp(`^${label} ${n}$`));
   }
 });
@@ -66,21 +66,21 @@ const groups = (page: Page) =>
   );
 
 test("TAGS-07 primeiro grupo Estágios, com A, B e D nesta ordem e sem C", async ({ page }) => {
-  await page.goto("docs/tags");
+  await page.goto("tags");
   const [first] = await groups(page);
   expect(first.title).toBe("Estágios");
   expect(first.hrefs).toEqual(
-    ["stageA", "stageB", "stageD"].map((t) => `/garden/docs/tags/${t}`),
+    ["stageA", "stageB", "stageD"].map((t) => `/garden/tags/${t}`),
   );
 });
 
 test("TAGS-08 nenhum chip de estágio nos grupos de letra", async ({ page }) => {
-  await page.goto("docs/tags");
+  await page.goto("tags");
   const [, ...letters] = await groups(page);
   expect(letters.length).toBeGreaterThan(0);
   for (const g of letters) {
     expect(g.title).toMatch(/^\p{L}$/u);
-    expect(g.hrefs.filter((h) => /\/docs\/tags\/stage[A-D]$/.test(h!))).toEqual([]);
+    expect(g.hrefs.filter((h) => /\/tags\/stage[A-D]$/.test(h!))).toEqual([]);
     expect(g.hrefs.length).toBeGreaterThan(0);
   }
 });
@@ -113,7 +113,7 @@ test("TAGS-03 ícones A, B e C em ink e o fruto D em signal, nos dois temas", as
 
 test("TAGS-04 texto e borda de 1 px de todo chip em ink, com fundo transparente, nos dois temas", async ({ page }) => {
   for (const theme of THEMES) {
-    await openIn(page, "docs/tags", theme);
+    await openIn(page, "tags", theme);
     const chips = page.locator('a[rel="tag"]');
     const n = await chips.count();
     expect(n).toBeGreaterThan(0);
@@ -130,7 +130,7 @@ test("TAGS-04 texto e borda de 1 px de todo chip em ink, com fundo transparente,
 });
 
 test("TAGS-05 chip é retângulo, sem ponta nem furo dos pseudo-elementos do Infima", async ({ page }) => {
-  await openIn(page, "docs/tags", "paper");
+  await openIn(page, "tags", "paper");
   const chips = page.locator('a[rel="tag"]');
   const n = await chips.count();
   expect(n).toBeGreaterThan(0);
@@ -145,7 +145,7 @@ test("TAGS-05 chip é retângulo, sem ponta nem furo dos pseudo-elementos do Inf
 });
 
 test("TAGS-06 contagem de documentos dentro do chip, depois do nome, no índice de tags", async ({ page }) => {
-  await openIn(page, "docs/tags", "paper");
+  await openIn(page, "tags", "paper");
   const chips = page.locator('a[rel="tag"]');
   const n = await chips.count();
   expect(n).toBeGreaterThan(0);

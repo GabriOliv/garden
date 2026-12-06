@@ -7,7 +7,7 @@ const T = {
   void: { signal: "#2b7fff", inkMuted: "#9ea1a8", rule: "#eeeeea" },
 } as const;
 
-const SDLC = "docs/concepts/test_coverage_sdlc";
+const SDLC = "concepts/test_coverage_sdlc";
 
 /** Estilos das notas de rodapé de `test_coverage_sdlc`, lidos do navegador. */
 const read = (page: import("@playwright/test").Page) =>

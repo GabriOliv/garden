@@ -3,7 +3,7 @@ import { join, relative } from "node:path";
 import { expect, test } from "@playwright/test";
 import { DOCS } from "./support/site";
 
-const ISTQB = "docs/studies/istqb";
+const ISTQB = join("docs", "studies", "istqb");
 
 /** Arquivos `.md` e `.mdx` publicados (sem `draft: true`) sob `dir`. */
 function pages(dir: string): string[] {

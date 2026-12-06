@@ -7,11 +7,11 @@ type AxeOptions = ConstructorParameters<typeof AxeBuilder>[0];
 import { PAGES, TOKENS, openIn, rgb, type Theme } from "./support/site";
 
 /** Documento com código em linha e blocos de código. */
-const DOC = "docs/concepts/testes_mutacao";
+const DOC = "concepts/testes_mutacao";
 /** Índice de tags: chips com contagem. */
-const TAGS = "docs/tags";
+const TAGS = "tags";
 /** Página índice de uma categoria do menu lateral. */
-const CATEGORY = "docs/studies/istqb/ctfl";
+const CATEGORY = "studies/istqb/ctfl";
 
 /** `--ds-paper`, `--ds-panel` e `--ds-inverse` de Paper e Void (Dossier 1.0.0). */
 const SURFACES: Record<Theme, string[]> = {

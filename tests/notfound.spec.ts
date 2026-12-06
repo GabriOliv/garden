@@ -15,10 +15,10 @@ test("ERR-02 frase e links Sobre, Conceitos, Ensaios e Estudos abrem as páginas
   const notice = page.locator("main section.ds-errnote");
   await expect(notice).toContainText("Este endereço não existe no Garden.");
   const links = [
-    ["Sobre", "/garden/docs/overview"],
-    ["Conceitos", "/garden/docs/concepts"],
-    ["Ensaios", "/garden/docs/essays"],
-    ["Estudos", "/garden/docs/studies"],
+    ["Sobre", "/garden/overview"],
+    ["Conceitos", "/garden/concepts"],
+    ["Ensaios", "/garden/essays"],
+    ["Estudos", "/garden/studies"],
   ] as const;
   for (const [name, href] of links) {
     await expect(notice.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);

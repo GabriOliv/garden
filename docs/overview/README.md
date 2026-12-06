@@ -49,7 +49,7 @@ Resumos de estudo usados para certificações.
 
     	![image](./assets/banner/banner-flask-dossier.svg)
 
-    	<h3 className="ds-t-heading"><Link to="/docs/studies/istqb/ctfl">CTFL - Certified Tester Foundation Level</Link></h3>
+    	<h3 className="ds-t-heading"><Link to="/studies/istqb/ctfl">CTFL - Certified Tester Foundation Level</Link></h3>
 
     	<p className="ds-t-body">Primeira certificação da ISTQB para a carreira de Teste de Software.</p>
 
@@ -59,7 +59,7 @@ Resumos de estudo usados para certificações.
 
     	![image](./assets/banner/banner-flask-dossier.svg)
 
-    	<h3 className="ds-t-heading"><Link to="/docs/studies/istqb/cttas">CT-TAS - Test Automation Strategy</Link></h3>
+    	<h3 className="ds-t-heading"><Link to="/studies/istqb/cttas">CT-TAS - Test Automation Strategy</Link></h3>
 
     	<p className="ds-t-body">Certificação de Especialização para perspectiva estratégica sobre a automação de testes.</p>
 
@@ -69,7 +69,7 @@ Resumos de estudo usados para certificações.
 
     	![image](./assets/banner/banner-flask-dossier.svg)
 
-    	<h3 className="ds-t-heading"><Link to="/docs/studies/istqb/ctal-tm">CTAL-TM - Test Management</Link></h3>
+    	<h3 className="ds-t-heading"><Link to="/studies/istqb/ctal-tm">CTAL-TM - Test Management</Link></h3>
 
     	<p className="ds-t-body">Certificação de nível avançado para a gestão de testes.</p>
 
@@ -89,7 +89,7 @@ Documentações variadas sobre Teste de Software, QA e Computação em geral.
 
     	![image](./assets/banner/banner-flask-qa-dossier.svg)
 
-    	<h3 className="ds-t-heading"><Link to="/docs/concepts">Conceitos</Link></h3>
+    	<h3 className="ds-t-heading"><Link to="/concepts">Conceitos</Link></h3>
 
     	<p className="ds-t-body">Termos e técnicas de teste explicados, com exemplos e referências.</p>
 
@@ -99,7 +99,7 @@ Documentações variadas sobre Teste de Software, QA e Computação em geral.
 
     	![image](./assets/banner/banner-flask-qa-dossier.svg)
 
-    	<h3 className="ds-t-heading"><Link to="/docs/essays">Ensaios</Link></h3>
+    	<h3 className="ds-t-heading"><Link to="/essays">Ensaios</Link></h3>
 
     	<p className="ds-t-body">Teorias e especulações sobre qualidade de software.</p>
 

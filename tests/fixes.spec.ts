@@ -51,9 +51,9 @@ const CTTAS_README = [
 ];
 
 test("FIX-04 título e âncora mantidos nos títulos que mudaram de nível", async ({ page }) => {
-  await page.goto("docs/studies/istqb/ctfl/ctfl_01");
+  await page.goto("studies/istqb/ctfl/ctfl_01");
   expect(await headings(page)).toEqual(CTFL_01);
-  await page.goto("docs/studies/istqb/cttas");
+  await page.goto("studies/istqb/cttas");
   expect(await headings(page)).toEqual(CTTAS_README);
 });
 
@@ -122,7 +122,7 @@ test("FIX-02 nenhum class= em tag JSX dos documentos", async ({ page }) => {
   page.on("console", (m) => {
     if (m.text().includes("Invalid DOM property `class`")) warnings.push(m.text());
   });
-  for (const path of ["docs/essays", "docs/concepts/test_coverage_sdlc"]) {
+  for (const path of ["essays", "concepts/test_coverage_sdlc"]) {
     await page.goto(path);
     await page.waitForLoadState("networkidle");
   }
@@ -132,7 +132,7 @@ test("FIX-02 nenhum class= em tag JSX dos documentos", async ({ page }) => {
 test("FIX-01 .img-center com a largura do contêiner em docs/overview", async ({ page }) => {
   // O bloco só aparece no celular (`mobileOnly`).
   await page.setViewportSize({ width: 390, height: 800 });
-  await page.goto("docs/overview");
+  await page.goto("overview");
   const box = page.locator(".img-center");
   await expect(box).toBeVisible();
   const [own, parent] = await box.evaluate((el) => [
@@ -152,7 +152,7 @@ test("FIX-01 .img-center com a largura do contêiner em docs/overview", async ({
 });
 
 test("NAV-01 índice Nesta página só com os h2 do artigo, na ordem", async ({ page }) => {
-  for (const path of ["docs/studies/istqb/ctfl/ctfl_01", "docs/essays/peltzman_effect"]) {
+  for (const path of ["studies/istqb/ctfl/ctfl_01", "essays/peltzman_effect"]) {
     await page.goto(path);
     const h2 = await page
       .locator("article h2[id]")

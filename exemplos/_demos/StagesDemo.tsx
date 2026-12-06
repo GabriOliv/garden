@@ -17,7 +17,7 @@ export function StagesTable(): ReactNode {
       ]}
       rows={STAGES.map((st) => ({
         stage: (
-          <Link className={s.stageLink} to={`/docs/tags/${st.tag}`} data-noBrokenLinkCheck>
+          <Link className={s.stageLink} to={`/tags/${st.tag}`} data-noBrokenLinkCheck>
             <StageIcon stage={st.stage} decorative labels={ptBR.StageIcon} />
             {st.name}
           </Link>
@@ -45,7 +45,7 @@ export function StagesTimeline(): ReactNode {
 
 /** 3. Contents: a letra no lugar do número, o nome como link, a definição ao lado. */
 export function StagesContents(): ReactNode {
-  const base = useBaseUrl("/docs/tags/");
+  const base = useBaseUrl("/tags/");
   return (
     <Contents
       labels={ptBR.Contents}

@@ -3,15 +3,15 @@ import { join } from "node:path";
 import { expect, type Locator, type Page } from "@playwright/test";
 
 /** Prefixo das rotas de docs, relativo ao `baseURL` (`/garden/`). */
-export const DOCS = "docs/";
+export const DOCS = "";
 
 /** As cinco páginas dos critérios, relativas ao `baseURL` (`/garden/`). */
 export const PAGES = {
   home: "",
   start: `${DOCS}overview`,
   about: `${DOCS}overview/about`,
-  peltzman: "docs/essays/peltzman_effect",
-  stageA: "docs/tags/stageA",
+  peltzman: "essays/peltzman_effect",
+  stageA: "tags/stageA",
 } as const;
 
 /** Valores de Paper e Void copiados da spec. */
@@ -46,11 +46,15 @@ export const drawing = (svg: Locator) =>
     return copy.innerHTML;
   });
 
-/** Blocos ```mermaid (com ou sem recuo) do fonte da página aberta: `<rota>.mdx`, `.md` ou `<rota>/README.mdx`, `.md`. */
+/** Blocos ```mermaid (com ou sem recuo) do fonte da página aberta: `<rota>.mdx`, `.md` ou `<rota>/README.mdx`, `.md`, em `docs/` ou na raiz (Exemplos). */
 export function mermaidBlocks(page: Page) {
   const route = new URL(page.url()).pathname.replace(/^\/garden\//, "").replace(/\/$/, "");
-  const file = [`${route}.mdx`, `${route}.md`, `${route}/README.mdx`, `${route}/README.md`]
-    .map((f) => join(__dirname, "..", "..", f))
+  const file = ["docs", ""]
+    .flatMap((base) =>
+      [`${route}.mdx`, `${route}.md`, `${route}/README.mdx`, `${route}/README.md`].map((f) =>
+        join(__dirname, "..", "..", base, f),
+      ),
+    )
     .find((f) => existsSync(f));
   if (!file) throw new Error(`sem fonte para ${route}`);
   return (readFileSync(file, "utf-8").match(/^\s*```mermaid\s*$/gm) ?? []).length;

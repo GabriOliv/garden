@@ -19,7 +19,7 @@ test("PAGE-01 home mostra título, frase, animação e o link", async ({ page })
 test("PAGE-02 Comece a Leitura abre a página do projeto", async ({ page }) => {
   await page.goto(PAGES.home);
   await page.locator("main").getByRole("link", { name: START }).click();
-  await expect(page).toHaveURL(/\/garden\/docs\/overview\/?$/);
+  await expect(page).toHaveURL(/\/garden\/overview\/?$/);
   await expect(page.getByRole("heading", { level: 2, name: "Certificações" })).toBeVisible();
 });
 
@@ -63,11 +63,11 @@ test("PAGE-03 home mostra os três blocos com ilustração e frase", async ({ pa
 });
 
 const ITEMS = [
-  ["CTFL", "CTFL - Certified Tester Foundation Level", "Primeira certificação da ISTQB para a carreira de Teste de Software.", "banner-flask-dossier", "/garden/docs/studies/istqb/ctfl"],
-  ["CT-TAS", "CT-TAS - Test Automation Strategy", "Certificação de Especialização para perspectiva estratégica sobre a automação de testes.", "banner-flask-dossier", "/garden/docs/studies/istqb/cttas"],
-  ["CTAL-TM", "CTAL-TM - Test Management", "Certificação de nível avançado para a gestão de testes.", "banner-flask-dossier", "/garden/docs/studies/istqb/ctal-tm"],
-  ["Conceitos", "Conceitos", "Termos e técnicas de teste explicados, com exemplos e referências.", "banner-flask-qa-dossier", "/garden/docs/concepts"],
-  ["Ensaios", "Ensaios", "Teorias e especulações sobre qualidade de software.", "banner-flask-qa-dossier", "/garden/docs/essays"],
+  ["CTFL", "CTFL - Certified Tester Foundation Level", "Primeira certificação da ISTQB para a carreira de Teste de Software.", "banner-flask-dossier", "/garden/studies/istqb/ctfl"],
+  ["CT-TAS", "CT-TAS - Test Automation Strategy", "Certificação de Especialização para perspectiva estratégica sobre a automação de testes.", "banner-flask-dossier", "/garden/studies/istqb/cttas"],
+  ["CTAL-TM", "CTAL-TM - Test Management", "Certificação de nível avançado para a gestão de testes.", "banner-flask-dossier", "/garden/studies/istqb/ctal-tm"],
+  ["Conceitos", "Conceitos", "Termos e técnicas de teste explicados, com exemplos e referências.", "banner-flask-qa-dossier", "/garden/concepts"],
+  ["Ensaios", "Ensaios", "Teorias e especulações sobre qualidade de software.", "banner-flask-qa-dossier", "/garden/essays"],
 ] as const;
 
 test("PAGE-04 home e Comece a Leitura sem card, button, shadow nem cor em style", async ({ page }) => {
@@ -241,7 +241,7 @@ test("PAGE-12 o nome do estágio abre a página da tag de cada estágio, inclusi
   for (const [stage, name] of LEGEND) {
     await page.goto(PAGES.start);
     await page.locator(`main [data-stage="${stage}"]`).getByRole("link", { name, exact: true }).click();
-    await expect(page).toHaveURL(new RegExp(`/garden/docs/tags/stage${stage}/?$`));
+    await expect(page).toHaveURL(new RegExp(`/garden/tags/stage${stage}/?$`));
     if (stage === "C") {
       // nenhum documento tem a tag stageC: a página é o 404 do Docusaurus
       await expect(page.getByRole("heading", { level: 1, name: "Página não encontrada" })).toBeVisible();
