@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { parse } from "yaml";
 import { PAGES, TOKENS, openIn, rgb, type Theme } from "./support/site";
 
 /** Os estágios com página de tag (nenhuma nota usa `stageC`), com os textos da spec. */
@@ -184,6 +185,29 @@ test("TAGS-06 contagem de documentos dentro do chip, depois do nome, no índice 
   }
 });
 
+const HAD_ISTQB = [
+  "docs/concepts/independencia_teste_afastamento.mdx",
+  "docs/studies/istqb/README.md",
+  "docs/studies/istqb/ctal-tm/README.mdx",
+  "docs/studies/istqb/ctal-tm/ctaltm_01.mdx",
+  "docs/studies/istqb/ctal-tm/ctaltm_02.mdx",
+  "docs/studies/istqb/ctal-tm/ctaltm_03.mdx",
+  "docs/studies/istqb/ctfl/README.mdx",
+  "docs/studies/istqb/ctfl/ctfl_01.mdx",
+  "docs/studies/istqb/ctfl/ctfl_02.mdx",
+  "docs/studies/istqb/ctfl/ctfl_03.mdx",
+  "docs/studies/istqb/ctfl/ctfl_04.mdx",
+  "docs/studies/istqb/ctfl/ctfl_05.mdx",
+  "docs/studies/istqb/ctfl/ctfl_06.mdx",
+  "docs/studies/istqb/cttas/README.mdx",
+  "docs/studies/istqb/cttas/cttas_01.mdx",
+  "docs/studies/istqb/cttas/cttas_02.mdx",
+  "docs/studies/istqb/cttas/cttas_03.mdx",
+  "docs/studies/istqb/cttas/cttas_04.mdx",
+  "docs/studies/istqb/cttas/cttas_05.mdx",
+  "docs/studies/istqb/cttas/cttas_06.mdx",
+].map((f) => join(...f.split("/")));
+
 /** Arquivos `.md`/`.mdx` sob `dir`, com o texto do front matter. */
 function docsUnder(dir: string): { file: string; tags: string[] }[] {
   const out: { file: string; tags: string[] }[] = [];
@@ -192,8 +216,7 @@ function docsUnder(dir: string): { file: string; tags: string[] }[] {
     if (e.isDirectory()) out.push(...docsUnder(path));
     else if (/\.mdx?$/.test(e.name)) {
       const fm = readFileSync(path, "utf8").split(/^---\s*$/m)[1] ?? "";
-      const raw = fm.match(/^tags:\s*(\[[^\]]*\])/m)?.[1] ?? "";
-      const tags = raw.slice(1, -1).split(",").map((t) => t.trim()).filter(Boolean);
+      const tags: string[] = parse(fm)?.tags ?? [];
       out.push({ file: path, tags });
     }
   }
@@ -215,9 +238,9 @@ test("TAG-02 todo .mdx de studies tem studies, e quem tinha istqb continua com e
   const docs = docsUnder(join("docs", "studies")).filter((d) => d.file.endsWith(".mdx"));
   expect(docs.length).toBeGreaterThan(0);
   for (const d of docs) expect(d.tags, d.file).toContain("studies");
-  const istqb = docs.filter((d) => d.file.includes(join("studies", "istqb")));
-  expect(istqb.length).toBeGreaterThan(0);
-  for (const d of istqb) expect(d.tags, d.file).toContain("istqb");
+  // Páginas que tinham `istqb` antes da troca de tags (commit fc0a451), uma a uma.
+  const all = new Map(docsUnder("docs").map((d) => [d.file, d.tags]));
+  for (const file of HAD_ISTQB) expect(all.get(file), file).toContain("istqb");
 });
 
 test("TAG-03 nenhum arquivo de docs com a tag notes e tags.yml sem notes", () => {
