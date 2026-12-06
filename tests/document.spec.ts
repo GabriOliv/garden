@@ -10,7 +10,7 @@ const BAND = {
 const THEMES: Theme[] = ["paper", "void"];
 
 const CTFL_01 = "docs/studies/istqb/ctfl/ctfl_01";
-const E2E = "docs/notes/e2e_useful";
+const E2E = "docs/essays/e2e_useful";
 const ABOUT = "docs/overview/about";
 // O título mais longo do build.
 const LONG = "docs/studies/istqb/cttas/cttas_04";
@@ -49,7 +49,7 @@ test("DOC-03 rótulo da seção abaixo da faixa, em Plex Mono, maiúsculo e em s
   for (const theme of THEMES) {
     for (const [path, label] of [
       [ABOUT, "Sobre"],
-      [E2E, "Notas"],
+      [E2E, "Ensaios"],
       [CTFL_01, "Estudos"],
     ]) {
       await openIn(page, path, theme);
@@ -92,10 +92,10 @@ test("DOC-18 título longo quebra dentro da faixa, sem rolagem horizontal em 390
 test("DOC-04 sem rótulo quando o título é igual a ele, com um único h1 na faixa", async ({
   page,
 }) => {
-  // Título sintético "Notas" = rótulo da navbar: sem kicker.
-  await page.goto("docs/notes");
+  // Título sintético "Ensaios" = rótulo da navbar: sem kicker.
+  await page.goto("docs/essays");
   await expect(page.locator("h1")).toHaveCount(1);
-  await expect(page.locator("header.ds-header .ds-header-band h1")).toHaveText("Notas");
+  await expect(page.locator("header.ds-header .ds-header-band h1")).toHaveText("Ensaios");
   await expect(page.locator(".ds-header-kicker")).toHaveCount(0);
 
   // Título sintético "Comece a Leitura" difere de "Sobre": com kicker.

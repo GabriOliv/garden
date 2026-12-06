@@ -66,7 +66,8 @@ const ITEMS = [
   ["CTFL", "CTFL - Certified Tester Foundation Level", "Primeira certificação da ISTQB para a carreira de Teste de Software.", "banner-flask-dossier", "/garden/docs/studies/istqb/ctfl"],
   ["CT-TAS", "CT-TAS - Test Automation Strategy", "Certificação de Especialização para perspectiva estratégica sobre a automação de testes.", "banner-flask-dossier", "/garden/docs/studies/istqb/cttas"],
   ["CTAL-TM", "CTAL-TM - Test Management", "Certificação de nível avançado para a gestão de testes.", "banner-flask-dossier", "/garden/docs/studies/istqb/ctal-tm"],
-  ["Notas", "Notas", "Notas sobre QA, Teste ou Computação em geral.", "banner-flask-qa-dossier", "/garden/docs/notes"],
+  ["Conceitos", "Conceitos", "Termos e técnicas de teste explicados, com exemplos e referências.", "banner-flask-qa-dossier", "/garden/docs/concepts"],
+  ["Ensaios", "Ensaios", "Teorias e especulações sobre qualidade de software.", "banner-flask-qa-dossier", "/garden/docs/essays"],
 ] as const;
 
 test("PAGE-04 home e Comece a Leitura sem card, button, shadow nem cor em style", async ({ page }) => {
@@ -100,7 +101,7 @@ test("PAGE-06 seções Certificações, Documentações e Organização por Evol
   ]);
 });
 
-test("PAGE-07 itens CTFL, CT-TAS, CTAL-TM e Notas com imagem e descrição, nessa ordem", async ({ page }) => {
+test("PAGE-07 itens CTFL, CT-TAS, CTAL-TM, Conceitos e Ensaios com imagem e descrição, nessa ordem", async ({ page }) => {
   await page.goto(PAGES.start);
   expect(await page.locator("main [data-item]").evaluateAll((els) => els.map((e) => e.getAttribute("data-item")))).toEqual(
     ITEMS.map(([key]) => key),
@@ -116,7 +117,7 @@ test("PAGE-07 itens CTFL, CT-TAS, CTAL-TM e Notas com imagem e descrição, ness
   }
 });
 
-test("PAGE-08 o título de CTFL, CT-TAS, CTAL-TM e Notas é o link, e o card todo abre a página", async ({ page }) => {
+test("PAGE-08 o título de CTFL, CT-TAS, CTAL-TM, Conceitos e Ensaios é o link, e o card todo abre a página", async ({ page }) => {
   for (const [key, title, description, , url] of ITEMS) {
     await page.goto(PAGES.start);
     const item = page.locator(`main [data-item="${key}"]`);

@@ -10,13 +10,14 @@ test("ERR-01 código 404 e título em um aviso de erro do Dossier", async ({ pag
   await expect(notice.locator("h1")).toHaveText("Página não encontrada");
 });
 
-test("ERR-02 frase e links Sobre, Notas e Estudos abrem as páginas certas", async ({ page }) => {
+test("ERR-02 frase e links Sobre, Conceitos, Ensaios e Estudos abrem as páginas certas", async ({ page }) => {
   await page.goto(MISSING);
   const notice = page.locator("main section.ds-errnote");
   await expect(notice).toContainText("Este endereço não existe no Garden.");
   const links = [
     ["Sobre", "/garden/docs/overview"],
-    ["Notas", "/garden/docs/notes"],
+    ["Conceitos", "/garden/docs/concepts"],
+    ["Ensaios", "/garden/docs/essays"],
     ["Estudos", "/garden/docs/studies"],
   ] as const;
   for (const [name, href] of links) {

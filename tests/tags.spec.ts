@@ -4,7 +4,7 @@ import { PAGES, TOKENS, openIn, rgb, type Theme } from "./support/site";
 /** Os estágios com página de tag (nenhuma nota usa `stageC`), com os textos da spec. */
 const STAGES = [
   { tag: "stageA", name: "Semente", label: "Estágio A · Semente", note: PAGES.about },
-  { tag: "stageB", name: "Broto", label: "Estágio B · Broto", note: "docs/notes/hawthorne_effect_on_documentation" },
+  { tag: "stageB", name: "Broto", label: "Estágio B · Broto", note: "docs/essays/hawthorne_effect_on_documentation" },
   { tag: "stageD", name: "Fruto", label: "Estágio D · Fruto", note: PAGES.peltzman },
 ] as const;
 

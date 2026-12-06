@@ -117,9 +117,9 @@ const config: Config = {
         },
         {
           type: "docSidebar",
-          sidebarId: "notes",
+          sidebarId: "essays",
           position: "left",
-          label: "Notas",
+          label: "Ensaios",
         },
         {
           type: "docSidebar",

@@ -1,18 +1,18 @@
 import { expect, test } from "@playwright/test";
 
-test("LAY-01 em 1280 px o item Notas tem a largura de um item de Certificações", async ({ page }) => {
+test("LAY-01 em 1280 px o item Conceitos tem a largura de um item de Certificações", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("docs/overview");
   const cert = (await page.locator('main [data-item="CTFL"]').boundingBox())!;
-  const notes = (await page.locator('main [data-item="Notas"]').boundingBox())!;
-  expect(Math.abs(notes.width - cert.width)).toBeLessThanOrEqual(1);
-  expect(Math.abs(notes.x - cert.x)).toBeLessThanOrEqual(1);
+  const item = (await page.locator('main [data-item="Conceitos"]').boundingBox())!;
+  expect(Math.abs(item.width - cert.width)).toBeLessThanOrEqual(1);
+  expect(Math.abs(item.x - cert.x)).toBeLessThanOrEqual(1);
 });
 
 test("LAY-02 o chip de estágio fica na mesma linha de base dos outros chips do rodapé", async ({ page }) => {
   for (const width of [1280]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("docs/notes/hawthorne_effect_on_documentation");
+    await page.goto("docs/essays/hawthorne_effect_on_documentation");
     const chips = page.locator('.theme-doc-footer a[rel="tag"]');
     const stage = chips.filter({ has: page.locator("svg") }).first();
     const other = chips.filter({ hasNot: page.locator("svg") }).first();

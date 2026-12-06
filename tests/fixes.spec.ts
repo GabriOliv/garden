@@ -122,7 +122,7 @@ test("FIX-02 nenhum class= em tag JSX dos documentos", async ({ page }) => {
   page.on("console", (m) => {
     if (m.text().includes("Invalid DOM property `class`")) warnings.push(m.text());
   });
-  for (const path of ["docs/notes", "docs/concepts/test_coverage_sdlc"]) {
+  for (const path of ["docs/essays", "docs/concepts/test_coverage_sdlc"]) {
     await page.goto(path);
     await page.waitForLoadState("networkidle");
   }
@@ -152,7 +152,7 @@ test("FIX-01 .img-center com a largura do contêiner em docs/overview", async ({
 });
 
 test("NAV-01 índice Nesta página só com os h2 do artigo, na ordem", async ({ page }) => {
-  for (const path of ["docs/studies/istqb/ctfl/ctfl_01", "docs/notes/peltzman_effect"]) {
+  for (const path of ["docs/studies/istqb/ctfl/ctfl_01", "docs/essays/peltzman_effect"]) {
     await page.goto(path);
     const h2 = await page
       .locator("article h2[id]")

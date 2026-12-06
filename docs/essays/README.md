@@ -1,7 +1,7 @@
 ---
-title: Notas
+title: Ensaios
 sidebar_position: 0
-description: Notas sobre QA, Teste e Computação em geral.
+description: Teorias e especulações sobre qualidade de software.
 tags: [stageB, notes, readme]
 draft: false
 ---
@@ -14,14 +14,12 @@ import notes from './data.ts';
 
 ---
 
-## Teorias
-
 <Contents
 	labels={ptBR.Contents}
 	items={["peltzman_effect", "hawthorne_effect_on_documentation", "software_ongoing_manual_testing", "e2e_useful", "efeito_cobra_lei_goodhart", "flakiness_efeito_nocebo"].map((id) => ({
 		title: notes[id].title,
 		description: notes[id].description,
-		href: `./notes/${id}`,
+		href: `./essays/${id}`,
 	}))}
 />
 

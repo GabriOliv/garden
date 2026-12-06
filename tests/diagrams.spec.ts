@@ -24,10 +24,10 @@ type Paint = keyof Tokens | "transparent";
 type Row = { page: string; sel: string; fill: Paint; stroke?: Paint; strokeWidth?: string; text: Paint };
 
 const CTFL_01 = "docs/studies/istqb/ctfl/ctfl_01";
-const PELTZMAN = "docs/notes/peltzman_effect";
+const PELTZMAN = "docs/essays/peltzman_effect";
 const ISTQB = "docs/studies/istqb";
-const GOODHART = "docs/notes/efeito_cobra_lei_goodhart";
-const FLAKINESS = "docs/notes/flakiness_efeito_nocebo";
+const GOODHART = "docs/essays/efeito_cobra_lei_goodhart";
+const FLAKINESS = "docs/essays/flakiness_efeito_nocebo";
 
 const MAP: Row[] = [
   { page: CTFL_01, sel: ".cluster.error", fill: "paper", stroke: "contrastError", strokeWidth: "2px", text: "ink" },
@@ -103,8 +103,8 @@ const DIAGRAM_PAGES = [
   "docs/studies/istqb/ctal-tm",
   "docs/studies/istqb/ctal-tm/ctaltm_01",
   "docs/studies/istqb/ctal-tm/ctaltm_02",
-  "docs/notes/e2e_useful",
-  "docs/notes/peltzman_effect",
+  "docs/essays/e2e_useful",
+  "docs/essays/peltzman_effect",
   "docs/concepts/testes_mutacao",
 ];
 /** Código de blocos em testes_mutacao e test_coverage_sdlc (CODE-01 a CODE-05). */
@@ -117,7 +117,7 @@ const LEFT_PAGES = [
   "",
   "docs/overview",
   "docs/overview/about",
-  "docs/notes",
+  "docs/essays",
   SDLC,
   "docs/studies/istqb/ctfl/ctfl_01",
   "docs/tags",
@@ -276,7 +276,7 @@ test("CODE-05 zero color-contrast nos blocos de código de testes_mutacao e test
 
 test("DIAG-01 texto dos diagramas em IBM Plex Sans, em Paper e em Void", async ({ page }) => {
   for (const theme of ["paper", "void"] as Theme[]) {
-    for (const path of ["docs/studies/istqb/ctfl/ctfl_01", "docs/studies/istqb", "docs/notes/peltzman_effect"]) {
+    for (const path of ["docs/studies/istqb/ctfl/ctfl_01", "docs/studies/istqb", "docs/essays/peltzman_effect"]) {
       await openIn(page, path, theme);
       await expect(page.locator(".docusaurus-mermaid-container svg g.node").first()).toBeAttached();
       const labels = await page

@@ -51,7 +51,7 @@ const byTag = (tag: string) => STAGE_TAGS.find((s) => s.tag === tag)!;
 /** Uma nota com cada estágio publicado. */
 const NOTE_OF = {
   stageA: PAGES.about,
-  stageB: "docs/notes/hawthorne_effect_on_documentation",
+  stageB: "docs/essays/hawthorne_effect_on_documentation",
   stageD: PAGES.peltzman,
 } as const;
 
@@ -148,7 +148,7 @@ test("STAGE-09 tag que não é de estágio mostra o texto, sem ícone", async ({
 });
 
 test("STAGE-10 SVG do estágio no HTML estático do build", () => {
-  const html = readFileSync(join("build-test", "docs", "notes", "peltzman_effect.html"), "utf8");
+  const html = readFileSync(join("build-test", "docs", "essays", "peltzman_effect.html"), "utf8");
   const anchors = [...html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map((m) => m[0]);
   const stageD = anchors.filter(
     (a) => /\brel="tag"/.test(a) && /\bhref="\/garden\/docs\/tags\/stageD"/.test(a),

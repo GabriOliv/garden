@@ -54,13 +54,13 @@ test("IMG-03 cards CTFL e CT-TAS com banner-flask-dossier.svg", async ({ page })
   ownAnimated("docs/overview/assets/banner/banner-flask-dossier.svg");
 });
 
-test("IMG-04 card Notas com banner-flask-qa-dossier.svg", async ({ page }) => {
+test("IMG-04 cards Conceitos e Ensaios com banner-flask-qa-dossier.svg", async ({ page }) => {
   await page.goto(PAGES.start);
-  await expectBanner(page, "Notas", "banner-flask-qa-dossier");
+  for (const item of ["Conceitos", "Ensaios"]) await expectBanner(page, item, "banner-flask-qa-dossier");
   ownAnimated("docs/overview/assets/banner/banner-flask-qa-dossier.svg");
 });
 
-const JENGA = "docs/notes/software_ongoing_manual_testing";
+const JENGA = "docs/essays/software_ongoing_manual_testing";
 const SDLC = "docs/concepts/test_coverage_sdlc";
 
 /** As imagens de `figure` de uma nota, com o `src` e o texto alternativo. */
@@ -81,7 +81,7 @@ test("IMG-05 nota Jenga mostra diagrama-jenga-dossier.svg", async ({ page }) => 
   expect(imgs[0].src).toMatch(/\/diagrama-jenga-dossier[^/]*\.svg(#.*)?$/);
   const img = page.locator("article figure img:visible");
   await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
-  ownThemed("docs/notes/assets/diagrama-jenga-dossier.svg");
+  ownThemed("docs/essays/assets/diagrama-jenga-dossier.svg");
 });
 
 test("IMG-06 nota de cobertura mostra os dois diagramas SDLC, na ordem de hoje", async ({ page }) => {
@@ -110,7 +110,7 @@ test("IMG-07 cada imagem trocada mantém o alt de antes", async ({ page }) => {
   );
   // Os três cards e as três figuras das notas: `![image](...)`.
   await page.goto(PAGES.start);
-  for (const item of ["CTFL", "CT-TAS", "Notas"]) {
+  for (const item of ["CTFL", "CT-TAS", "Conceitos", "Ensaios"]) {
     await expect(page.locator(`main [data-item="${item}"] img`)).toHaveAttribute("alt", "image");
   }
   for (const path of [JENGA, SDLC]) {
@@ -124,7 +124,7 @@ const REPLACED = [
   "static/animation/flask-garden-001.gif",
   "docs/overview/assets/banner/banner_flask_default.webp",
   "docs/overview/assets/banner/banner_flask_qa_default.webp",
-  "docs/notes/assets/jenga_dev.svg",
+  "docs/essays/assets/jenga_dev.svg",
   "docs/concepts/assets/test_coverage_sdlc_without_coverage.svg",
   "docs/concepts/assets/test_coverage_sdlc_with_coverage.svg",
 ];
@@ -163,7 +163,7 @@ test("IMG-10 o frasco da home e os banners de Comece a Leitura se mexem", async 
   const [h1, h2] = await twoShots(page, `main img[src$="/${FLASK("paper")}"]`, 1500);
   expect(h1.equals(h2), "frasco da home").toBe(false);
   await openIn(page, PAGES.start, "paper");
-  for (const item of ["CTFL", "Notas"]) {
+  for (const item of ["CTFL", "Conceitos", "Ensaios"]) {
     const [a, b] = await twoShots(page, `main [data-item="${item}"] img`, 1500);
     expect(a.equals(b), `banner ${item}`).toBe(false);
   }

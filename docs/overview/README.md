@@ -85,13 +85,23 @@ Resumos de estudo usados para certificações.
 Documentações variadas sobre Teste de Software, QA e Computação em geral.
 
 <Grid columns={2} gap={6}>
-	<Stack gap={3} data-item="Notas" className={styles.linkCard}>
+	<Stack gap={3} data-item="Conceitos" className={styles.linkCard}>
 
     	![image](./assets/banner/banner-flask-qa-dossier.svg)
 
-    	<h3 className="ds-t-heading"><Link to="/docs/notes">Notas</Link></h3>
+    	<h3 className="ds-t-heading"><Link to="/docs/concepts">Conceitos</Link></h3>
 
-    	<p className="ds-t-body">Notas sobre QA, Teste ou Computação em geral.</p>
+    	<p className="ds-t-body">Termos e técnicas de teste explicados, com exemplos e referências.</p>
+
+    	<span className={styles.linkCardFoot}><Icon name="arrow-right" size={24} className="link-arrow" /></span>
+    </Stack>
+	<Stack gap={3} data-item="Ensaios" className={styles.linkCard}>
+
+    	![image](./assets/banner/banner-flask-qa-dossier.svg)
+
+    	<h3 className="ds-t-heading"><Link to="/docs/essays">Ensaios</Link></h3>
+
+    	<p className="ds-t-body">Teorias e especulações sobre qualidade de software.</p>
 
     	<span className={styles.linkCardFoot}><Icon name="arrow-right" size={24} className="link-arrow" /></span>
     </Stack>
