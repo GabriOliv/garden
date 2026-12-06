@@ -63,14 +63,25 @@ test("DEV-08 todo comando de DEVELOPMENT.md bate com um script, um serviço do c
   for (const cmd of list) {
     let ok = false;
     let m: RegExpMatchArray | null;
-    // Limpeza da pasta vazia que o volume do serviço `garden` cria, antes do `npm ci` do serviço `test`.
-    const clean = "rmdir node_modules 2>/dev/null; ";
+    // Única preparação aceita antes de um `docker compose run`: a limpeza das pastas vazias do root.
+    const clean = "rmdir node_modules .docusaurus 2>/dev/null; ";
     const line = cmd.startsWith(clean) ? cmd.slice(clean.length) : cmd;
-    if ((m = line.match(/^npm run (\S+)$/))) ok = scripts.includes(m[1]);
+    const npmOk = (c: string) =>
+      c === "npm ci"
+        ? steps.includes(c)
+        : /^npm (start|test)$/.test(c)
+          ? scripts.includes(c.slice(4))
+          : (m = c.match(/^npm run (\S+)$/)) !== null && scripts.includes(m[1]);
+    const run = line.match(/^docker compose run((?: --rm| -T| --user "\$\(id -u\):\$\(id -g\)")*) (\S+) (.+)$/);
+    if (cmd !== line) {
+      // A limpeza só vale diante de `docker compose run`.
+      ok = run !== null && services.includes(run[2]) && npmOk(run[3]);
+    } else if (run) ok = services.includes(run[2]) && npmOk(run[3]);
+    else if ((m = line.match(/^npm run (\S+)$/))) ok = scripts.includes(m[1]);
     else if ((m = line.match(/^npm (start|test)$/))) ok = scripts.includes(m[1]);
     else if (line === "npm ci") ok = steps.includes(line);
     else if (line.startsWith("npx ")) ok = steps.includes(line);
-    else if ((m = line.match(/^docker compose (?:up|build|exec|run)\b(.*)$/)))
+    else if ((m = line.match(/^docker compose (?:up|build|exec)\b(.*)$/)))
       ok = services.some((s) => new RegExp(`(^|\\s)${s}(\\s|$)`).test(m![1]));
     expect(ok, `comando sem origem: ${cmd}`).toBe(true);
   }

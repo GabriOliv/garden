@@ -85,11 +85,11 @@ O Playwright precisa do Chromium. Fora do Docker, instale o navegador uma vez:
 npx playwright install --with-deps chromium
 ```
 
-No Docker, o serviço `test` do compose usa a imagem oficial do Playwright, que já traz o navegador. Ele lê o `node_modules` da pasta do projeto, que num clone novo não existe ou fica vazio por causa do volume do serviço `garden`. O `rmdir` tira essa pasta vazia e o `npm ci` instala as dependências:
+No Docker, o serviço `test` do compose usa a imagem oficial do Playwright, que já traz o navegador. Ele lê o `node_modules` da pasta do projeto, que num clone novo não existe. O serviço `garden` também deixa `node_modules` e `.docusaurus` como pastas vazias do root por causa dos volumes dele, e o usuário comum não consegue escrever nelas. O `rmdir` tira essas pastas vazias, o `npm ci` instala as dependências e o `--user` roda o container com o seu usuário (o compose assume o usuário 1000, e o bash não exporta `UID` nem `GID`):
 
 ```bash
-rmdir node_modules 2>/dev/null; docker compose run --rm -T test npm ci
-docker compose run --rm test npm test
+rmdir node_modules .docusaurus 2>/dev/null; docker compose run --rm --user "$(id -u):$(id -g)" -T test npm ci
+docker compose run --rm --user "$(id -u):$(id -g)" test npm test
 ```
 
 ## Deploy
