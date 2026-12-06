@@ -19,11 +19,11 @@
     "heading": "## Referências",
     "text": "- Artigos:\n  - AMANN, Sven; JÜRGENS, Elmar. Change-Driven Testing. In: _THE FUTURE OF SOFTWARE QUALITY ASSURANCE_. 2020. p. 1-14.\n    - [https://doi.org/10.1007/978-3-030-29509-7_1](https://doi.org/10.1007/978-3-030-29509-7_1)\n    - Referência na forma de diagramar a presença de erros e cobertura de testes em um sistema; Foi adaptada em uma nova imagem para demonstrar a diferença entre o cenário de desenvolvimento com e sem cobertura de testes."
   },
-  "docs/istqb/ctfl/README.mdx": {
+  "docs/studies/istqb/ctfl/README.mdx": {
     "heading": "## Referências",
     "text": "- Syllabus CTFL 4.0 (BSTQB pt_BR) — Utilizado para a criação deste material;\n- Syllabus CTFL 4.0 (ISTQB en) — Documento oficial da ISTQB, utilizado para desambiguação de termos;\n- MermaidJS — Utilizado para a criação de diagramas no markdown;\n- As demais bibliografias já estão referenciadas adequadamente nos Syllabus."
   },
-  "docs/istqb/cttas/README.mdx": {
+  "docs/studies/istqb/cttas/README.mdx": {
     "heading": "## Referências",
     "text": "- Syllabus CT-TAS 1.0 (BSTQB pt_BR) — Utilizado para a criação deste material.\n- Syllabus CT-TAS 1.0 (ISTQB en) — Documento oficial da ISTQB, utilizado para desambiguação de termos.\n- MermaidJS — Utilizado para a criação de diagramas no markdown.\n- As demais bibliografias já estão referenciadas adequadamente nos Syllabus."
   }

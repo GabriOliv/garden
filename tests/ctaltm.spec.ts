@@ -10,13 +10,13 @@ const SOURCE = readFileSync(join(__dirname, "support", "ctal-tm-source.md"), "ut
 
 /** Capítulos publicados: id do critério de títulos, rota, arquivo, H1 e tag de estágio. */
 const CHAPTERS = [
-  { n: 1, id: "CTM-01", path: "docs/istqb/ctal-tm/ctaltm_01", file: "docs/istqb/ctal-tm/ctaltm_01.mdx", h1: "1 Gerenciando as Atividades de Teste", stage: "stageB" },
-  { n: 2, id: "CTM-02", path: "docs/istqb/ctal-tm/ctaltm_02", file: "docs/istqb/ctal-tm/ctaltm_02.mdx", h1: "2 Gerenciando o Produto", stage: "stageA" },
-  { n: 3, id: "CTM-03", path: "docs/istqb/ctal-tm/ctaltm_03", file: "docs/istqb/ctal-tm/ctaltm_03.mdx", h1: "3 Gerenciando a Equipe", stage: "stageA" },
+  { n: 1, id: "CTM-01", path: "docs/studies/istqb/ctal-tm/ctaltm_01", file: "docs/studies/istqb/ctal-tm/ctaltm_01.mdx", h1: "1 Gerenciando as Atividades de Teste", stage: "stageB" },
+  { n: 2, id: "CTM-02", path: "docs/studies/istqb/ctal-tm/ctaltm_02", file: "docs/studies/istqb/ctal-tm/ctaltm_02.mdx", h1: "2 Gerenciando o Produto", stage: "stageA" },
+  { n: 3, id: "CTM-03", path: "docs/studies/istqb/ctal-tm/ctaltm_03", file: "docs/studies/istqb/ctal-tm/ctaltm_03.mdx", h1: "3 Gerenciando a Equipe", stage: "stageA" },
 ];
 
-const README = "docs/istqb/ctal-tm";
-const README_FILE = "docs/istqb/ctal-tm/README.mdx";
+const README = "docs/studies/istqb/ctal-tm";
+const README_FILE = "docs/studies/istqb/ctal-tm/README.mdx";
 
 /** Arquivos MDX do CTAL-TM publicados. */
 const FILES = [README_FILE, ...CHAPTERS.map((c) => c.file)];
@@ -116,7 +116,7 @@ for (const ch of CHAPTERS) {
 }
 
 test("CTM-17 quadrantChart Matriz de Poder e Interesse com os 4 quadrantes", async ({ page }) => {
-  await page.goto("docs/istqb/ctal-tm/ctaltm_01");
+  await page.goto("docs/studies/istqb/ctal-tm/ctaltm_01");
   const texts = await diagrams(page);
   const matrix = texts.filter((t) => t.includes("Matriz de Poder e Interesse"));
   expect(matrix).toHaveLength(1);
@@ -125,7 +125,7 @@ test("CTM-17 quadrantChart Matriz de Poder e Interesse com os 4 quadrantes", asy
 });
 
 test("CTM-18 figura DFS × BFS logo abaixo da tabela da 1.3.4", async ({ page }) => {
-  await page.goto("docs/istqb/ctal-tm/ctaltm_01");
+  await page.goto("docs/studies/istqb/ctal-tm/ctaltm_01");
   // Primeiro elemento com imagem depois da tabela DFS × BFS, antes do próximo título.
   const next = await page.locator("article table").filter({ hasText: "DFS (Depth-First)" }).evaluate((table) => {
     let el = table.nextElementSibling;
@@ -141,7 +141,7 @@ test("CTM-18 figura DFS × BFS logo abaixo da tabela da 1.3.4", async ({ page })
 });
 
 test("CTM-19 figura do fluxo do defeito com os 5 estados e Fechado como único terminal", async ({ page }) => {
-  await page.goto("docs/istqb/ctal-tm/ctaltm_02");
+  await page.goto("docs/studies/istqb/ctal-tm/ctaltm_02");
   const fig = page.locator("article figure").filter({ hasText: "FLUXO DE TRABALHO DO DEFEITO" });
   await expect(fig).toHaveCount(1);
   // O SVG pequeno entra inline (`data:`) no build: a figura é conferida pelo texto alternativo.
@@ -151,7 +151,7 @@ test("CTM-19 figura do fluxo do defeito com os 5 estados e Fechado como único t
 });
 
 test("CTM-08 as 2 fórmulas da 3.2.2 em KaTeX, iguais à fonte, sem $$ visível", async ({ page }) => {
-  await page.goto("docs/istqb/ctal-tm/ctaltm_03");
+  await page.goto("docs/studies/istqb/ctal-tm/ctaltm_03");
   // A seção 3.2.2 vai do seu título até o fim do artigo (é a última).
   const formulas = page.locator("article h3[id=\"322-relação-custo-benefício-dos-testes\"] ~ * .katex");
   await expect(formulas).toHaveCount(2);
@@ -176,14 +176,14 @@ test("CTM-08 as 2 fórmulas da 3.2.2 em KaTeX, iguais à fonte, sem $$ visível"
 });
 
 test("CTM-20 LineChart Curva de Boehm com os 5 pontos 1, 5, 10, 25 e 100", async ({ page }) => {
-  await page.goto("docs/istqb/ctal-tm/ctaltm_03");
+  await page.goto("docs/studies/istqb/ctal-tm/ctaltm_03");
   const chart = page.locator("article figure").filter({ hasText: "CURVA DE BOEHM" }).getByRole("img", {
     name: "Curva de Boehm: custo relativo de correção por fase",
   });
   await expect(chart).toHaveCount(1);
   const xs = await page.locator("article figure .ds-lc-xlabel").allTextContents();
   expect(xs.map(squash)).toEqual(["Requisitos", "Design", "Codificação", "Testes", "Produção"]);
-  const mdx = readFileSync(join(ROOT, "docs/istqb/ctal-tm/ctaltm_03.mdx"), "utf-8");
+  const mdx = readFileSync(join(ROOT, "docs/studies/istqb/ctal-tm/ctaltm_03.mdx"), "utf-8");
   const ys = [...mdx.matchAll(/\{ x: "[^"]+", y: (\d+)/g)].map((m) => Number(m[1]));
   expect(ys).toEqual([1, 5, 10, 25, 100]);
 });
@@ -243,7 +243,7 @@ test("CTM-12 README: cada link Capítulo N abre ctaltm_0N", async ({ page }) => 
   for (const [name, n] of links) {
     await page.goto(README);
     await page.locator("article").getByRole("link", { name, exact: true }).click();
-    await expect(page).toHaveURL(new RegExp(`/garden/docs/istqb/ctal-tm/ctaltm_0${n}$`));
+    await expect(page).toHaveURL(new RegExp(`/garden/docs/studies/istqb/ctal-tm/ctaltm_0${n}$`));
     await expect(page.locator("article h1")).toHaveText(CHAPTERS[n - 1].h1);
   }
 });
@@ -296,7 +296,7 @@ test("CTM-15 README: tags stageB, istqb, ctaltm e readme; tag ctaltm com label C
 test("CTM-16 sidebar ISTQB na ordem CTFL, CT-TAS, CTAL-TM", async ({ page }) => {
   await page.goto(README);
   const labels = await page
-    .locator(".theme-doc-sidebar-container .theme-doc-sidebar-item-category-level-1 > div > a.menu__link")
+    .locator(".theme-doc-sidebar-container .theme-doc-sidebar-item-category-level-2 > div > a.menu__link")
     .allTextContents();
   expect(labels.map(squash)).toEqual(["CTFL", "CT-TAS", "CTAL-TM"]);
 });

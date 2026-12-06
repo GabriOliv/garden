@@ -148,7 +148,7 @@ test("REF-02 rótulos da nota Peltzman: ARTIGO e CONTEXTO PSICOLÓGICO", async (
 });
 
 test("REF-03 READMEs do CTFL e do CT-TAS: rótulo REFERÊNCIA em toda linha, inclusive a frase final", async ({ page }) => {
-  for (const path of ["docs/istqb/ctfl", "docs/istqb/cttas"]) {
+  for (const path of ["docs/studies/istqb/ctfl", "docs/studies/istqb/cttas"]) {
     await page.goto(path);
     const r = rows(page);
     await expect(r).toHaveCount(4);

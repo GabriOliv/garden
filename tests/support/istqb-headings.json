@@ -1,10 +1,10 @@
 {
-  "docs/istqb/ctfl/README.mdx": [
+  "docs/studies/istqb/ctfl/README.mdx": [
     "Capítulos",
     "Fluxo de Estudo",
     "Referências"
   ],
-  "docs/istqb/ctfl/ctfl_01.mdx": [
+  "docs/studies/istqb/ctfl/ctfl_01.mdx": [
     "1.1 O que é teste",
     "1.1.1 Objetivos do Teste",
     "1.1.2 Teste e Depuração",
@@ -24,7 +24,7 @@
     "1.5.2 Abordagem de equipe completa",
     "1.5.3 Independência dos testes"
   ],
-  "docs/istqb/ctfl/ctfl_02.mdx": [
+  "docs/studies/istqb/ctfl/ctfl_02.mdx": [
     "2.1 Testes no contexto de um SDLC",
     "2.1.1 Impacto do SDLC nos Testes",
     "2.1.2 SDLC e boas práticas de Teste",
@@ -38,7 +38,7 @@
     "2.2.3 Testes de Confirmação e Teste de Regressão",
     "2.3 Teste de Manutenção"
   ],
-  "docs/istqb/ctfl/ctfl_03.mdx": [
+  "docs/studies/istqb/ctfl/ctfl_03.mdx": [
     "3.1 Noções básicas de Teste Estático",
     "3.1.1 Produtos de trabalho examináveis por testes estáticos",
     "3.1.2 Valor do teste estático",
@@ -50,7 +50,7 @@
     "3.2.4 Tipos de revisão",
     "3.2.5 Fatores de sucesso para revisões"
   ],
-  "docs/istqb/ctfl/ctfl_04.mdx": [
+  "docs/studies/istqb/ctfl/ctfl_04.mdx": [
     "4.1 Visão geral das técnicas de teste",
     "4.2 Técnicas de Teste Caixa-Preta",
     "4.2.1 Particionamento de Equivalência (EP)",
@@ -71,7 +71,7 @@
     "4.5.2 Critérios de Aceite",
     "4.5.3 Desenvolvimento Orientado por Teste de Aceite (ATDD)"
   ],
-  "docs/istqb/ctfl/ctfl_05.mdx": [
+  "docs/studies/istqb/ctfl/ctfl_05.mdx": [
     "5.1 Planejamento de Teste",
     "5.1.1 Objetivo e conteúdo de um Plano de Teste",
     "5.1.2 Contribuição do Testador para o planejamento de iteração e liberação",
@@ -92,22 +92,22 @@
     "5.4 Gerenciamento de Configuração (CM)",
     "5.5 Gerenciamento de Defeitos"
   ],
-  "docs/istqb/ctfl/ctfl_06.mdx": [
+  "docs/studies/istqb/ctfl/ctfl_06.mdx": [
     "6.1 Suporte de Ferramentas para Testes",
     "6.2 Benefícios e Riscos da Automação de Teste"
   ],
-  "docs/istqb/cttas/README.mdx": [
+  "docs/studies/istqb/cttas/README.mdx": [
     "Capítulos",
     "Fluxo de Estudo",
     "Referências"
   ],
-  "docs/istqb/cttas/cttas_01.mdx": [
+  "docs/studies/istqb/cttas/cttas_01.mdx": [
     "1.1 Fatores de sucesso de um projeto de Automação de Teste",
     "1.1.1 Definir metas e objetivos para a estratégia de automação de teste",
     "1.1.2 Identificar os fatores técnicos de sucesso de um projeto de automação de teste",
     "1.1.3 Resumir os critérios de investimento apropriados na seleção de projetos candidatos para automação de teste"
   ],
-  "docs/istqb/cttas/cttas_02.mdx": [
+  "docs/studies/istqb/cttas/cttas_02.mdx": [
     "2.1 Custos e Riscos da Implementação de uma Solução de Automação de Teste",
     "2.1.1 Comparar soluções técnicas alternativas com relação ao custo de propriedade",
     "2.1.2 Explicar as considerações sobre o modelo de licenciamento para ferramentas de automação de teste",
@@ -115,7 +115,7 @@
     "2.2 Funções e Responsabilidades na Automação de Teste",
     "2.2.1 Resumir as funções e habilidades necessárias para uma solução de automação de teste bem-sucedida"
   ],
-  "docs/istqb/cttas/cttas_03.mdx": [
+  "docs/studies/istqb/cttas/cttas_03.mdx": [
     "3.1 Integração entre os Níveis de Teste",
     "3.1.1 Diferenciar as distribuições de automação de teste",
     "3.1.2 Selecionar uma abordagem de automação de teste com base na arquitetura do sistema em teste",
@@ -129,7 +129,7 @@
     "3.3.2 Identificar os desafios que somente a automação de teste pode resolver",
     "3.3.3 Identificar condições de teste que são difíceis de automatizar"
   ],
-  "docs/istqb/cttas/cttas_04.mdx": [
+  "docs/studies/istqb/cttas/cttas_04.mdx": [
     "4.1 Planejamento de Soluções de Automação de Teste",
     "4.1.1 Identificar maneiras pelas quais a automação de teste ajuda a reduzir o tempo de lançamento no mercado",
     "4.1.2 Identificar as formas em que a automatização dos testes ajuda a verificar os defeitos comunicados de acordo com os requisitos",
@@ -143,7 +143,7 @@
     "4.3.2 Identificar os componentes da infraestrutura e as dependências da automação de teste",
     "4.3.3 Definir dados de automação de teste e requisitos de interface"
   ],
-  "docs/istqb/cttas/cttas_05.mdx": [
+  "docs/studies/istqb/cttas/cttas_05.mdx": [
     "5.1 Investimento na Configuração e Manutenção da Automação de Teste",
     "5.1.1 Demonstrar o retorno sobre o investimento da criação de uma solução de automação de teste",
     "5.2 Métricas de Automação de Teste",
@@ -154,7 +154,7 @@
     "5.4 Decisões tomadas com base em Relatórios de Automação de Teste",
     "5.4.1 Analisar os dados do relatório de teste para tomada de decisões"
   ],
-  "docs/istqb/cttas/cttas_06.mdx": [
+  "docs/studies/istqb/cttas/cttas_06.mdx": [
     "6.1 Transição das Atividades de Testes Manuais para Testes Contínuos",
     "6.1.1 Descrever os fatores e as atividades de planejamento na transição do teste manual para a automação de teste",
     "6.1.2 Descrever os fatores e as atividades de planejamento na transição da automação de teste para testes contínuos",

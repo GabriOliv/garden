@@ -49,7 +49,7 @@ Resumos de estudo usados para certificações.
 
     	![image](./assets/banner/banner-flask-dossier.svg)
 
-    	<h3 className="ds-t-heading"><Link to="/docs/istqb/ctfl">CTFL - Certified Tester Foundation Level</Link></h3>
+    	<h3 className="ds-t-heading"><Link to="/docs/studies/istqb/ctfl">CTFL - Certified Tester Foundation Level</Link></h3>
 
     	<p className="ds-t-body">Primeira certificação da ISTQB para a carreira de Teste de Software.</p>
 
@@ -59,7 +59,7 @@ Resumos de estudo usados para certificações.
 
     	![image](./assets/banner/banner-flask-dossier.svg)
 
-    	<h3 className="ds-t-heading"><Link to="/docs/istqb/cttas">CT-TAS - Test Automation Strategy</Link></h3>
+    	<h3 className="ds-t-heading"><Link to="/docs/studies/istqb/cttas">CT-TAS - Test Automation Strategy</Link></h3>
 
     	<p className="ds-t-body">Certificação de Especialização para perspectiva estratégica sobre a automação de testes.</p>
 
@@ -69,7 +69,7 @@ Resumos de estudo usados para certificações.
 
     	![image](./assets/banner/banner-flask-dossier.svg)
 
-    	<h3 className="ds-t-heading"><Link to="/docs/istqb/ctal-tm">CTAL-TM - Test Management</Link></h3>
+    	<h3 className="ds-t-heading"><Link to="/docs/studies/istqb/ctal-tm">CTAL-TM - Test Management</Link></h3>
 
     	<p className="ds-t-body">Certificação de nível avançado para a gestão de testes.</p>
 

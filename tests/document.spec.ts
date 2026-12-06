@@ -9,11 +9,11 @@ const BAND = {
 
 const THEMES: Theme[] = ["paper", "void"];
 
-const CTFL_01 = "docs/istqb/ctfl/ctfl_01";
+const CTFL_01 = "docs/studies/istqb/ctfl/ctfl_01";
 const E2E = "docs/notes/e2e_useful";
 const ABOUT = "docs/overview/about";
 // O título mais longo do build.
-const LONG = "docs/istqb/cttas/cttas_04";
+const LONG = "docs/studies/istqb/cttas/cttas_04";
 
 test("DOC-01 título em um único h1, em faixa inversa", async ({ page }) => {
   for (const theme of THEMES) {
@@ -50,7 +50,7 @@ test("DOC-03 rótulo da seção abaixo da faixa, em Plex Mono, maiúsculo e em s
     for (const [path, label] of [
       [ABOUT, "Sobre"],
       [E2E, "Notas"],
-      [CTFL_01, "ISTQB"],
+      [CTFL_01, "Estudos"],
     ]) {
       await openIn(page, path, theme);
       const kicker = page.locator("header.ds-header .ds-header-kicker");

@@ -63,9 +63,9 @@ test("PAGE-03 home mostra os três blocos com ilustração e frase", async ({ pa
 });
 
 const ITEMS = [
-  ["CTFL", "CTFL - Certified Tester Foundation Level", "Primeira certificação da ISTQB para a carreira de Teste de Software.", "banner-flask-dossier", "/garden/docs/istqb/ctfl"],
-  ["CT-TAS", "CT-TAS - Test Automation Strategy", "Certificação de Especialização para perspectiva estratégica sobre a automação de testes.", "banner-flask-dossier", "/garden/docs/istqb/cttas"],
-  ["CTAL-TM", "CTAL-TM - Test Management", "Certificação de nível avançado para a gestão de testes.", "banner-flask-dossier", "/garden/docs/istqb/ctal-tm"],
+  ["CTFL", "CTFL - Certified Tester Foundation Level", "Primeira certificação da ISTQB para a carreira de Teste de Software.", "banner-flask-dossier", "/garden/docs/studies/istqb/ctfl"],
+  ["CT-TAS", "CT-TAS - Test Automation Strategy", "Certificação de Especialização para perspectiva estratégica sobre a automação de testes.", "banner-flask-dossier", "/garden/docs/studies/istqb/cttas"],
+  ["CTAL-TM", "CTAL-TM - Test Management", "Certificação de nível avançado para a gestão de testes.", "banner-flask-dossier", "/garden/docs/studies/istqb/ctal-tm"],
   ["Notas", "Notas", "Notas sobre QA, Teste ou Computação em geral.", "banner-flask-qa-dossier", "/garden/docs/notes"],
 ] as const;
 

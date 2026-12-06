@@ -9,7 +9,7 @@ const T = {
 } as const;
 
 const THEMES: Theme[] = ["paper", "void"];
-const CTFL_01 = "docs/istqb/ctfl/ctfl_01";
+const CTFL_01 = "docs/studies/istqb/ctfl/ctfl_01";
 const E2E = "docs/notes/e2e_useful";
 const GETTING = "docs/notes/testes_mutacao";
 

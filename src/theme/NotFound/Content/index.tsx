@@ -17,7 +17,7 @@ export default function NotFoundContent({ className }: Props): ReactNode {
               <Stack direction="row" gap={4} wrap>
                 <Link className="ds-link" to="/docs/overview">Sobre</Link>
                 <Link className="ds-link" to="/docs/notes">Notas</Link>
-                <Link className="ds-link" to="/docs/istqb">ISTQB</Link>
+                <Link className="ds-link" to="/docs/studies">Estudos</Link>
               </Stack>
             </nav>
           </ErrorNotice>

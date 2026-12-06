@@ -11,7 +11,7 @@ const DOC = "docs/notes/testes_mutacao";
 /** Índice de tags: chips com contagem. */
 const TAGS = "docs/tags";
 /** Página índice de uma categoria do menu lateral. */
-const CATEGORY = "docs/istqb/ctfl";
+const CATEGORY = "docs/studies/istqb/ctfl";
 
 /** `--ds-paper`, `--ds-panel` e `--ds-inverse` de Paper e Void (Dossier 1.0.0). */
 const SURFACES: Record<Theme, string[]> = {

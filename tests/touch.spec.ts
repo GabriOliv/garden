@@ -4,7 +4,7 @@ import { openIn, type Theme } from "./support/site";
 /** Largura de celular dos critérios TOUCH. */
 const PHONE = { width: 390, height: 800 };
 const TAGS = "docs/tags";
-const CTFL_01 = "docs/istqb/ctfl/ctfl_01";
+const CTFL_01 = "docs/studies/istqb/ctfl/ctfl_01";
 
 /** Caixa do elemento visível; falha se não houver nenhum. */
 async function box(loc: Locator) {

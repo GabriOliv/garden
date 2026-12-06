@@ -51,9 +51,9 @@ const CTTAS_README = [
 ];
 
 test("FIX-04 título e âncora mantidos nos títulos que mudaram de nível", async ({ page }) => {
-  await page.goto("docs/istqb/ctfl/ctfl_01");
+  await page.goto("docs/studies/istqb/ctfl/ctfl_01");
   expect(await headings(page)).toEqual(CTFL_01);
-  await page.goto("docs/istqb/cttas");
+  await page.goto("docs/studies/istqb/cttas");
   expect(await headings(page)).toEqual(CTTAS_README);
 });
 
@@ -152,7 +152,7 @@ test("FIX-01 .img-center com a largura do contêiner em docs/overview", async ({
 });
 
 test("NAV-01 índice Nesta página só com os h2 do artigo, na ordem", async ({ page }) => {
-  for (const path of ["docs/istqb/ctfl/ctfl_01", "docs/notes/peltzman_effect"]) {
+  for (const path of ["docs/studies/istqb/ctfl/ctfl_01", "docs/notes/peltzman_effect"]) {
     await page.goto(path);
     const h2 = await page
       .locator("article h2[id]")
