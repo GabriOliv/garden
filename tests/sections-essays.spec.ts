@@ -43,6 +43,7 @@ test("SEC-06 a navbar mostra Sobre, Conceitos, Ensaios, Estudos, Exemplos e GitH
 });
 
 test("SEC-11 essays lista os 6 ensaios numa lista só, com título e descrição", async ({ page }) => {
+  test.setTimeout(120_000);
   await page.goto(`${DOCS}essays`);
   await expect(page.locator("main h2")).toHaveCount(0);
   await expect(page.locator("ol.ds-contents")).toHaveCount(1);
@@ -53,6 +54,12 @@ test("SEC-11 essays lista os 6 ensaios numa lista só, com título e descrição
     await expect(rows.nth(i).locator(".ds-toc-title")).toHaveText(fm.title);
     await expect(rows.nth(i).locator(".ds-toc-desc")).toHaveText(fm.description);
     await expect(rows.nth(i).locator("a.ds-toc-title")).toHaveAttribute("href", `./essays/${id}`);
+  }
+  for (const id of ESSAYS) {
+    await page.goto(`${DOCS}essays`);
+    await page.locator("a.ds-toc-title", { hasText: frontMatter(id).title }).click();
+    await expect(page).toHaveURL(new RegExp(`/garden/${DOCS}essays/${id}$`));
+    await expect(page.locator("h1").first()).toContainText(frontMatter(id).title);
   }
 });
 

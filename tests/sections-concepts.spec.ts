@@ -37,6 +37,7 @@ test("SEC-02 os 14 conceitos abrem em concepts", async ({ request }) => {
 });
 
 test("SEC-10 concepts lista os 14 conceitos numa lista só, na ordem, com título e descrição", async ({ page }) => {
+  test.setTimeout(120_000);
   await page.goto(`${DOCS}concepts`);
   await expect(page.locator("main h2")).toHaveCount(0);
   await expect(page.locator("ol.ds-contents")).toHaveCount(1);
@@ -48,5 +49,11 @@ test("SEC-10 concepts lista os 14 conceitos numa lista só, na ordem, com títul
     await expect(row.locator(".ds-toc-title")).toHaveText(fm.title);
     await expect(row.locator(".ds-toc-desc")).toHaveText(fm.description);
     await expect(row.locator("a.ds-toc-title")).toHaveAttribute("href", `./concepts/${id}`);
+  }
+  for (const id of CONCEPTS) {
+    await page.goto(`${DOCS}concepts`);
+    await page.locator("a.ds-toc-title", { hasText: frontMatter(id).title }).click();
+    await expect(page).toHaveURL(new RegExp(`/garden/${DOCS}concepts/${id}$`));
+    await expect(page.locator("h1").first()).toContainText(frontMatter(id).title);
   }
 });
