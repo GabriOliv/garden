@@ -248,17 +248,30 @@ test("TAG-03 nenhum arquivo de docs com a tag notes e tags.yml sem notes", () =>
   expect(readFileSync(join("docs", "tags.yml"), "utf8")).not.toMatch(/^notes:/m);
 });
 
+/** Rotas das páginas de `docs/` que levam `tag`, a partir dos arquivos: `README` é o índice da pasta. */
+const routesWithTag = (tag: string) =>
+  docsUnder("docs")
+    .filter((d) => d.tags.includes(tag))
+    .map((d) => {
+      const parts = d.file.split(/[\\/]/).slice(1);
+      const last = parts.pop()!.replace(/\.mdx?$/, "");
+      return "/garden/" + (last === "README" ? parts : [...parts, last]).join("/");
+    })
+    .sort();
+
 test("TAG-04 /tags/concepts, essays e studies mostram o rótulo e as páginas da tag", async ({ page }) => {
-  for (const [tag, label, section] of [
-    ["concepts", "Conceitos", "concepts"],
-    ["essays", "Ensaios", "essays"],
-    ["studies", "Estudos", "studies"],
+  for (const [tag, label] of [
+    ["concepts", "Conceitos"],
+    ["essays", "Ensaios"],
+    ["studies", "Estudos"],
   ] as const) {
+    expect(routesWithTag(tag).length, `${tag}: há páginas com a tag`).toBeGreaterThan(5);
     await page.goto(`tags/${tag}`);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(label);
-    const listed = await page.locator("main article a[href]").evaluateAll((as) =>
-      as.map((a) => a.getAttribute("href")!),
+    // O primeiro link de cada item da lista é a página.
+    const listed = await page.locator("main article").evaluateAll((items) =>
+      items.map((item) => item.querySelector("a[href]")!.getAttribute("href")!),
     );
-    expect(listed.some((h) => h.startsWith(`/garden/${section}/`)), `${tag}: página da seção listada`).toBe(true);
+    expect([...listed].sort(), `${tag}: páginas listadas`).toEqual(routesWithTag(tag));
   }
 });
