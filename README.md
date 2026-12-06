@@ -2,7 +2,7 @@
 
 > Uma Coleção de Notas em Evolução.
 
-Base de conhecimento sobre teste e qualidade de software, publicada como um digital garden.
+Base de conhecimento sobre teste e qualidade de software, publicada como um *digital garden*.
 
 [![Docusaurus](https://img.shields.io/badge/Docusaurus-3.9.2-blue?logo=docusaurus&style=for-the-badge)](https://docusaurus.io/)
 &nbsp;&nbsp;
@@ -26,10 +26,10 @@ O Garden é um site estático. Os textos são arquivos Markdown e MDX na pasta `
 - **React** 18: o Docusaurus e os componentes das páginas rodam sobre ele.
 - **Node.js** 22: roda o Docusaurus, no container e no workflow de deploy.
 - **Dossier** 1.2.0: o design system do site, descrito abaixo.
-- **Mermaid** 3.9.2, pelo tema `@docusaurus/theme-mermaid`: desenha os diagramas escritos em texto dentro dos artigos.
-- **KaTeX** 7.0.1, pelo plugin `rehype-katex`: renderiza as fórmulas matemáticas.
+- **Mermaid**, pelo tema `@docusaurus/theme-mermaid` 3.9.2: desenha os diagramas escritos em texto dentro dos artigos.
+- **KaTeX**, pelo plugin `rehype-katex` 7.0.1: renderiza as fórmulas matemáticas.
 - **Playwright** 1.64.1: testa o site gerado em um navegador de verdade.
-- **Docker**: mantém o ambiente de desenvolvimento e o de testes iguais em qualquer máquina.
+- **Docker**: roda o servidor de desenvolvimento e os testes em containers, com o Node.js e o Playwright já instalados.
 - **GitHub Actions** e **GitHub Pages**: testam, constroem e publicam o site.
 
 ### O design system

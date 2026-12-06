@@ -63,31 +63,61 @@ test("DEV-08 todo comando de DEVELOPMENT.md bate com um script, um serviço do c
   for (const cmd of list) {
     let ok = false;
     let m: RegExpMatchArray | null;
-    if ((m = cmd.match(/^npm run (\S+)$/))) ok = scripts.includes(m[1]);
-    else if ((m = cmd.match(/^npm (start|test)$/))) ok = scripts.includes(m[1]);
-    else if (/^npm (install|ci)\b/.test(cmd)) ok = steps.includes(cmd) || dockerfile.includes(`RUN ${cmd}`) || cmd === "npm install";
-    else if (cmd.startsWith("npx ")) ok = steps.includes(cmd);
-    else if ((m = cmd.match(/^docker compose (?:up|build|exec|run)\b(.*)$/)))
+    // Limpeza da pasta vazia que o volume do serviço `garden` cria, antes do `npm ci` do serviço `test`.
+    const clean = "rmdir node_modules 2>/dev/null; ";
+    const line = cmd.startsWith(clean) ? cmd.slice(clean.length) : cmd;
+    if ((m = line.match(/^npm run (\S+)$/))) ok = scripts.includes(m[1]);
+    else if ((m = line.match(/^npm (start|test)$/))) ok = scripts.includes(m[1]);
+    else if (line === "npm ci") ok = steps.includes(line);
+    else if (line.startsWith("npx ")) ok = steps.includes(line);
+    else if ((m = line.match(/^docker compose (?:up|build|exec|run)\b(.*)$/)))
       ok = services.some((s) => new RegExp(`(^|\\s)${s}(\\s|$)`).test(m![1]));
-    // Acesso ao repositório: não é script, serviço nem passo, e é o primeiro passo de qualquer guia.
-    else if (/^git clone git@github\.com:GabriOliv\/garden\.git$/.test(cmd) || cmd === "cd garden") ok = true;
     expect(ok, `comando sem origem: ${cmd}`).toBe(true);
   }
-  // Os scripts citados com `npm run` existem de fato, e a lista não ficou vazia de npm.
+  // A lista tem comandos de npm, e cada `npm run` citado existe em package.json.
   expect(list.some((c) => c.startsWith("npm run "))).toBe(true);
 });
 
-test("DEV-09 toda versão do README e do DEVELOPMENT.md bate com package.json, Dockerfile ou deploy.yml", () => {
-  const sources = [JSON.stringify(pkg), dockerfile, workflowText].join("\n");
+test("DEV-09 toda versão do README e do DEVELOPMENT.md bate com a fonte do nome que a precede", () => {
   const nodeMajors = [dockerfile.match(/FROM node:(\d+)/)![1], workflowText.match(/node-version: (\d+)\.x/)![1]];
-  const reactMajor = version(pkg.dependencies.react).split(".")[0];
-  for (const [name, text] of [["README.md", readme], ["DEVELOPMENT.md", dev]] as const) {
-    for (const v of text.match(/\b\d+\.\d+(?:\.\d+)?\b/g) ?? []) {
-      expect(sources.includes(v), `${name}: versão ${v} sem origem`).toBe(true);
+  const dep = (name: string) => version({ ...pkg.dependencies, ...pkg.devDependencies }[name]);
+  // Cada nome reconhecido no texto e as versões que a fonte dele declara.
+  const names: [string, string[]][] = [
+    ["Docusaurus", [dep("@docusaurus/core")]],
+    ["@docusaurus/core", [dep("@docusaurus/core")]],
+    ["@docusaurus/theme-mermaid", [dep("@docusaurus/theme-mermaid")]],
+    ["rehype-katex", [dep("rehype-katex")]],
+    ["Playwright", [dep("@playwright/test")]],
+    ["@playwright/test", [dep("@playwright/test")]],
+    ["Dossier", [dossierVersion]],
+    ["@gabrioliv/dossier", [dossierVersion]],
+    ["Node.js", [...nodeMajors, version(pkg.engines.node)]],
+    ["React", [dep("react").split(".")[0]]],
+  ];
+  const pairs = (text: string) => {
+    const out: { name: string; v: string; line: string }[] = [];
+    for (const line of text.split("\n")) {
+      for (const m of line.matchAll(/\b\d+(?:\.\d+){1,2}\b|\b(?<=(?:Node\.js|React)(?:\*\*)? )\d+\b/g)) {
+        const before = line.slice(0, m.index);
+        const near = names
+          .map(([n]) => ({ n, at: before.lastIndexOf(n) }))
+          .filter((x) => x.at >= 0)
+          .sort((a, b) => b.at - a.at)[0];
+        out.push({ name: near?.n ?? "(nenhum)", v: m[0], line });
+      }
     }
-    for (const m of text.matchAll(/Node(?:\.js)? (\d+)/g)) expect(nodeMajors, `${name}: ${m[0]}`).toContain(m[1]);
-    for (const m of text.matchAll(/React (\d+)/g)) expect(m[1], `${name}: ${m[0]}`).toBe(reactMajor);
+    return out;
+  };
+  for (const [file, text] of [["README.md", readme], ["DEVELOPMENT.md", dev]] as const) {
+    for (const { name, v, line } of pairs(text)) {
+      const allowed = names.find(([n]) => n === name)?.[1];
+      expect(allowed, `${file}: versão ${v} sem nome de pacote antes: ${line}`).toBeDefined();
+      expect(allowed, `${file}: ${name} ${v}`).toContain(v);
+    }
   }
+  // Os pares existem de fato nos dois arquivos: a checagem acima não passa por texto vazio.
+  expect(pairs(readme).length).toBeGreaterThan(5);
+  expect(pairs(dev).length).toBeGreaterThan(0);
 });
 
 test("DEV-10 o deploy de DEVELOPMENT.md descreve o gatilho e os passos de deploy.yml", () => {
@@ -138,22 +168,27 @@ test("DEV-01 o README mantém o slogan", () => {
 
 test("DEV-02 o README cita as tecnologias com as versões declaradas", () => {
   const lines = readme.split("\n");
-  const stack: [string, string | null][] = [
+  const stack: [string, string | null, string?][] = [
     ["Docusaurus", version(pkg.dependencies["@docusaurus/core"])],
     ["React", version(pkg.dependencies.react).split(".")[0]],
     ["Node.js", dockerfile.match(/FROM node:(\d+)/)![1]],
     ["Dossier", dossierVersion],
-    ["Mermaid", version(pkg.dependencies["@docusaurus/theme-mermaid"])],
-    ["KaTeX", version(pkg.dependencies["rehype-katex"])],
+    ["Mermaid", version(pkg.dependencies["@docusaurus/theme-mermaid"]), "@docusaurus/theme-mermaid"],
+    ["KaTeX", version(pkg.dependencies["rehype-katex"]), "rehype-katex"],
     ["Playwright", pkg.devDependencies["@playwright/test"]],
     ["Docker", null],
     ["GitHub Actions", null],
     ["GitHub Pages", null],
   ];
-  for (const [name, v] of stack) {
+  for (const [name, v, pkgName] of stack) {
     const line = lines.find((l) => l.startsWith("- ") && l.includes(`**${name}**`));
     expect(line, `${name} na lista de tecnologias`).toBeDefined();
-    if (v) expect(line, `${name} ${v}`).toMatch(new RegExp(`\\*\\*${name.replace(".", "\\.")}\\*\\* ${v.replace(/\./g, "\\.")}\\b`));
+    const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
+    // A versão fica ao lado do nome do pacote que a declara.
+    if (v) {
+      const next = pkgName ? `\`${esc(pkgName)}\`` : `\\*\\*${esc(name)}\\*\\*`;
+      expect(line, `${name} ${v}`).toMatch(new RegExp(`${next} ${esc(v)}\\b`));
+    }
   }
 });
 
