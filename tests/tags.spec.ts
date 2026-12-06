@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { PAGES, TOKENS, openIn, rgb, type Theme } from "./support/site";
 
@@ -179,5 +181,61 @@ test("TAGS-06 contagem de documentos dentro do chip, depois do nome, no índice 
     expect(m.count.left, `chip ${i} contagem depois do nome`).toBeGreaterThanOrEqual(m.name!.right - 1);
     expect(m.count.left, `chip ${i} contagem dentro do chip`).toBeGreaterThanOrEqual(m.chip.left);
     expect(m.count.right, `chip ${i} contagem dentro do chip`).toBeLessThanOrEqual(m.chip.right + 1);
+  }
+});
+
+/** Arquivos `.md`/`.mdx` sob `dir`, com o texto do front matter. */
+function docsUnder(dir: string): { file: string; tags: string[] }[] {
+  const out: { file: string; tags: string[] }[] = [];
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, e.name);
+    if (e.isDirectory()) out.push(...docsUnder(path));
+    else if (/\.mdx?$/.test(e.name)) {
+      const fm = readFileSync(path, "utf8").split(/^---\s*$/m)[1] ?? "";
+      const raw = fm.match(/^tags:\s*(\[[^\]]*\])/m)?.[1] ?? "";
+      const tags = raw.slice(1, -1).split(",").map((t) => t.trim()).filter(Boolean);
+      out.push({ file: path, tags });
+    }
+  }
+  return out;
+}
+
+const textsOf = (section: string) =>
+  docsUnder(join("docs", section)).filter((d) => d.file.endsWith(".mdx") || !d.file.endsWith("README.md"));
+
+test("TAG-01 ensaios com a tag essays e conceitos com a tag concepts", () => {
+  for (const [section, tag] of [["essays", "essays"], ["concepts", "concepts"]] as const) {
+    const docs = textsOf(section);
+    expect(docs.length).toBeGreaterThan(0);
+    for (const d of docs) expect(d.tags, d.file).toContain(tag);
+  }
+});
+
+test("TAG-02 todo .mdx de studies tem studies, e quem tinha istqb continua com ela", () => {
+  const docs = docsUnder(join("docs", "studies")).filter((d) => d.file.endsWith(".mdx"));
+  expect(docs.length).toBeGreaterThan(0);
+  for (const d of docs) expect(d.tags, d.file).toContain("studies");
+  const istqb = docs.filter((d) => d.file.includes(join("studies", "istqb")));
+  expect(istqb.length).toBeGreaterThan(0);
+  for (const d of istqb) expect(d.tags, d.file).toContain("istqb");
+});
+
+test("TAG-03 nenhum arquivo de docs com a tag notes e tags.yml sem notes", () => {
+  for (const d of docsUnder("docs")) expect(d.tags, d.file).not.toContain("notes");
+  expect(readFileSync(join("docs", "tags.yml"), "utf8")).not.toMatch(/^notes:/m);
+});
+
+test("TAG-04 /tags/concepts, essays e studies mostram o rótulo e as páginas da tag", async ({ page }) => {
+  for (const [tag, label, section] of [
+    ["concepts", "Conceitos", "concepts"],
+    ["essays", "Ensaios", "essays"],
+    ["studies", "Estudos", "studies"],
+  ] as const) {
+    await page.goto(`tags/${tag}`);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(label);
+    const listed = await page.locator("main article a[href]").evaluateAll((as) =>
+      as.map((a) => a.getAttribute("href")!),
+    );
+    expect(listed.some((h) => h.startsWith(`/garden/${section}/`)), `${tag}: página da seção listada`).toBe(true);
   }
 });
