@@ -121,3 +121,81 @@ test("DEV-11 o fork de DEVELOPMENT.md lista os campos de docusaurus.config.ts qu
   expect(config).toMatch(/href: "https:\/\/github\.com\/GabriOliv\/garden"/);
   expect(existsSync(join(ROOT, "docs/overview/getting_started.mdx"))).toBe(false);
 });
+
+/** Os badges do README: `[![alt](imagem)](link)`. */
+const badges = [...readme.matchAll(/\[!\[([^\]]*)\]\(([^)]*)\)\]\(([^)]*)\)/g)].map((m) => ({
+  alt: m[1],
+  image: m[2],
+  link: m[3],
+}));
+
+const dossierVersion = pkg.dependencies["@gabrioliv/dossier"].match(/\/v(\d+\.\d+\.\d+)\//)![1];
+
+test("DEV-01 o README mantém o slogan", () => {
+  expect(readme).toContain("> Uma Coleção de Notas em Evolução.");
+  expect(config).toContain('tagline: "Uma Coleção de Notas em Evolução"');
+});
+
+test("DEV-02 o README cita as tecnologias com as versões declaradas", () => {
+  const lines = readme.split("\n");
+  const stack: [string, string | null][] = [
+    ["Docusaurus", version(pkg.dependencies["@docusaurus/core"])],
+    ["React", version(pkg.dependencies.react).split(".")[0]],
+    ["Node.js", dockerfile.match(/FROM node:(\d+)/)![1]],
+    ["Dossier", dossierVersion],
+    ["Mermaid", version(pkg.dependencies["@docusaurus/theme-mermaid"])],
+    ["KaTeX", version(pkg.dependencies["rehype-katex"])],
+    ["Playwright", pkg.devDependencies["@playwright/test"]],
+    ["Docker", null],
+    ["GitHub Actions", null],
+    ["GitHub Pages", null],
+  ];
+  for (const [name, v] of stack) {
+    const line = lines.find((l) => l.startsWith("- ") && l.includes(`**${name}**`));
+    expect(line, `${name} na lista de tecnologias`).toBeDefined();
+    if (v) expect(line, `${name} ${v}`).toMatch(new RegExp(`\\*\\*${name.replace(".", "\\.")}\\*\\* ${v.replace(/\./g, "\\.")}\\b`));
+  }
+});
+
+test("DEV-03 o README explica como o Dossier chega ao site e como build e deploy rodam", () => {
+  const dossier = section(readme, /Como o site é feito/);
+  // O pacote e a folha de estilo, nos nomes que o package.json e a config usam.
+  expect(pkg.dependencies).toHaveProperty("@gabrioliv/dossier");
+  expect(config).toContain("@gabrioliv/dossier/docusaurus.css");
+  expect(dossier).toContain("`@gabrioliv/dossier`");
+  expect(dossier).toContain("`docusaurus.css`");
+  expect(dossier).toContain("`docusaurus.config.ts`");
+  // Build e deploy, nos nomes que o workflow usa.
+  expect(workflow.on).toHaveProperty("workflow_dispatch");
+  expect(dossier).toContain("`deploy.yml`");
+  expect(dossier).toContain("`main`");
+  expect(dossier).toContain("GitHub Pages");
+  expect(dossier).toMatch(/pasta `build`/);
+  expect(dossier).toMatch(/Playwright/);
+});
+
+test("DEV-04 o README não tem comando de instalação, build ou deploy", () => {
+  expect(readme, "bloco de código").not.toMatch(/^\s*```/m);
+  expect(readme, "npm, npx ou yarn com subcomando").not.toMatch(/\b(npm|npx|yarn|pnpm)\s+(run|install|ci|start|test|build|serve|deploy|playwright|\w+)\b/i);
+  expect(readme, "docker com subcomando").not.toMatch(/\bdocker(\s+compose)?\s+(run|up|build|exec|compose|pull)\b/i);
+  expect(readme, "git clone").not.toMatch(/git\s+clone/i);
+});
+
+test("DEV-05 o README liga para DEVELOPMENT.md", () => {
+  expect(readme).toMatch(/\]\(DEVELOPMENT\.md\)/);
+  expect(existsSync(join(ROOT, "DEVELOPMENT.md"))).toBe(true);
+});
+
+test("DEV-06 o README tem 5 badges e nenhum par com a mesma URL", () => {
+  expect(badges.map((b) => b.alt)).toEqual(["Docusaurus", "Dossier", "CD Workflow", "Website", "License"]);
+  expect(new Set(badges.map((b) => b.link)).size, "links distintos").toBe(badges.length);
+  expect(new Set(badges.map((b) => b.image)).size, "imagens distintas").toBe(badges.length);
+  expect(readme).not.toMatch(/Visit Site/i);
+});
+
+test("DEV-13 o badge Dossier tem a versão do package.json e liga para o site do Dossier", () => {
+  const b = badges.find((x) => x.alt === "Dossier");
+  expect(b, "badge Dossier").toBeDefined();
+  expect(b!.image).toBe(`https://img.shields.io/badge/Dossier-${dossierVersion}-002fa7?style=for-the-badge`);
+  expect(b!.link).toBe("https://gabrioliv.github.io/dossier/");
+});
