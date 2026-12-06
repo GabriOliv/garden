@@ -35,10 +35,18 @@ artigo:
   label: "Artigo"
   permalink: "/artigo"
   description: "Artigo"
-notes:
-  label: "Notas"
-  permalink: "/notes"
-  description: "Notas gerais de estudo"
+concepts:
+  label: "Conceitos"
+  permalink: "/concepts"
+  description: "Termos e técnicas de teste explicados"
+essays:
+  label: "Ensaios"
+  permalink: "/essays"
+  description: "Teorias e especulações sobre qualidade de software"
+studies:
+  label: "Estudos"
+  permalink: "/studies"
+  description: "Resumos de estudo para certificações"
 
 # ==============================================================================
 # Categorias

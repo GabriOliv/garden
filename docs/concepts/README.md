@@ -2,7 +2,7 @@
 title: Conceitos
 sidebar_position: 0
 description: Termos e técnicas de teste explicados, com exemplos e referências.
-tags: [stageB, notes, readme]
+tags: [stageB, concepts, readme]
 draft: false
 ---
 

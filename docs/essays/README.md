@@ -2,7 +2,7 @@
 title: Ensaios
 sidebar_position: 0
 description: Teorias e especulações sobre qualidade de software.
-tags: [stageB, notes, readme]
+tags: [stageB, essays, readme]
 draft: false
 ---
 

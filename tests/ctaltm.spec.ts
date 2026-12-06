@@ -108,10 +108,10 @@ for (const ch of CHAPTERS) {
     const fm = frontmatter(ch.file);
     expect(fm).toMatch(new RegExp(`^sidebar_position: ${ch.n}$`, "m"));
     await page.goto(ch.path);
-    for (const tag of [ch.stage, "istqb", "ctaltm", "capitulo"]) {
+    for (const tag of [ch.stage, "studies", "istqb", "ctaltm", "capitulo"]) {
       await expect(page.locator(`article a[rel="tag"][href$="/tags/${tag}"]`), tag).toHaveCount(1);
     }
-    await expect(page.locator('article a[rel="tag"]')).toHaveCount(4);
+    await expect(page.locator('article a[rel="tag"]')).toHaveCount(5);
   });
 }
 
@@ -281,12 +281,12 @@ test("CTM-14 README: 4 linhas REFERÊNCIA, a última a frase das demais bibliogr
   ]);
 });
 
-test("CTM-15 README: tags stageB, istqb, ctaltm e readme; tag ctaltm com label CTAL-TM", async ({ page }) => {
+test("CTM-15 README: tags stageB, studies, istqb, ctaltm e readme; tag ctaltm com label CTAL-TM", async ({ page }) => {
   await page.goto(README);
-  for (const tag of ["stageB", "istqb", "ctaltm", "readme"]) {
+  for (const tag of ["stageB", "studies", "istqb", "ctaltm", "readme"]) {
     await expect(page.locator(`article a[rel="tag"][href$="/tags/${tag}"]`), tag).toHaveCount(1);
   }
-  await expect(page.locator('article a[rel="tag"]')).toHaveCount(4);
+  await expect(page.locator('article a[rel="tag"]')).toHaveCount(5);
   await page.goto("tags/ctaltm");
   await expect(page.locator("main h1")).toContainText("CTAL-TM");
   // README + 3 capítulos.

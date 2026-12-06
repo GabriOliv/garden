@@ -2,7 +2,7 @@
 title: ISTQB / BSTQB
 sidebar_position: 0
 description: Diagrama do fluxo de certificações da BSTQB
-tags: [stageB, istqb]
+tags: [stageB, studies, istqb]
 draft: false
 ---
 
