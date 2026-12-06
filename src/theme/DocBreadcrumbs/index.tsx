@@ -10,7 +10,7 @@ import { translate } from "@docusaurus/Translate";
 import HomeBreadcrumbItem from "@theme/DocBreadcrumbs/Items/Home";
 import DocBreadcrumbsStructuredData from "@theme/DocBreadcrumbs/StructuredData";
 import { visibleCrumbs } from "@site/src/lib/sections";
-import styles from "@docusaurus/theme-classic/lib/theme/DocBreadcrumbs/styles.module.css";
+import styles from "./styles.module.css";
 
 /**
  * Breadcrumb ejetado: casinha, seção da sidebar e categorias, sem o título da página.
