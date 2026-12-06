@@ -44,7 +44,7 @@ import styles from '@site/src/css/styles.module.css';
 
 Resumos de estudo usados para certificações.
 
-<Grid columns={2} gap={6}>
+<Grid columns={3} gap={6}>
 	<Stack gap={3} data-item="CTFL" className={styles.linkCard}>
 
     	![image](./assets/banner/banner-flask-dossier.svg)
@@ -84,7 +84,7 @@ Resumos de estudo usados para certificações.
 
 Documentações variadas sobre Teste de Software, QA e Computação em geral.
 
-<Grid columns={2} gap={6}>
+<Grid columns={3} gap={6}>
 	<Stack gap={3} data-item="Conceitos" className={styles.linkCard}>
 
     	![image](./assets/banner/banner-flask-qa-dossier.svg)
@@ -95,7 +95,7 @@ Documentações variadas sobre Teste de Software, QA e Computação em geral.
 
     	<span className={styles.linkCardFoot}><Icon name="arrow-right" size={24} className="link-arrow" /></span>
     </Stack>
-	<Stack gap={3} data-item="Ensaios" className={styles.linkCard}>
+    <Stack gap={3} data-item="Ensaios" className={styles.linkCard}>
 
     	![image](./assets/banner/banner-flask-qa-dossier.svg)
 
