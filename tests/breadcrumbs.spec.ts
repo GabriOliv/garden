@@ -158,6 +158,8 @@ test("CRUMB-06 o breadcrumb nunca mostra o título da página", async ({ page })
 });
 
 test("CRUMB-07 a 360 px o breadcrumb cabe em uma linha", async ({ page }) => {
+  // Percorre dezenas de páginas; o prazo padrão de 30 s é por teste.
+  test.setTimeout(120_000);
   await page.setViewportSize({ width: 360, height: 800 });
   for (const path of ["studies/istqb/ctal-tm/ctaltm_01", ...CONCEPTS, ...ESSAYS]) {
     await page.goto(path);
@@ -185,6 +187,8 @@ test("CRUMB-07 a 360 px o breadcrumb cabe em uma linha", async ({ page }) => {
 });
 
 test("CRUMB-08 JSON-LD BreadcrumbList termina na página atual, com URL e rótulo da sidebar", async ({ page }) => {
+  // Percorre dezenas de páginas; o prazo padrão de 30 s é por teste.
+  test.setTimeout(120_000);
   const pages = sourcePages();
   expect(pages.map((p) => p.path)).toEqual(expect.arrayContaining(["studies/istqb", "concepts/testes_mutacao", "exemplos"]));
   expect(pages.find((p) => p.path === "studies/istqb")!.label).toBe("ISTQB");
