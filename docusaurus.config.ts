@@ -111,6 +111,12 @@ const config: Config = {
         },
         {
           type: "docSidebar",
+          sidebarId: "concepts",
+          position: "left",
+          label: "Conceitos",
+        },
+        {
+          type: "docSidebar",
           sidebarId: "notes",
           position: "left",
           label: "Notas",

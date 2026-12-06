@@ -105,11 +105,11 @@ const DIAGRAM_PAGES = [
   "docs/studies/istqb/ctal-tm/ctaltm_02",
   "docs/notes/e2e_useful",
   "docs/notes/peltzman_effect",
-  "docs/notes/testes_mutacao",
+  "docs/concepts/testes_mutacao",
 ];
 /** Código de blocos em testes_mutacao e test_coverage_sdlc (CODE-01 a CODE-05). */
-const GETTING = "docs/notes/testes_mutacao";
-const SDLC = "docs/notes/test_coverage_sdlc";
+const GETTING = "docs/concepts/testes_mutacao";
+const SDLC = "docs/concepts/test_coverage_sdlc";
 /** Comentários e palavras-chave só aparecem em código Python (SDLC); testes_mutacao tem só JavaScript. */
 const CODE_PAGES = [GETTING, SDLC];
 /** As 8 páginas do critério LEFT-03. */

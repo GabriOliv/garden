@@ -11,7 +11,7 @@ const T = {
 const THEMES: Theme[] = ["paper", "void"];
 const CTFL_01 = "docs/studies/istqb/ctfl/ctfl_01";
 const E2E = "docs/notes/e2e_useful";
-const GETTING = "docs/notes/testes_mutacao";
+const GETTING = "docs/concepts/testes_mutacao";
 
 const H2 = ".markdown h2";
 const WIDE = 1280;

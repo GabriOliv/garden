@@ -61,7 +61,7 @@ test("IMG-04 card Notas com banner-flask-qa-dossier.svg", async ({ page }) => {
 });
 
 const JENGA = "docs/notes/software_ongoing_manual_testing";
-const SDLC = "docs/notes/test_coverage_sdlc";
+const SDLC = "docs/concepts/test_coverage_sdlc";
 
 /** As imagens de `figure` de uma nota, com o `src` e o texto alternativo. */
 const figures = (page: Page) =>
@@ -93,7 +93,7 @@ test("IMG-06 nota de cobertura mostra os dois diagramas SDLC, na ordem de hoje",
   for (const el of await page.locator("article figure img:visible").all()) {
     await expect.poll(() => el.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
   }
-  for (const name of ["sem", "com"]) ownThemed(`docs/notes/assets/diagrama-sdlc-${name}-cobertura-dossier.svg`);
+  for (const name of ["sem", "com"]) ownThemed(`docs/concepts/assets/diagrama-sdlc-${name}-cobertura-dossier.svg`);
 });
 
 test("IMG-07 cada imagem trocada mantém o alt de antes", async ({ page }) => {
@@ -125,8 +125,8 @@ const REPLACED = [
   "docs/overview/assets/banner/banner_flask_default.webp",
   "docs/overview/assets/banner/banner_flask_qa_default.webp",
   "docs/notes/assets/jenga_dev.svg",
-  "docs/notes/assets/test_coverage_sdlc_without_coverage.svg",
-  "docs/notes/assets/test_coverage_sdlc_with_coverage.svg",
+  "docs/concepts/assets/test_coverage_sdlc_without_coverage.svg",
+  "docs/concepts/assets/test_coverage_sdlc_with_coverage.svg",
 ];
 
 test("IMG-08 os arquivos dos itens 01, 02, 03, 15, 16 e 17 não existem mais", () => {

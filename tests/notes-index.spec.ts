@@ -9,13 +9,9 @@ const GROUPS = {
     "hawthorne_effect_on_documentation",
     "software_ongoing_manual_testing",
     "e2e_useful",
-    "few_hiccupps_heuristica",
-    "testes_mutacao",
     "efeito_cobra_lei_goodhart",
     "flakiness_efeito_nocebo",
-    "independencia_teste_afastamento",
   ],
-  Processos: ["test_coverage_sdlc"],
 };
 /** Linhas do índice somando os grupos. */
 const ROWS = Object.values(GROUPS).flat().length;
