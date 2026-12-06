@@ -105,7 +105,7 @@ const config: Config = {
       items: [
         {
           type: "docSidebar",
-          sidebarId: "project",
+          sidebarId: "overview",
           position: "left",
           label: "Sobre",
         },

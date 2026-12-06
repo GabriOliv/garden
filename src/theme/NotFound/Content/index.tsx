@@ -15,7 +15,7 @@ export default function NotFoundContent({ className }: Props): ReactNode {
             <p>Este endereço não existe no Garden.</p>
             <nav aria-label="Seções do Garden">
               <Stack direction="row" gap={4} wrap>
-                <Link className="ds-link" to="/docs/project">Sobre</Link>
+                <Link className="ds-link" to="/docs/overview">Sobre</Link>
                 <Link className="ds-link" to="/docs/notes">Notas</Link>
                 <Link className="ds-link" to="/docs/istqb">ISTQB</Link>
               </Stack>

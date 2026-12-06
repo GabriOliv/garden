@@ -27,7 +27,7 @@ function HomepageHeader() {
 					alt="Site Logo"
 					onDragStart={(e) => e.preventDefault()}
 				/>
-				<Link className="ds-t-label ds-btn ds-btn-solid" to="/docs/project">
+				<Link className="ds-t-label ds-btn ds-btn-solid" to="/docs/overview">
 					Comece a Leitura
 					<Icon name="arrow-right" className="link-arrow" />
 				</Link>

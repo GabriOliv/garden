@@ -19,7 +19,7 @@ test("PAGE-01 home mostra título, frase, animação e o link", async ({ page })
 test("PAGE-02 Comece a Leitura abre a página do projeto", async ({ page }) => {
   await page.goto(PAGES.home);
   await page.locator("main").getByRole("link", { name: START }).click();
-  await expect(page).toHaveURL(/\/garden\/docs\/project\/?$/);
+  await expect(page).toHaveURL(/\/garden\/docs\/overview\/?$/);
   await expect(page.getByRole("heading", { level: 2, name: "Certificações" })).toBeVisible();
 });
 

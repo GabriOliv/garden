@@ -4,7 +4,8 @@ import { expect, test, type Page } from "@playwright/test";
 import { PAGES, TOKENS, openIn, rgb, type Theme } from "./support/site";
 
 /** Documento com h1, h2, h3, código em linha e bloco de código. */
-const DOC = "docs/project/getting_started";
+const DOC = "docs/notes/test_coverage_sdlc";
+const DOC_CODE = "docs/notes/testes_mutacao";
 const ORIGIN = "http://127.0.0.1:4400";
 
 const firstFamily = (page: Page, selector: string) =>
@@ -73,7 +74,7 @@ test("THEME-08 títulos h1, h2 e h3 em IBM Plex Sans Condensed", async ({ page }
 });
 
 test("THEME-09 código em linha e blocos de código em IBM Plex Mono", async ({ page }) => {
-  await openIn(page, DOC, "paper");
+  await openIn(page, DOC_CODE, "paper");
   await expect.poll(() => firstFamily(page, ".theme-doc-markdown p code")).toBe("IBM Plex Mono");
   await expect.poll(() => firstFamily(page, ".theme-doc-markdown pre code")).toBe("IBM Plex Mono");
 });

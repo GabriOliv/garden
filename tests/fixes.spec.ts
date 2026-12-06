@@ -129,10 +129,10 @@ test("FIX-02 nenhum class= em tag JSX dos documentos", async ({ page }) => {
   expect(warnings).toEqual([]);
 });
 
-test("FIX-01 .img-center com a largura do contêiner em docs/project", async ({ page }) => {
+test("FIX-01 .img-center com a largura do contêiner em docs/overview", async ({ page }) => {
   // O bloco só aparece no celular (`mobileOnly`).
   await page.setViewportSize({ width: 390, height: 800 });
-  await page.goto("docs/project");
+  await page.goto("docs/overview");
   const box = page.locator(".img-center");
   await expect(box).toBeVisible();
   const [own, parent] = await box.evaluate((el) => [

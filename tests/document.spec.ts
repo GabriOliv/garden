@@ -11,7 +11,7 @@ const THEMES: Theme[] = ["paper", "void"];
 
 const CTFL_01 = "docs/istqb/ctfl/ctfl_01";
 const E2E = "docs/notes/e2e_useful";
-const ABOUT = "docs/project/about";
+const ABOUT = "docs/overview/about";
 // O título mais longo do build.
 const LONG = "docs/istqb/cttas/cttas_04";
 
@@ -99,7 +99,7 @@ test("DOC-04 sem rótulo quando o título é igual a ele, com um único h1 na fa
   await expect(page.locator(".ds-header-kicker")).toHaveCount(0);
 
   // Título sintético "Comece a Leitura" difere de "Sobre": com kicker.
-  await page.goto("docs/project");
+  await page.goto("docs/overview");
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.locator("header.ds-header .ds-header-band h1")).toHaveText("Comece a Leitura");
   await expect(page.locator(".ds-header-kicker")).toHaveText("Sobre");

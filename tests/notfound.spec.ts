@@ -15,7 +15,7 @@ test("ERR-02 frase e links Sobre, Notas e ISTQB abrem as páginas certas", async
   const notice = page.locator("main section.ds-errnote");
   await expect(notice).toContainText("Este endereço não existe no Garden.");
   const links = [
-    ["Sobre", "/garden/docs/project"],
+    ["Sobre", "/garden/docs/overview"],
     ["Notas", "/garden/docs/notes"],
     ["ISTQB", "/garden/docs/istqb"],
   ] as const;

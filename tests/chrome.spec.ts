@@ -7,7 +7,7 @@ type AxeOptions = ConstructorParameters<typeof AxeBuilder>[0];
 import { PAGES, TOKENS, openIn, rgb, type Theme } from "./support/site";
 
 /** Documento com código em linha e blocos de código. */
-const DOC = "docs/project/getting_started";
+const DOC = "docs/notes/testes_mutacao";
 /** Índice de tags: chips com contagem. */
 const TAGS = "docs/tags";
 /** Página índice de uma categoria do menu lateral. */
@@ -226,7 +226,7 @@ test("CHROME-06 chip de tag em IBM Plex Mono e maiúsculas por CSS", async ({ pa
 test("CHROME-07 cabeçalho de tabela Markdown em IBM Plex Mono e maiúsculas por CSS", async ({
   page,
 }) => {
-  const mdx = readFileSync("docs/project/about.mdx", "utf8");
+  const mdx = readFileSync("docs/overview/about.mdx", "utf8");
   const header = mdx.split("\n").find((l) => l.trim().startsWith("|"))!;
   const written = header.split("|").map((c) => c.trim()).filter(Boolean);
   expect(written.length).toBeGreaterThan(0);

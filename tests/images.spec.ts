@@ -51,13 +51,13 @@ const expectBanner = async (page: Page, item: string, stem: string) => {
 test("IMG-03 cards CTFL e CT-TAS com banner-flask-dossier.svg", async ({ page }) => {
   await page.goto(PAGES.start);
   for (const item of ["CTFL", "CT-TAS"]) await expectBanner(page, item, "banner-flask-dossier");
-  ownAnimated("docs/project/assets/banner/banner-flask-dossier.svg");
+  ownAnimated("docs/overview/assets/banner/banner-flask-dossier.svg");
 });
 
 test("IMG-04 card Notas com banner-flask-qa-dossier.svg", async ({ page }) => {
   await page.goto(PAGES.start);
   await expectBanner(page, "Notas", "banner-flask-qa-dossier");
-  ownAnimated("docs/project/assets/banner/banner-flask-qa-dossier.svg");
+  ownAnimated("docs/overview/assets/banner/banner-flask-qa-dossier.svg");
 });
 
 const JENGA = "docs/notes/software_ongoing_manual_testing";
@@ -122,8 +122,8 @@ test("IMG-07 cada imagem trocada mantém o alt de antes", async ({ page }) => {
 /** Arquivos que `legacy-assets.md` lista nos itens 01, 02, 03, 15, 16 e 17. */
 const REPLACED = [
   "static/animation/flask-garden-001.gif",
-  "docs/project/assets/banner/banner_flask_default.webp",
-  "docs/project/assets/banner/banner_flask_qa_default.webp",
+  "docs/overview/assets/banner/banner_flask_default.webp",
+  "docs/overview/assets/banner/banner_flask_qa_default.webp",
   "docs/notes/assets/jenga_dev.svg",
   "docs/notes/assets/test_coverage_sdlc_without_coverage.svg",
   "docs/notes/assets/test_coverage_sdlc_with_coverage.svg",

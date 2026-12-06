@@ -105,18 +105,18 @@ const DIAGRAM_PAGES = [
   "docs/istqb/ctal-tm/ctaltm_02",
   "docs/notes/e2e_useful",
   "docs/notes/peltzman_effect",
-  "docs/project/getting_started",
+  "docs/notes/testes_mutacao",
 ];
-/** Código de blocos em getting_started e test_coverage_sdlc (CODE-01 a CODE-05). */
-const GETTING = "docs/project/getting_started";
+/** Código de blocos em testes_mutacao e test_coverage_sdlc (CODE-01 a CODE-05). */
+const GETTING = "docs/notes/testes_mutacao";
 const SDLC = "docs/notes/test_coverage_sdlc";
-/** Comentários e palavras-chave só aparecem em código Python (SDLC); getting_started tem só bash. */
+/** Comentários e palavras-chave só aparecem em código Python (SDLC); testes_mutacao tem só JavaScript. */
 const CODE_PAGES = [GETTING, SDLC];
 /** As 8 páginas do critério LEFT-03. */
 const LEFT_PAGES = [
   "",
-  "docs/project",
-  "docs/project/about",
+  "docs/overview",
+  "docs/overview/about",
   "docs/notes",
   SDLC,
   "docs/istqb/ctfl/ctfl_01",
@@ -258,7 +258,7 @@ test("CODE-04 todo outro texto de código em ink, em Paper e em Void", async ({ 
   }
 });
 
-test("CODE-05 zero color-contrast nos blocos de código de getting_started e test_coverage_sdlc, em Paper e em Void", async ({
+test("CODE-05 zero color-contrast nos blocos de código de testes_mutacao e test_coverage_sdlc, em Paper e em Void", async ({
   page,
 }) => {
   for (const theme of ["paper", "void"] as Theme[]) {

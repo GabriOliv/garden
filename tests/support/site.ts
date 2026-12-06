@@ -2,11 +2,14 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Locator, type Page } from "@playwright/test";
 
+/** Prefixo das rotas de docs, relativo ao `baseURL` (`/garden/`). */
+export const DOCS = "docs/";
+
 /** As cinco páginas dos critérios, relativas ao `baseURL` (`/garden/`). */
 export const PAGES = {
   home: "",
-  start: "docs/project",
-  about: "docs/project/about",
+  start: `${DOCS}overview`,
+  about: `${DOCS}overview/about`,
   peltzman: "docs/notes/peltzman_effect",
   stageA: "docs/tags/stageA",
 } as const;

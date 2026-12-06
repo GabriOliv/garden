@@ -357,7 +357,7 @@ test("CTM-27 diagrams devolve um texto por diagrama: README 1, capítulo 1 1, ca
 });
 
 test("CTM-28 diagrams numa página sem Mermaid devolve lista vazia", async ({ page }) => {
-  await page.goto("docs/project/about");
+  await page.goto("docs/overview/about");
   await expect(page.locator("article h1")).toBeVisible();
   expect(await diagrams(page)).toEqual([]);
 });

@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("LAY-01 em 1280 px o item Notas tem a largura de um item de Certificações", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("docs/project");
+  await page.goto("docs/overview");
   const cert = (await page.locator('main [data-item="CTFL"]').boundingBox())!;
   const notes = (await page.locator('main [data-item="Notas"]').boundingBox())!;
   expect(Math.abs(notes.width - cert.width)).toBeLessThanOrEqual(1);
