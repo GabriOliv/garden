@@ -2,7 +2,7 @@
 <title id="t">Flask Garden 001 — frasco girando em line art, estilo Dossier (Void)</title>
 <style>
 svg { --paper:#0a0b0d; --ink:#eeeeea; --ink-muted:#9ea1a8; --rule-soft:#2c2f36; --signal:#2b7fff; --signal-tint:#101a3c; --frost:#eeeeea; --frost-op:.22; --frost-sh:#eeeeea; --frost-sh-op:.12; --liquid-op:.72; }
-.bg { fill: var(--paper); }
+.bg { fill: none; }
 path, polyline, circle { vector-effect: non-scaling-stroke; }
 .e { fill:none; stroke:var(--ink); stroke-width:1; stroke-linecap:square; }
 .h { fill:none; stroke:var(--ink-muted); stroke-width:1; stroke-dasharray:3 4; }
