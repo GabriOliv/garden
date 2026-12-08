@@ -311,6 +311,15 @@ test("CHROME-10 contraste sem violações nas cinco páginas, em Paper e em Void
     for (const [name, path] of Object.entries(PAGES)) {
       await openIn(page, path, theme);
       await page.waitForLoadState("networkidle");
+      // A folha de desenho da home entra com fade: mede o contraste depois da entrada.
+      await page.evaluate(() =>
+        Promise.all(
+          document
+            .getAnimations()
+            .filter((a) => a.effect?.getTiming().iterations !== Infinity)
+            .map((a) => a.finished.catch(() => undefined)),
+        ),
+      );
       // O lockfile resolve o `playwright-core` do axe em 1.65.0 e o do runner em 1.64.1:
       // em runtime é a mesma página, só os tipos divergem.
       const { violations } = await new AxeBuilder({ page } as unknown as AxeOptions)

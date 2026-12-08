@@ -237,6 +237,18 @@ const config: Config = {
     },
   ],
 
+  // Sorteia o topo da home (a, b, c ou d) antes da primeira pintura; `?hero=` fixa um.
+  // src/pages/index.tsx lê e apaga o atributo.
+  headTags: [
+    {
+      tagName: "script",
+      attributes: {},
+      innerHTML:
+        "(function(){var h=['a','b','c','d'],q=new URLSearchParams(location.search).get('hero');" +
+        "document.documentElement.dataset.hero=h.indexOf(q)>-1?q:h[Math.floor(Math.random()*h.length)]})();",
+    },
+  ],
+
   scripts: [
     {
       src: "/garden/js/select-text-search.js",

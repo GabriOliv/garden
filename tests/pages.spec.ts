@@ -250,3 +250,26 @@ test("PAGE-12 o nome do estágio abre a página da tag de cada estágio, inclusi
     }
   }
 });
+
+test("PAGE-08 home sorteia o topo entre a, b, c e d; ?hero= fixa um e todos mostram título, frase, frasco e um link", async ({ page }) => {
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const hero of ["a", "b", "c", "d"]) {
+      await page.goto(`${PAGES.home}?hero=${hero}`);
+      const main = page.locator("main");
+      await expect(main.locator(`header[data-hero="${hero}"]`), `${hero} ${width}`).toBeVisible();
+      await expect(main.getByRole("heading", { level: 1, name: "QA Garden" })).toBeVisible();
+      await expect(main.getByText("Uma Coleção de Notas em Evolução")).toBeVisible();
+      await expect(main.locator('img[alt="Site Logo"]:visible')).toBeVisible();
+      await expect(main.getByRole("link", { name: START })).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${hero} ${width} sem rolagem lateral`).toBe(true);
+    }
+  }
+  // Sem ?hero=, o sorteio passa pelas quatro.
+  const seen = new Set<string>();
+  for (let i = 0; i < 40 && seen.size < 4; i++) {
+    await page.goto(PAGES.home);
+    seen.add((await page.locator("main header[data-hero]").getAttribute("data-hero"))!);
+  }
+  expect([...seen].sort()).toEqual(["a", "b", "c", "d"]);
+});
