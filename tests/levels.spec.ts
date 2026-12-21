@@ -214,3 +214,51 @@ test("SRC-03 niveis.mdx não repete nome, leitura, definição, critérios nem d
     for (const text of [name, reading, definition, ...criteria]) expect(mdx).not.toContain(text);
   }
 });
+
+/** StageIcon no texto do documento, fora da linha de meta do título e do rodapé de tags (STAGE-12). */
+const bodyStageIcons = (page: Page) =>
+  page
+    .locator("article svg.ds-stage")
+    .evaluateAll((svgs) => svgs.filter((s) => !s.closest("header.ds-header, footer")).length);
+
+/** Texto do documento, sem a linha de meta do título e o rodapé de tags, que mostram o nível do próprio documento. */
+const bodyText = (page: Page) =>
+  page.locator("article").evaluate((a) => {
+    const copy = a.cloneNode(true) as Element;
+    copy.querySelectorAll("header.ds-header, footer").forEach((el) => el.remove());
+    return copy.textContent ?? "";
+  });
+
+test("ORIG-01 o Sobre não tem Organização dos Conteúdos, tabela de níveis, StageIcon nem link para a página nova", async ({ page }) => {
+  await page.goto("overview/about");
+  await expect(page.locator("article h1")).toHaveText("Sobre o Projeto");
+  await expect(page.locator("article h2", { hasText: "Organização dos Conteúdos" })).toHaveCount(0);
+  const text = await bodyText(page);
+  for (const { label, reading, definition } of LEVELS) {
+    await expect(page.locator("article table", { hasText: reading })).toHaveCount(0);
+    expect(text).not.toContain(label);
+    expect(text).not.toContain(definition);
+  }
+  expect(await bodyStageIcons(page)).toBe(0);
+  await expect(page.locator('article a[href*="/overview/niveis"]')).toHaveCount(0);
+});
+
+test("ORIG-02 o Next do Sobre abre Níveis de Evolução", async ({ page }) => {
+  await page.goto("overview/about");
+  await page.locator("nav.pagination-nav a.pagination-nav__link--next").click();
+  await expect(page).toHaveURL(/\/garden\/overview\/niveis$/);
+  await expect(page.locator("article h1")).toHaveText("Níveis de Evolução");
+});
+
+test("ORIG-03 Comece a Leitura não tem Organização por Evolução, legenda, StageIcon nem link para a página nova", async ({ page }) => {
+  await page.goto("overview");
+  await expect(page.locator("article h2", { hasText: "Organização por Evolução" })).toHaveCount(0);
+  await expect(page.locator("main [data-stage]")).toHaveCount(0);
+  const text = await bodyText(page);
+  for (const { label, definition } of LEVELS) {
+    expect(text).not.toContain(label);
+    expect(text).not.toContain(definition);
+  }
+  expect(await bodyStageIcons(page)).toBe(0);
+  await expect(page.locator('article a[href*="/overview/niveis"]')).toHaveCount(0);
+});

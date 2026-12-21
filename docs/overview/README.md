@@ -11,8 +11,6 @@ hide_table_of_contents: true
 import Link from '@docusaurus/Link';
 import {Grid, Icon, Stack} from '@gabrioliv/dossier';
 
-import StageLegend from '@site/src/components/StageLegend';
-
 import styles from '@site/src/css/styles.module.css';
 
 <!--<h1 style={{textAlign: 'center'}}> Garden </h1>-->
@@ -107,11 +105,3 @@ Documentações variadas sobre Teste de Software, QA e Computação em geral.
     </Stack>
 
 </Grid>
-
----
-
-## Organização por Evolução
-
-Documentação organizada por evolução de aprendizado e revisão.
-
-<StageLegend />

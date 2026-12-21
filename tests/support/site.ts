@@ -10,6 +10,7 @@ export const PAGES = {
   home: "",
   start: `${DOCS}overview`,
   about: `${DOCS}overview/about`,
+  levels: `${DOCS}overview/niveis`,
   peltzman: "essays/peltzman_effect",
   stageA: "tags/stageA",
 } as const;

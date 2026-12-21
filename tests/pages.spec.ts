@@ -90,14 +90,13 @@ test("PAGE-04 home e Comece a Leitura sem card, button, shadow nem cor em style"
   }
 });
 
-test("PAGE-06 seções Certificações, Documentações e Organização por Evolução em ordem", async ({ page }) => {
+test("PAGE-06 ORIG-03 seções Certificações e Documentações em ordem", async ({ page }) => {
   await page.goto(PAGES.start);
   // textContent: o texto do DOM como escrito (DOC-06); innerText segue o text-transform: uppercase.
   const titles = await page.locator("main h2").allTextContents();
   expect(titles.map((t) => t.replace(/[\s​]+$/, ""))).toEqual([
     "Certificações",
     "Documentações",
-    "Organização por Evolução",
   ]);
 });
 
@@ -136,35 +135,6 @@ const tableAfter = (page: Page, heading: string) =>
     .locator("article h2", { hasText: heading })
     .locator("xpath=following::table[1]");
 
-test("PAGE-13 tabela de Organização dos Conteúdos com StageIcon de 48 px, leitura e definição", async ({ page }) => {
-  await page.goto(PAGES.about);
-  const rows = tableAfter(page, "Organização dos Conteúdos").locator("tbody tr");
-  await expect(rows).toHaveCount(4);
-  const expected = [
-    ["Iniciais", "Artigos em construção que começam a explorar um tema."],
-    ["Melhorados", "Artigos que foram revisados e melhorados."],
-    ["Intermediários", "Artigos que estão em um nível intermediário de revisão."],
-    ["Completos", "Artigos que estão maduros e completos."],
-  ];
-  for (const [i, [reading, definition]] of expected.entries()) {
-    const row = rows.nth(i);
-    await expect(row.locator("td").nth(1)).toHaveText(`${reading}${definition}`);
-    const box = await row.locator("td").first().locator("svg").boundingBox();
-    expect(box?.width).toBe(48);
-    expect(box?.height).toBe(48);
-    await expect(row.getByText(/[🌱🌿🌲🍎]/u)).toHaveCount(0);
-  }
-});
-
-test("PAGE-14 ícones da tabela do Sobre com o nome acessível do estágio", async ({ page }) => {
-  await page.goto(PAGES.about);
-  const table = tableAfter(page, "Organização dos Conteúdos");
-  const names = ["Estágio A · Semente", "Estágio B · Broto", "Estágio C · Árvore", "Estágio D · Fruto"];
-  for (const [i, name] of names.entries()) {
-    await expect(table.locator("tbody tr").nth(i).getByRole("img", { name, exact: true })).toBeVisible();
-  }
-});
-
 test("PAGE-15 tabela Objetivos do Projeto mantém emojis e textos", async ({ page }) => {
   await page.goto(PAGES.about);
   const cells = tableAfter(page, "Objetivos do Projeto").locator("tbody td");
@@ -194,16 +164,15 @@ const LEGEND = [
 ] as const;
 
 test("PAGE-09 legenda com os quatro estágios em ordem, ícone de 48 px, nome, leitura e definição", async ({ page }) => {
-  // Referência independente da legenda: o StageIcon de 48 px nomeado de cada estágio no "Sobre".
-  await page.goto(PAGES.about);
-  const table = tableAfter(page, "Organização dos Conteúdos");
+  // Referência independente da legenda: o StageIcon de 48 px nomeado de cada seção de nível.
+  await page.goto(PAGES.levels);
+  const sections = page.locator("article section");
   const expected: Record<string, string> = {};
   for (const [stage, name] of LEGEND) {
-    expected[stage] = await drawing(table.getByRole("img", { name: `Estágio ${stage} · ${name}`, exact: true }));
+    expected[stage] = await drawing(sections.getByRole("img", { name: `Estágio ${stage} · ${name}`, exact: true }));
   }
-  expect(new Set(Object.values(expected)).size, "quatro desenhos distintos no Sobre").toBe(4);
+  expect(new Set(Object.values(expected)).size, "quatro desenhos distintos nas seções").toBe(4);
 
-  await page.goto(PAGES.start);
   const items = page.locator("main [data-stage]");
   await expect(items).toHaveCount(4);
   for (const [i, [stage, name, reading, definition]] of LEGEND.entries()) {
@@ -223,13 +192,13 @@ test("PAGE-09 legenda com os quatro estágios em ordem, ícone de 48 px, nome, l
 });
 
 test("PAGE-10 definições dos estágios de A a D", async ({ page }) => {
-  await page.goto(PAGES.start);
+  await page.goto(PAGES.levels);
   const texts = await page.locator("main [data-stage] .ds-toc-desc").allInnerTexts();
   expect(texts.filter((t) => LEGEND.some((l) => l[3] === t))).toEqual(LEGEND.map((l) => l[3]));
 });
 
 test("PAGE-11 ícones de 48 px da legenda com aria-hidden", async ({ page }) => {
-  await page.goto(PAGES.start);
+  await page.goto(PAGES.levels);
   const icons = page.locator("main [data-stage] svg");
   await expect(icons).toHaveCount(4);
   for (let i = 0; i < 4; i++) {
@@ -239,7 +208,7 @@ test("PAGE-11 ícones de 48 px da legenda com aria-hidden", async ({ page }) => 
 
 test("PAGE-12 o nome do estágio abre a página da tag de cada estágio, inclusive o D", async ({ page }) => {
   for (const [stage, name] of LEGEND) {
-    await page.goto(PAGES.start);
+    await page.goto(PAGES.levels);
     await page.locator(`main [data-stage="${stage}"]`).getByRole("link", { name, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`/garden/tags/stage${stage}/?$`));
     if (stage === "C") {

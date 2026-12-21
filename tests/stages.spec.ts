@@ -226,15 +226,6 @@ const htmlFiles = (dir: string): string[] =>
         : [],
   );
 
-/** HTML do `h2` com `heading` e de tudo que vem depois dele, até o próximo `h2` ou `hr`. */
-const sectionHTML = (page: Page, heading: string) =>
-  page.locator("article h2", { hasText: heading }).evaluate((h2) => {
-    let html = h2.outerHTML;
-    for (let el = h2.nextElementSibling; el && !/^(H2|HR)$/.test(el.tagName); el = el.nextElementSibling)
-      html += el.outerHTML;
-    return html;
-  });
-
 /** HTML da tabela que vem depois do `h2` com `heading`. */
 const tableHTML = (page: Page, heading: string) =>
   page
@@ -276,18 +267,15 @@ test("STAGE-11 nenhum emoji de estágio em chips, páginas de tag, legendas e t�
     expect(await page.title(), href).not.toMatch(STAGE_EMOJI);
   }
 
-  // Legenda de "Comece a Leitura".
-  await page.goto(PAGES.start);
-  const legend = await sectionHTML(page, "Organização por Evolução");
-  expect(legend).toContain("Semente");
-  expect(legend).not.toMatch(STAGE_EMOJI);
+  // Legenda e seções de "Níveis de Evolução".
+  await page.goto(PAGES.levels);
+  const levels = await page.locator("article").evaluate((a) => a.outerHTML);
+  expect(levels).toContain("Semente");
+  expect(levels).not.toMatch(STAGE_EMOJI);
   expect(await page.title()).not.toMatch(STAGE_EMOJI);
 
-  // Tabela de estágios do "Sobre"; a de objetivos prova que a varredura enxerga emoji.
+  // A tabela de objetivos do "Sobre" prova que a varredura enxerga emoji.
   await page.goto(PAGES.about);
-  const stages = await tableHTML(page, "Organização dos Conteúdos");
-  expect(stages).toContain("Semente");
-  expect(stages).not.toMatch(STAGE_EMOJI);
   expect(await tableHTML(page, "Objetivos do Projeto")).toMatch(STAGE_EMOJI);
   expect(await page.title()).not.toMatch(STAGE_EMOJI);
 });
