@@ -67,6 +67,9 @@ const LEVELS = [
   },
 ] as const;
 
+/** Níveis com página de tag: nenhuma nota usa `stageC` hoje. */
+const PUBLISHED = LEVELS.filter((l) => l.tag !== "stageC");
+
 const source = (path: string) => readFileSync(path, "utf8");
 
 test("SRC-01 STAGES guarda o desenho e os critérios de cada nível", () => {
@@ -74,6 +77,23 @@ test("SRC-01 STAGES guarda o desenho e os critérios de cada nível", () => {
   for (const { art, criteria } of LEVELS) {
     expect(stages).toContain(`"${art}"`);
     for (const c of criteria) expect(stages).toContain(`"${c}"`);
+  }
+});
+
+test("SRC-02 DocTagDocListPage não tem caminho próprio de desenho", () => {
+  const theme = source("src/theme/DocTagDocListPage/index.tsx");
+  expect(theme).not.toContain("/img/dossier/stages/");
+  expect(theme).not.toMatch(/estagio-[a-d]-/);
+  expect(theme).toContain("STAGES");
+});
+
+test("SRC-05 Como funcionam os níveis leva à seção do nível", async ({ page }) => {
+  for (const { tag, anchor, label } of PUBLISHED) {
+    await page.goto(`tags/${tag}`);
+    await page.getByRole("link", { name: "Como funcionam os níveis", exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`/garden/overview/niveis#${anchor}$`));
+    await expect(page.locator(`h2#${anchor}`)).toHaveText(label);
+    await expect(page.locator(`h2#${anchor}`)).toBeInViewport();
   }
 });
 
