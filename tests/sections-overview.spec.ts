@@ -20,9 +20,9 @@ test("SEC-07 Sobre na navbar abre overview", async ({ page }) => {
   await expect(page).toHaveURL(new RegExp(`/garden/${DOCS}overview/?$`));
 });
 
-test("SEC-08 a sidebar de Sobre lista só Comece a Leitura e Sobre o Projeto, nessa ordem", async ({ page }) => {
+test("SEC-08 LVL-08 a sidebar de Sobre lista Comece a Leitura, Sobre o Projeto e Níveis de Evolução, nessa ordem", async ({ page }) => {
   await page.goto(PAGES.start);
-  await expect(page.locator(SIDEBAR)).toHaveText(["Comece a Leitura", "Sobre o Projeto"]);
+  await expect(page.locator(SIDEBAR)).toHaveText(["Comece a Leitura", "Sobre o Projeto", "Níveis de Evolução"]);
 });
 
 test("SEC-18 overview/getting_started mostra a 404", async ({ page }) => {
