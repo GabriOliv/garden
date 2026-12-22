@@ -108,32 +108,31 @@ test("SRC-04 a página da tag stageB mostra o desenho do Broto sob o título", a
 
 const LEVELS_PAGE = "overview/niveis";
 const EMOJI = /\p{Extended_Pictographic}/u;
-/**
- * Banner pelo `<title>` do SVG, que é o `alt` da imagem. O `src` não serve: o webpack
- * põe hash no nome e embute o `banner-niveis` como `data:` URI.
- */
-const BANNERS = {
-  "banner-evolucao-dossier": "Curva de evolução com projeção por estágios",
-  "banner-niveis-dossier": "Degraus de níveis com marcador subindo",
-} as const;
-const banner = (page: Page, name: keyof typeof BANNERS) =>
-  page.locator("article").getByRole("img", { name: BANNERS[name], exact: true });
+/** Banner do topo: o `alt` é o `<title>` do SVG; o `src` leva hash do webpack ou vira `data:` URI. */
+const BANNER = "banner-niveis-evolucao-dossier";
+const BANNER_TITLE = "Os quatro níveis de evolução com os riscos de construção";
+const banner = (page: Page) => page.locator("article").getByRole("img", { name: BANNER_TITLE, exact: true });
 
-/** O `src` é o arquivo do banner: o nome com hash do webpack, ou um `data:` URI com o `<title>` dele. */
-const expectBannerFile = async (page: Page, name: keyof typeof BANNERS) => {
-  for (const src of await banner(page, name).evaluateAll((els) => els.map((e) => e.getAttribute("src")!))) {
-    const svg = src.startsWith("data:image/svg+xml;base64,")
-      ? Buffer.from(src.split(",")[1], "base64").toString("utf8")
-      : src;
-    expect(svg.includes(`/${name}`) || svg.includes(`>${BANNERS[name]} — estilo Dossier</title>`), src.slice(0, 80)).toBe(true);
-  }
+/** O `src` é o arquivo do banner: o nome com hash, ou um `data:` URI com o `<title>` dele. */
+const expectBannerFile = async (page: Page) => {
+  const src = (await banner(page).getAttribute("src"))!;
+  const svg = src.startsWith("data:image/svg+xml;base64,") ? Buffer.from(src.split(",")[1], "base64").toString("utf8") : src;
+  expect(svg.includes(`/${BANNER}`) || svg.includes(`>${BANNER_TITLE} — estilo Dossier</title>`), src.slice(0, 80)).toBe(true);
 };
 
-test("LVL-02 LVL-03 o alt de cada banner é o <title> do seu SVG", () => {
-  for (const [file, title] of Object.entries(BANNERS)) {
-    expect(source(`static/img/dossier/${file}.svg`)).toContain(`>${title} — estilo Dossier</title>`);
-  }
+/** Imagens visíveis do `article` acima da legenda. */
+const topImages = (page: Page) =>
+  page.evaluate(() => {
+    const legend = document.querySelector("main [data-stage]")!.getBoundingClientRect().top;
+    return Array.from(document.querySelectorAll("article img"))
+      .filter((i) => i.getClientRects().length > 0 && i.getBoundingClientRect().bottom <= legend)
+      .map((i) => i.getAttribute("alt"));
+  });
+
+test("LVL-10 LVL-11 o alt do banner é o <title> do SVG", () => {
+  expect(source(`static/img/dossier/${BANNER}.svg`)).toContain(`>${BANNER_TITLE} — estilo Dossier</title>`);
 });
+
 /** Seção cujo h2 tem a âncora do nível. */
 const section = (page: Page, anchor: string) =>
   page.locator("article section", { has: page.locator(`h2#${anchor}`) });
@@ -143,29 +142,21 @@ test("LVL-01 overview/niveis mostra o título Níveis de Evolução", async ({ p
   await expect(page.locator("article h1")).toHaveText("Níveis de Evolução");
 });
 
-test("LVL-02 a 1280 px, banner-evolucao e banner-niveis lado a lado no topo", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto(LEVELS_PAGE);
-  const evolucao = banner(page, "banner-evolucao-dossier").locator("visible=true");
-  const niveis = banner(page, "banner-niveis-dossier").locator("visible=true");
-  await expect(evolucao).toHaveCount(1);
-  await expect(niveis).toHaveCount(1);
-  await expectBannerFile(page, "banner-evolucao-dossier");
-  await expectBannerFile(page, "banner-niveis-dossier");
-  const [a, b] = [await evolucao.boundingBox(), await niveis.boundingBox()];
-  expect(Math.abs(a!.y - b!.y)).toBeLessThan(2);
-  expect(a!.x + a!.width).toBeLessThanOrEqual(b!.x);
-  const legend = await page.locator("main [data-stage]").first().boundingBox();
-  expect(a!.y + a!.height).toBeLessThanOrEqual(legend!.y);
-});
-
-test("LVL-03 a 360 px, só banner-evolucao no topo", async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto(LEVELS_PAGE);
-  await expect(banner(page, "banner-evolucao-dossier").locator("visible=true")).toHaveCount(1);
-  await expect(banner(page, "banner-niveis-dossier").locator("visible=true")).toHaveCount(0);
-  await expectBannerFile(page, "banner-evolucao-dossier");
-});
+for (const [id, width] of [["LVL-10", 1280], ["LVL-11", 360]] as const) {
+  test(`${id} a ${width} px, só o banner-niveis-evolucao no topo, inteiro e sem distorção`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(LEVELS_PAGE);
+    await expect(banner(page)).toBeVisible();
+    await expect.poll(() => banner(page).evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+    await expectBannerFile(page);
+    expect(await topImages(page)).toEqual([BANNER_TITLE]);
+    const box = (await banner(page).boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
+    const [, , vw, vh] = source(`static/img/dossier/${BANNER}.svg`).match(/viewBox="([^"]+)"/)![1].split(" ").map(Number);
+    expect(box.width / box.height).toBeCloseTo(vw / vh, 1);
+  });
+}
 
 test("LVL-04 legenda com A, B, C, D: ícone de 48 px, nome com link para a tag, leitura e definição", async ({ page }) => {
   await page.goto(LEVELS_PAGE);
