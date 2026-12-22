@@ -119,6 +119,16 @@ const BANNERS = {
 const banner = (page: Page, name: keyof typeof BANNERS) =>
   page.locator("article").getByRole("img", { name: BANNERS[name], exact: true });
 
+/** O `src` é o arquivo do banner: o nome com hash do webpack, ou um `data:` URI com o `<title>` dele. */
+const expectBannerFile = async (page: Page, name: keyof typeof BANNERS) => {
+  for (const src of await banner(page, name).evaluateAll((els) => els.map((e) => e.getAttribute("src")!))) {
+    const svg = src.startsWith("data:image/svg+xml;base64,")
+      ? Buffer.from(src.split(",")[1], "base64").toString("utf8")
+      : src;
+    expect(svg.includes(`/${name}`) || svg.includes(`>${BANNERS[name]} — estilo Dossier</title>`), src.slice(0, 80)).toBe(true);
+  }
+};
+
 test("LVL-02 LVL-03 o alt de cada banner é o <title> do seu SVG", () => {
   for (const [file, title] of Object.entries(BANNERS)) {
     expect(source(`static/img/dossier/${file}.svg`)).toContain(`>${title} — estilo Dossier</title>`);
@@ -140,6 +150,8 @@ test("LVL-02 a 1280 px, banner-evolucao e banner-niveis lado a lado no topo", as
   const niveis = banner(page, "banner-niveis-dossier").locator("visible=true");
   await expect(evolucao).toHaveCount(1);
   await expect(niveis).toHaveCount(1);
+  await expectBannerFile(page, "banner-evolucao-dossier");
+  await expectBannerFile(page, "banner-niveis-dossier");
   const [a, b] = [await evolucao.boundingBox(), await niveis.boundingBox()];
   expect(Math.abs(a!.y - b!.y)).toBeLessThan(2);
   expect(a!.x + a!.width).toBeLessThanOrEqual(b!.x);
@@ -152,6 +164,7 @@ test("LVL-03 a 360 px, só banner-evolucao no topo", async ({ page }) => {
   await page.goto(LEVELS_PAGE);
   await expect(banner(page, "banner-evolucao-dossier").locator("visible=true")).toHaveCount(1);
   await expect(banner(page, "banner-niveis-dossier").locator("visible=true")).toHaveCount(0);
+  await expectBannerFile(page, "banner-evolucao-dossier");
 });
 
 test("LVL-04 legenda com A, B, C, D: ícone de 48 px, nome com link para a tag, leitura e definição", async ({ page }) => {
