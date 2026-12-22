@@ -14,20 +14,24 @@ function Level({ stage, label, reading, definition, anchor, art, criteria }: Sta
       <Heading as="h2" id={anchor}>
         {label}
       </Heading>
-      <div className={styles.summary}>
-        <StageIcon stage={stage} size="lg" labels={ptBR.StageIcon} />
+      <div className={styles.body}>
         <div>
-          <p className="ds-t-label">{reading}</p>
-          <p className="ds-t-body">{definition}</p>
+          <div className={styles.summary}>
+            <StageIcon stage={stage} size="lg" labels={ptBR.StageIcon} />
+            <div>
+              <p className="ds-t-label">{reading}</p>
+              <p className="ds-t-body">{definition}</p>
+            </div>
+          </div>
+          <p className="ds-t-body">Uma nota está aqui quando:</p>
+          <ul>
+            {criteria.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
         </div>
+        <img className={styles.art} src={src} alt={`Construção do ícone do ${label}`} />
       </div>
-      <p className="ds-t-body">Uma nota está aqui quando:</p>
-      <ul>
-        {criteria.map((c) => (
-          <li key={c}>{c}</li>
-        ))}
-      </ul>
-      <img className={styles.art} src={src} alt={`Construção do ícone do ${label}`} />
     </section>
   );
 }
