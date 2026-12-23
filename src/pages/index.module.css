@@ -3,6 +3,14 @@
   text-align: center;
 }
 
+/* O sorteio caiu numa folha de desenho: o topo padrão espera escondido, na altura da dobra. */
+:global(html[data-hero='a']) .header,
+:global(html[data-hero='b']) .header,
+:global(html[data-hero='c']) .header {
+  min-height: calc(100svh - var(--ifm-navbar-height));
+  visibility: hidden;
+}
+
 .hero {
   max-width: 800px;
   margin: 0 auto;

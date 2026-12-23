@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="parado" viewBox="0 0 480 240" width="480" height="240" role="img" aria-labelledby="ft12-t">
+  <title id="ft12-t">Talha de duas roldanas erguendo um peso azul — estilo Dossier</title>
+  <style>
+    svg { --paper:#f4f4f1; --ink:#0b0c0e; --ink-muted:#50535a; --rule-soft:#c6c7c1; --signal:#002fa7; --signal-tint:#d7dff3; }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper:#0a0b0d; --ink:#eeeeea; --ink-muted:#9ea1a8; --rule-soft:#2c2f36; --signal:#2b7fff; --signal-tint:#101a3c; }
+    }
+    .i { fill: none; stroke: var(--ink); stroke-width: 1.75; }
+    .h { fill: none; stroke: var(--ink); stroke-width: 1; }
+    .m { fill: none; stroke: var(--ink-muted); stroke-width: 1; }
+    .s { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
+    .gd { fill: none; stroke: var(--ink-muted); stroke-width: 1; stroke-dasharray: 2 4; }
+    .ax { fill: none; stroke: var(--ink-muted); stroke-width: 1; stroke-dasharray: 12 4 2 4; }
+    .b { fill: none; stroke: var(--signal); stroke-width: 1.75; }
+    .bh { fill: none; stroke: var(--signal); stroke-width: 1; }
+    .p { fill: var(--paper); stroke: var(--ink); stroke-width: 1.75; }
+    .ph { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+    .pb { fill: var(--paper); stroke: var(--signal); stroke-width: 1.75; }
+    .t { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1.75; }
+    .hatch { fill: url(#ft12-h); }
+    .ihatch { fill: url(#ft12-i); }
+    .d { fill: var(--ink); }
+    .bd { fill: var(--signal); }
+    .mv { animation: mv 5s cubic-bezier(.6,0,.4,1) infinite alternate; } .mao { animation: mao 5s cubic-bezier(.6,0,.4,1) infinite alternate; }
+    .r1 { transform-origin: 188px 28px; animation: r1 5s cubic-bezier(.6,0,.4,1) infinite alternate; } .r2 { transform-origin: 240px 66px; animation: r2 5s cubic-bezier(.6,0,.4,1) infinite alternate; } .r3 { transform-origin: 292px 66px; animation: r3 5s cubic-bezier(.6,0,.4,1) infinite alternate; }
+    .wf { transform-origin: 266px 66px; animation: wf 5s cubic-bezier(.6,0,.4,1) infinite alternate; } .wm { transform-origin: 214px 112px; animation: wm 5s cubic-bezier(.6,0,.4,1) infinite alternate; }
+    @keyframes mv { 0%, 12% { transform: translateY(28px) } 88%, 100% { transform: none } }
+    @keyframes mao { 0%, 12% { transform: translateY(-56px) } 88%, 100% { transform: none } }
+    @keyframes r1 { 0%, 12% { transform: scaleY(1.3333) } 88%, 100% { transform: none } }
+    @keyframes r2 { 0%, 12% { transform: scaleY(1.6087) } 88%, 100% { transform: none } }
+    @keyframes r3 { 0%, 12% { transform: scaleY(0.5625) } 88%, 100% { transform: none } }
+    @keyframes wf { 0%, 12% { transform: rotate(-123deg) } 88%, 100% { transform: none } }
+    @keyframes wm { 0%, 12% { transform: rotate(62deg) } 88%, 100% { transform: none } }
+    #parado:target * { animation: none !important; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <pattern id="ft12-h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="var(--signal)" stroke-width="1.4"/></pattern>
+    <pattern id="ft12-i" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0V5" stroke="var(--ink-muted)" stroke-width="1"/></pattern>
+  </defs>
+  <path class="h" d="M60 220 L420 220"/>
+  <rect class="ihatch" x="130" y="16" width="220" height="12"/>
+  <rect class="i" x="130" y="16" width="220" height="12"/>
+  <path class="h" d="M266 28 L266 66"/>
+  <circle class="i" cx="266" cy="66" r="21"/>
+  <g class="wf">
+    <path class="m" d="M245 66 H287 M266 45 V87"/>
+  </g>
+  <circle class="d" cx="266" cy="66" r="3"/>
+  <path class="i" d="M240 66 A26 26 0 0 1 292 66"/>
+  <path class="i r1" d="M188 28 L188 112"/>
+  <path class="i r2" d="M240 66 L240 112"/>
+  <path class="i r3" d="M292 66 L292 194"/>
+  <g class="mv">
+    <circle class="i" cx="214" cy="112" r="21"/>
+    <g class="wm">
+    <path class="m" d="M193 112 H235 M214 91 V133"/>
+  </g>
+    <circle class="d" cx="214" cy="112" r="3"/>
+    <path class="i" d="M188 112 A26 26 0 0 0 240 112"/>
+    <path class="h" d="M214 112 L214 148"/>
+    <rect class="hatch" x="184" y="148" width="60" height="44"/>
+    <rect class="b" x="184" y="148" width="60" height="44"/>
+  </g>
+  <g class="mao">
+    <circle class="i" cx="292" cy="202" r="8"/>
+  </g>
+</svg>

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 800 400" width="800" height="400" role="img" aria-labelledby="cb-t cb-d">
+  <title id="cb-t">O painel e o produto: efeito cobra e lei de Goodhart em métricas de QA, estilo Dossier</title>
+  <desc id="cb-d">Dois quadros lado a lado em três fases. À esquerda, o painel de QA com cobertura, bugs críticos registrados e ranking de defeitos por testador; à direita, o produto com reclamações no suporte, testes sem asserção e defeitos com severidade rebaixada. Na fase 01, a meta entra no planejamento e os dois quadros estão no nível de base. Na fase 02, o painel fica verde, com 82% de cobertura, zero críticos e ranking em recorde, enquanto as três barras do produto crescem em vermelho. Na fase 03, a diretoria derruba o ranking, mas os 1.400 testes sem asserção, as severidades erradas e as reclamações continuam: as cobras ficam. Escala ilustrativa.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans:wght@400&amp;display=swap');
+    svg { --paper:#f4f4f1; --panel:#e6e6e1; --ink:#0b0c0e; --ink-muted:#50535a; --rule-soft:#c6c7c1; --signal:#002fa7; --signal-tint:#d7dff3; --contrast-error:#b42318; }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper:#0a0b0d; --panel:#16181d; --ink:#eeeeea; --ink-muted:#9ea1a8; --rule-soft:#2c2f36; --signal:#2b7fff; --signal-tint:#101a3c; --contrast-error:#ff6a55; }
+    }
+    .bg { fill: var(--paper); }
+    .gridpt { fill: var(--rule-soft); }
+    .hair { fill: none; stroke: var(--ink); stroke-width: 1; }
+    .soft { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
+    .tab { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
+    .tab-on { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1; }
+    .plate { fill: var(--panel); stroke: var(--ink); stroke-width: 1; }
+    .track { fill: var(--paper); stroke: var(--rule-soft); stroke-width: 1; }
+    .off { fill: url(#cb-hatch); stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 2; }
+    .sigfill { fill: var(--signal); }
+    .errfill { fill: var(--contrast-error); }
+    .mutedfill { fill: var(--ink-muted); }
+    .ptr { fill: var(--ink); }
+    .pt-ground { fill: var(--paper); }
+    .pt-ink { stroke: var(--ink); stroke-width: 1; }
+    .label { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 10px; font-weight: 500; letter-spacing: .12em; fill: var(--ink); }
+    .body { font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; font-size: 12px; fill: var(--ink); }
+    .muted { fill: var(--ink-muted); }
+    .lsig { fill: var(--signal); }
+    .lerr { fill: var(--contrast-error); }
+    .end { text-anchor: end; }
+    .mid { text-anchor: middle; }
+    @keyframes cb-p0 { 0%, 32% { opacity: 1 } 33.3%, 100% { opacity: 0 } }
+    @keyframes cb-p1 { 0%, 33.3% { opacity: 0 } 34.6%, 65.4% { opacity: 1 } 66.7%, 100% { opacity: 0 } }
+    @keyframes cb-p2 { 0%, 66.7% { opacity: 0 } 68%, 98.7% { opacity: 1 } 100% { opacity: 0 } }
+    @keyframes cb-from1 { 0%, 33.3% { opacity: 0 } 34.6%, 98.7% { opacity: 1 } 100% { opacity: 0 } }
+    .cb-p0 { opacity: 0; animation: cb-p0 15s linear infinite; }
+    .cb-p1 { opacity: 0; animation: cb-p1 15s linear infinite; }
+    .cb-p2 { opacity: 0; animation: cb-p2 15s linear infinite; }
+    .cb-from1 { opacity: 0; animation: cb-from1 15s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .cb-p0, .cb-p1, .cb-p2, .cb-from1 { animation: none; }
+      .cb-p0 { opacity: 1; }
+    }
+  </style>
+  <defs>
+    <pattern id="cb-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect class="pt-ground" width="4" height="4"/><line class="pt-ink" x1="0" y1="0" x2="0" y2="4"/>
+    </pattern>
+    <pattern id="cb-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle class="gridpt" cx="8" cy="8" r=".6"/></pattern>
+  </defs>
+  <rect class="bg" y="40" width="800" height="400"/>
+  <rect y="40" width="800" height="400" fill="url(#cb-grid)"/>
+
+  <rect class="tab" x="24" y="46" width="244" height="22"/>
+  <g class="cb-p0"><rect class="tab-on" x="24" y="46" width="244" height="22"/><rect class="sigfill" x="24" y="65" width="244" height="3"/></g>
+  <text class="label" x="34" y="61"><tspan class="lsig">01</tspan> A META ENTRA</text>
+  <rect class="tab" x="278" y="46" width="244" height="22"/>
+  <g class="cb-p1"><rect class="tab-on" x="278" y="46" width="244" height="22"/><rect class="sigfill" x="278" y="65" width="244" height="3"/></g>
+  <text class="label" x="288" y="61"><tspan class="lsig">02</tspan> PAINEL VERDE</text>
+  <rect class="tab" x="532" y="46" width="244" height="22"/>
+  <g class="cb-p2"><rect class="tab-on" x="532" y="46" width="244" height="22"/><rect class="sigfill" x="532" y="65" width="244" height="3"/></g>
+  <text class="label" x="542" y="61"><tspan class="lsig">03</tspan> A META CAI</text>
+  <rect class="plate" x="24" y="84" width="364" height="196"/>
+  <text class="label" x="36" y="100">PAINEL DE QA</text>
+  <text class="label muted end" x="376" y="100">O QUE A DIRETORIA VÊ</text>
+  <line class="hair" x1="24" y1="108" x2="388" y2="108"/>
+  <rect class="plate" x="412" y="84" width="364" height="196"/>
+  <text class="label" x="424" y="100">PRODUTO</text>
+  <text class="label muted end" x="764" y="100">O QUE O CLIENTE VÊ</text>
+  <line class="hair" x1="412" y1="108" x2="776" y2="108"/>
+  <line class="hair" x1="388" y1="182" x2="404" y2="182"/>
+  <path class="ptr" d="M403 178 L410 182 L403 186 Z"/>
+  <text class="label" x="36" y="128">COBERTURA DE TESTES</text>
+  <rect class="track" x="36" y="136" width="232" height="14"/>
+  <g class="cb-p0"><rect class="mutedfill" x="36" y="136" width="130" height="14"/><text class="label muted end" x="376" y="147">BASE</text></g>
+  <g class="cb-p1"><rect class="sigfill" x="36" y="136" width="190" height="14"/><text class="label lsig end" x="376" y="147">82%</text></g>
+  <g class="cb-p2"><rect class="sigfill" x="36" y="136" width="190" height="14"/><text class="label lsig end" x="376" y="147">82%</text></g>
+  <text class="label" x="36" y="174">BUGS CRÍTICOS REGISTRADOS</text>
+  <rect class="track" x="36" y="182" width="232" height="14"/>
+  <g class="cb-p0"><rect class="mutedfill" x="36" y="182" width="70" height="14"/><text class="label muted end" x="376" y="193">BASE</text></g>
+  <g class="cb-p1"><rect class="sigfill" x="36" y="182" width="2" height="14"/><text class="label lsig end" x="376" y="193">ZERO</text></g>
+  <g class="cb-p2"><rect class="sigfill" x="36" y="182" width="2" height="14"/><text class="label lsig end" x="376" y="193">ZERO</text></g>
+  <text class="label" x="36" y="220">RANKING DE DEFEITOS</text>
+  <rect class="track" x="36" y="228" width="232" height="14"/>
+  <g class="cb-p0"><rect class="mutedfill" x="36" y="228" width="90" height="14"/><text class="label muted end" x="376" y="239">BASE</text></g>
+  <g class="cb-p1"><rect class="sigfill" x="36" y="228" width="226" height="14"/><text class="label lsig end" x="376" y="239">RECORDE</text></g>
+  <g class="cb-p2"><rect class="off" x="36" y="228" width="232" height="14"/><text class="label muted end" x="376" y="239">RETIRADO</text></g>
+  <text class="label" x="424" y="128">RECLAMAÇÕES NO SUPORTE</text>
+  <rect class="track" x="424" y="136" width="232" height="14"/>
+  <g class="cb-p0"><rect class="mutedfill" x="424" y="136" width="50" height="14"/><text class="label muted end" x="764" y="147">BASE</text></g>
+  <g class="cb-p1"><rect class="errfill" x="424" y="136" width="190" height="14"/><text class="label lerr end" x="764" y="147">EM ALTA</text></g>
+  <g class="cb-p2"><rect class="errfill" x="424" y="136" width="190" height="14"/><text class="label lerr end" x="764" y="147">EM ALTA</text></g>
+  <text class="label" x="424" y="174">TESTES SEM ASSERÇÃO</text>
+  <rect class="track" x="424" y="182" width="232" height="14"/>
+  <g class="cb-p0"><rect class="mutedfill" x="424" y="182" width="30" height="14"/><text class="label muted end" x="764" y="193">BASE</text></g>
+  <g class="cb-p1"><rect class="errfill" x="424" y="182" width="210" height="14"/><text class="label lerr end" x="764" y="193">1.400</text></g>
+  <g class="cb-p2"><rect class="errfill" x="424" y="182" width="210" height="14"/><text class="label lerr end" x="764" y="193">1.400</text></g>
+  <text class="label" x="424" y="220">SEVERIDADE REBAIXADA</text>
+  <rect class="track" x="424" y="228" width="232" height="14"/>
+  <g class="cb-p0"><rect class="mutedfill" x="424" y="228" width="30" height="14"/><text class="label muted end" x="764" y="239">BASE</text></g>
+  <g class="cb-p1"><rect class="errfill" x="424" y="228" width="170" height="14"/><text class="label lerr end" x="764" y="239">EM ALTA</text></g>
+  <g class="cb-p2"><rect class="errfill" x="424" y="228" width="170" height="14"/><text class="label lerr end" x="764" y="239">FICA</text></g>
+  <text class="label muted cb-p0" x="36" y="270">META ENTRA NO BÔNUS</text>
+  <text class="label muted cb-p0" x="424" y="270">ACOMPANHA O PAINEL</text>
+  <text class="label lsig cb-p1" x="36" y="270">TUDO VERDE</text>
+  <text class="label lerr cb-p1" x="424" y="270">PIORANDO SEM APARECER</text>
+  <text class="label muted cb-p2" x="36" y="270">RANKING DERRUBADO</text>
+  <text class="label lerr cb-p2" x="424" y="270">AS COBRAS FICAM</text>
+  <line class="soft" x1="24" y1="296" x2="776" y2="296"/>
+  <g class="cb-p0">
+  <text class="label lsig" x="24" y="318">FASE 01 · A META ENTRA</text>
+  <text class="body" x="24" y="342">Cobertura de 80%, zero bugs críticos e ranking por testador entram no planejamento.</text>
+  <text class="body" x="24" y="361">Por enquanto, o número do painel e o estado do produto andam juntos.</text>
+  </g>
+  <g class="cb-p1">
+  <text class="label lsig" x="24" y="318">FASE 02 · PAINEL VERDE</text>
+  <text class="body" x="24" y="342">O painel bate as metas: 82% de cobertura, nenhum crítico registrado, ranking em recorde.</text>
+  <text class="body" x="24" y="361">No suporte, as reclamações sobem. O risco sumiu do painel, mas não do produto.</text>
+  </g>
+  <g class="cb-p2">
+  <text class="label lsig" x="24" y="318">FASE 03 · A META CAI</text>
+  <text class="body" x="24" y="342">A diretoria derruba o ranking. Os 1.400 testes sem asserção continuam na suíte.</text>
+  <text class="body" x="24" y="361">As severidades erradas e o medo de abrir defeito também ficam.</text>
+  </g>
+  <rect class="sigfill" x="24" y="384" width="10" height="10"/>
+  <text class="label muted" x="40" y="393">NÚMERO DO PAINEL</text>
+  <rect class="errfill" x="186" y="384" width="10" height="10"/>
+  <text class="label muted" x="202" y="393">ESTRAGO NO PRODUTO</text>
+  <rect class="off" x="364" y="384" width="10" height="10"/>
+  <text class="label muted" x="380" y="393">MÉTRICA RETIRADA</text>
+  <text class="label muted end" x="776" y="393">ESCALA ILUSTRATIVA</text>
+</svg>

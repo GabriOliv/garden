@@ -5,7 +5,7 @@ import { ErrorNotice, Stack } from "@gabrioliv/dossier";
 import { ptBR } from "@gabrioliv/dossier/locales/pt-BR";
 import type { Props } from "@theme/NotFound/Content";
 
-/** Página 404: aviso de erro do Dossier, com a frase e o caminho de volta pelas três seções. */
+/** Página 404: aviso de erro do Dossier, com a frase e o caminho de volta pelas quatro seções. */
 export default function NotFoundContent({ className }: Props): ReactNode {
   return (
     <main className={clsx("container margin-vert--xl", className)}>
@@ -15,9 +15,10 @@ export default function NotFoundContent({ className }: Props): ReactNode {
             <p>Este endereço não existe no Garden.</p>
             <nav aria-label="Seções do Garden">
               <Stack direction="row" gap={4} wrap>
-                <Link className="ds-link" to="/docs/project">Sobre</Link>
-                <Link className="ds-link" to="/docs/notes">Notas</Link>
-                <Link className="ds-link" to="/docs/istqb">ISTQB</Link>
+                <Link className="ds-link" to="/overview">Sobre</Link>
+                <Link className="ds-link" to="/concepts">Conceitos</Link>
+                <Link className="ds-link" to="/essays">Ensaios</Link>
+                <Link className="ds-link" to="/studies">Estudos</Link>
               </Stack>
             </nav>
           </ErrorNotice>

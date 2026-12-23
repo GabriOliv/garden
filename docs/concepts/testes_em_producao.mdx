@@ -1,0 +1,234 @@
+---
+sidebar_position: 43
+title: Testing in Production (Shift-Right)
+description: Por que a suíte inteira verde não diz o que seus clientes vão encontrar, e como feature flags, canary release e tráfego de sombra deixam você testar onde o software de fato roda.
+tags: [stageA, concepts, qa, theory, qa_process, ci_cd, performance_testing]
+draft: false
+---
+
+import { Referencia, Referencias } from "@site/src/components/Referencias";
+import { DataTable, Quote, Timeline } from "@gabrioliv/dossier";
+
+# Testing in Production (Shift-Right)
+
+_A cor nova vai primeiro para um quadrado da parede_
+
+{frontMatter.description}
+
+---
+
+Quem já pintou uma sala conhece o susto. Você escolhe a cor no catálogo da loja, debaixo daquela luz branca, e ela parece o verde-sálvia que você imaginou. Em casa, a parede pega o sol baixo da tarde e a luz amarela do abajur à noite, e o mesmo verde vira outra coisa. Por isso muita gente compra uma lata pequena e pinta primeiro um quadrado na parede. Olha para ele de manhã, à tarde e à noite. Se não gostar, perdeu uma lata pequena e uma demão da cor antiga por cima. Se gostar, pinta o resto. O catálogo continua útil para escolher entre cem tons, só que ele não tem a sua janela.
+
+Se você escreve código, já passou por isso. Imagine a Natália, desenvolvedora do sistema de bicicletas compartilhadas de uma capital. Ela reescreveu o cálculo da tarifa, que cobra por minuto e dá desconto a quem devolve a bicicleta numa estação vazia. Os testes passam e a homologação está verde. Na primeira hora em produção aparecem assinantes de um plano antigo, com regras que só existem no banco real, estações que mandam o horário de devolução com atraso e um meio de pagamento que responde devagar no pico da saída do trabalho. Nada disso estava nos dados de teste.
+
+Em setembro de 2001, Larry Smith publicou na _Dr. Dobb's Journal_ um artigo chamado _Shift-Left Testing_, em que propunha uma forma melhor de integrar a garantia de qualidade ao desenvolvimento[^1]. Na descrição da Microsoft, o _shift-left_ puxa a maior parte do teste para mais cedo no _pipeline_ de DevOps. Levar parte do teste para onde essas surpresas acontecem é o movimento contrário, o _shift-right_, que a documentação de DevOps da mesma empresa define como a prática de mover parte do teste para mais tarde no processo, para testar em produção, usando implantações reais para validar e medir o comportamento e o desempenho da aplicação[^2].
+
+A mesma página dá o argumento para o lado direito. Teste unitário vai para a esquerda sem esforço, mas algumas classes de teste não rodam sem implantar parte ou toda a solução. Um ambiente de homologação simula um ambiente parecido, e nada substitui produção por inteiro. Produção tem a amplitude e a diversidade do ambiente real, a carga real dos clientes e perfis de uso que mudam conforme a demanda muda. O texto ainda lembra o que a Natália sentiu na pele: mesmo que o aplicativo não mude, a infraestrutura de que ele depende muda o tempo todo.
+
+O _shift-right_ não tira nada da esquerda. A Microsoft fala em mover parte do teste, e os testes unitários da Natália continuam rodando antes do _merge_. Sobra a pergunta de como testar em produção sem transformar os clientes em cobaias. Há três técnicas para isso, e a mais simples é uma chave.
+
+A _feature flag_, também chamada de _feature toggle_, é essa chave. Martin Fowler descreveu a ideia em 2010 como um arquivo de configuração com chaves para os recursos ainda pendentes, o que deixa todo mundo trabalhando na linha principal do código sem revelar um recurso pela metade nas versões entregues[^3]. Pete Hodgson ampliou o assunto num artigo publicado no site de Fowler em 2016 e chama o _feature toggling_ de um conjunto de padrões que ajuda um time a entregar funcionalidade nova aos usuários de forma rápida e segura[^4]. Para a Natália, isso significa subir a tarifa nova para produção com a chave desligada. O código está lá, roda no ambiente real e nenhum ciclista paga por ela.
+
+Hodgson separa as chaves em quatro categorias, cada uma com um uso diferente.
+
+<DataTable
+  caption="Quatro categorias de feature toggles (Hodgson)"
+  columns={[
+    { key: "t", label: "Tipo" },
+    { key: "u", label: "Para que serve" },
+  ]}
+  rows={[
+    { t: "Release", u: "Levar para produção código incompleto ou não testado, como código latente" },
+    { t: "Experiment", u: "Fazer testes A/B e multivariados" },
+    { t: "Ops", u: "Controlar aspectos operacionais, como desligar um painel caro sob carga alta" },
+    { t: "Permissioning", u: "Mudar o que certos usuários recebem, como clientes pagantes ou usuários beta" },
+  ]}
+/>
+
+As chaves têm custo, e os dois autores dizem isso. Fowler escreve que elas introduzem complexidade e que é muito importante aposentar as chaves de _release_ depois que o recurso se assentou em produção, ou sobra uma pilha de chaves que ninguém lembra como usar[^3]. Hodgson trata as chaves como um estoque com custo de manutenção. Ele sugere pôr no _backlog_ uma tarefa de remoção no dia em que a chave de _release_ nasce e limitar quantas chaves o sistema pode ter ao mesmo tempo. Para ele, uma chave de _release_ em geral não deveria durar muito mais que uma ou duas semanas[^4].
+
+Com a tarifa em produção e desligada, a Natália pode dar o passo seguinte, o _canary release_. Danilo Sato descreveu a técnica no site de Fowler, em 2014, como uma forma de reduzir o risco de colocar uma versão nova de software em produção: a mudança chega devagar a um pequeno subconjunto de usuários antes de chegar a todos[^5]. Ele cita jeitos de escolher esse grupo, como uma amostra aleatória, um perfil demográfico ou os funcionários da própria empresa primeiro. O nome vem dos mineiros que levavam um canário numa gaiola para dentro das minas de carvão. Quando vazava gás venenoso, o pássaro era afetado antes dos homens e dava o aviso.
+
+<Quote source="Danilo Sato, CanaryRelease (2014), tradução livre">
+  A estratégia de rollback é simplesmente <span className="ds-hl">reencaminhar os usuários para a versão antiga</span> até você corrigir o problema.
+</Quote>
+
+Se voltar atrás custa um reroteamento, errar fica barato, e o erro atinge poucos ciclistas em vez de todos. A Microsoft dá um exemplo parecido: é melhor achar o _bug_ que impede um cliente de concluir a compra quando menos de 1% dos clientes está naquela camada de implantação do que depois de virar todos de uma vez[^2]. A primeira camada, segundo o mesmo texto, deve ter o menor tamanho que ainda roda a suíte de integração padrão, para pegar erros óbvios, como uma configuração errada, antes de qualquer cliente. Sato conta ainda que a IMVU usava um sistema que revertia a versão sozinho quando as métricas de negócio mostravam uma piora estatisticamente significativa[^5].
+
+Às vezes nem poucos usuários devem sentir a mudança. Em maio de 2008, Eugene Letuchy contou no blog de engenharia do Facebook como a empresa lançou o chat. Houve um período de _dark launch_ em que as páginas do Facebook abriam conexões com os servidores de chat, consultavam a informação de presença e simulavam o envio de mensagens, sem um único elemento novo desenhado na tela[^6]. A preocupação dele era a escala: a base de usuários de um recurso podia ir de zero a 70 milhões praticamente da noite para o dia, e o segredo, escreveu, era evitar fazer isso de uma tacada só. Em 2020, Fowler resumiu a técnica como pegar um comportamento novo ou alterado do _back-end_ e chamá-lo a partir dos usuários existentes sem que eles consigam perceber[^7].
+
+A variante mais conhecida hoje é o espelhamento de tráfego, ou _shadow traffic_. A documentação do Istio explica que uma cópia do tráfego real vai para um serviço espelhado, fora do caminho crítico da requisição principal, e que as respostas dessa cópia são descartadas[^8]. A Natália pode duplicar os pedidos de cálculo de tarifa durante uma semana e comparar, pelos registros do serviço novo, o valor que ele calculou com o valor cobrado pelo antigo, sem que nenhum ciclista veja a conta nova. Um cuidado que é recomendação deste texto, sem apoio nas fontes: se o serviço espelhado grava no banco ou dispara cobrança, a cópia precisa ficar isolada disso, ou o ciclista paga duas vezes.
+
+<Timeline
+  events={[
+    { at: "2001", label: "Smith", note: "shift-left testing" },
+    { at: "2008", label: "Facebook", note: "dark launch do chat" },
+    { at: "2010", label: "Fowler", note: "feature toggle" },
+    { at: "2014", label: "Sato", note: "canary release" },
+    { at: "2016", label: "Hodgson", note: "quatro tipos de toggles", active: true },
+    { at: "2020", label: "Fowler", note: "dark launching" },
+  ]}
+/>
+
+Juntas, as três técnicas viram degraus de exposição. Primeiro o código chega a produção desligado. Depois recebe cópias do tráfego, sem efeito para ninguém. Em seguida atende poucos usuários reais, e só então cresce.
+
+<Figure title="OS DEGRAUS DE EXPOSIÇÃO">
+  ![image](./assets/testes-em-producao-dossier.svg)
+</Figure>
+
+Nada disso funciona às cegas. A Microsoft diz que acompanhar a telemetria é de importância crítica no teste em produção, e que os dados de teste vindos de produção são, ao pé da letra, os resultados do teste com a carga real dos clientes. Esse teste acompanha falhas, exceções, métricas de desempenho e eventos de segurança[^2]. Sem telemetria, o canário morre e ninguém olha para a gaiola. A nota sobre [testes guiados por observabilidade](./testes_guiados_observabilidade) trata disso com calma. O segundo pré-requisito é o caminho de volta, ensaiado antes de ser necessário: a chave que desliga, o roteamento que reverte. Na leitura deste texto, se a Natália não sabe dizer quanto tempo leva para desfazer a mudança, ela ainda não está pronta para o canário.
+
+<Figure title="ANTES DE SUBIR CADA DEGRAU" full>
+
+```mermaid
+%%{init:{'flowchart':{'useMaxWidth':'true'}}}%%
+flowchart LR
+
+	a{"Há telemetria e<br>rollback ensaiado?"}:::inverse
+	b["<b>Ainda não</b><br>fique na esquerda:<br>homologação e testes"]:::muted
+	c{"O serviço grava dados<br>ou faz cobrança?"}:::inverse
+	d["<b>Isolar efeitos</b><br>antes de espelhar"]:::panel
+	e["<b>Espelhamento</b><br>comparar registros,<br>descartar a resposta"]:::panel
+	f["<b>Canário</b><br>poucos usuários reais"]:::signal
+	g["<b>Expansão</b><br>mais usuários,<br>mesma telemetria"]:::signal
+	h["<b>Rollback</b><br>desligar a chave<br>ou reencaminhar"]:::error
+
+	a l0@==> c
+	a -- "não" --> b
+	c -- "sim" --> d
+	d --> e
+	c -- "não" --> e
+	e --> f
+	f --> g
+	f -. "métrica piora" .-> h
+	g -. "métrica piora" .-> h
+
+	l0@{ animate: true }
+```
+
+</Figure>
+
+Há um limite, e a Microsoft o põe em termos de negócio: o valor do recurso, contando as falhas detectadas, precisa superar as perdas líquidas dessas falhas, medidas de um jeito que faça sentido para aquele negócio[^2]. Testar em produção é uma aposta, e as técnicas deste texto existem para limitar quanto se perde nela. A injeção de falhas e a engenharia do caos, que provocam defeitos de propósito para ver como o sistema reage, são as primas mais agressivas dessa família, e a mesma página recomenda limitar a engenharia do caos a ambientes canário com pouco ou nenhum impacto no cliente.
+
+De volta à sala, o quadrado na parede funciona porque você olha para ele em horas diferentes e porque uma demão da cor antiga cobre o erro. Na próxima mudança de tarifa, a Natália pode fazer o mesmo: subir o código com a chave desligada, espelhar uma semana de pedidos para comparar os valores, liberar para um grupo pequeno de ciclistas e só então abrir para todos, com o gráfico de erros numa tela e a chave de desligar à mão. A homologação continua sendo o catálogo da loja, e a parede de casa mostra o que o catálogo não tinha como mostrar.
+
+---
+
+## Mapa Mental
+
+- **🎨 A cor nova vai para um quadrado da parede**
+  - O catálogo não tem a luz da sua sala
+  - Produção tem dados, carga e infraestrutura que homologação não tem
+- **➡️ Shift-Left e Shift-Right**
+  - Smith, 2001: integrar a qualidade ao desenvolvimento
+  - Microsoft: mover parte do teste para produção, com implantações reais
+  - A infraestrutura muda mesmo quando o app não muda
+- **🚩 Feature Flags**
+  - Fowler, 2010: chaves para recursos pendentes na linha principal
+  - Hodgson, 2016: release, experiment, ops e permissioning
+  - Custo: complexidade, remoção no backlog, uma ou duas semanas
+- **🐤 Canary Release**
+  - Sato, 2014: poucos usuários na versão nova antes de todos
+  - Rollback é reencaminhar para a versão antiga
+  - Microsoft: achar o bug com menos de 1% dos clientes na camada
+- **🌑 Dark Launch e Shadow Traffic**
+  - Facebook Chat, 2008: conexões e mensagens simuladas sem interface
+  - Fowler, 2020: chamar o back-end novo sem o usuário perceber
+  - Istio: cópia do tráfego, respostas descartadas
+  - Isolar gravações e cobranças antes de espelhar
+- **🔭 O Que Precisa Existir Antes**
+  - Telemetria: falhas, exceções, desempenho e segurança
+  - Caminho de volta ensaiado antes de ser necessário
+- **⚖️ O Limite da Aposta**
+  - O valor do recurso precisa superar as perdas das falhas
+  - Engenharia do caos só em ambientes canário com pouco impacto
+
+---
+
+## Referências
+
+<Referencias>
+
+<Referencia tipo="Artigo" tema="Shift-Left Testing">
+
+Smith, L. (2001). Shift-Left Testing. _Dr. Dobb's Journal_, setembro de 2001. Cópia hospedada em jacobfilipp.com.
+
+[https://jacobfilipp.com/DrDobbs/articles/DDJ/2001/0109/0109e/0109e.htm](https://jacobfilipp.com/DrDobbs/articles/DDJ/2001/0109/0109e/0109e.htm)
+
+</Referencia>
+
+<Referencia tipo="Referência" tema="Shift-Right">
+
+Microsoft. _Shift right to test in production_. Azure DevOps, Microsoft Learn.
+
+[https://learn.microsoft.com/devops/deliver/shift-right-test-production](https://learn.microsoft.com/devops/deliver/shift-right-test-production)
+
+</Referencia>
+
+<Referencia tipo="Artigo" tema="Feature Flag">
+
+Fowler, M. (2010). Feature Flag. martinfowler.com (publicado como FeatureToggle, revisado em 2016 e 2023).
+
+[https://martinfowler.com/bliki/FeatureFlag.html](https://martinfowler.com/bliki/FeatureFlag.html)
+
+</Referencia>
+
+<Referencia tipo="Artigo" tema="Feature Toggles">
+
+Hodgson, P. (2016). Feature Toggles (aka Feature Flags). martinfowler.com (revisado em 2017).
+
+[https://martinfowler.com/articles/feature-toggles.html](https://martinfowler.com/articles/feature-toggles.html)
+
+</Referencia>
+
+<Referencia tipo="Artigo" tema="Canary Release">
+
+Sato, D. (2014). CanaryRelease. martinfowler.com.
+
+[https://martinfowler.com/bliki/CanaryRelease.html](https://martinfowler.com/bliki/CanaryRelease.html)
+
+</Referencia>
+
+<Referencia tipo="Artigo" tema="Dark Launch">
+
+Letuchy, E. (2008). Facebook Chat. engineering.fb.com.
+
+[https://engineering.fb.com/2008/05/13/web/facebook-chat/](https://engineering.fb.com/2008/05/13/web/facebook-chat/)
+
+</Referencia>
+
+<Referencia tipo="Artigo" tema="Dark Launching">
+
+Fowler, M. (2020). DarkLaunching. martinfowler.com.
+
+[https://martinfowler.com/bliki/DarkLaunching.html](https://martinfowler.com/bliki/DarkLaunching.html)
+
+</Referencia>
+
+<Referencia tipo="Referência" tema="Shadow Traffic">
+
+Istio. _Mirroring_. Documentação, tarefas de gerenciamento de tráfego.
+
+[https://istio.io/latest/docs/tasks/traffic-management/mirroring/](https://istio.io/latest/docs/tasks/traffic-management/mirroring/)
+
+</Referencia>
+
+</Referencias>
+
+[^1]: Smith, L. (2001). _Shift-Left Testing_. Dr. Dobb's Journal (cópia em arquivo de terceiro). [https://jacobfilipp.com/DrDobbs/articles/DDJ/2001/0109/0109e/0109e.htm](https://jacobfilipp.com/DrDobbs/articles/DDJ/2001/0109/0109e/0109e.htm)
+
+[^2]: Microsoft. _Shift right to test in production_. [https://learn.microsoft.com/devops/deliver/shift-right-test-production](https://learn.microsoft.com/devops/deliver/shift-right-test-production)
+
+[^3]: Fowler, M. (2010). _Feature Flag_. [https://martinfowler.com/bliki/FeatureFlag.html](https://martinfowler.com/bliki/FeatureFlag.html)
+
+[^4]: Hodgson, P. (2016). _Feature Toggles (aka Feature Flags)_. [https://martinfowler.com/articles/feature-toggles.html](https://martinfowler.com/articles/feature-toggles.html)
+
+[^5]: Sato, D. (2014). _CanaryRelease_. [https://martinfowler.com/bliki/CanaryRelease.html](https://martinfowler.com/bliki/CanaryRelease.html)
+
+[^6]: Letuchy, E. (2008). _Facebook Chat_. [https://engineering.fb.com/2008/05/13/web/facebook-chat/](https://engineering.fb.com/2008/05/13/web/facebook-chat/)
+
+[^7]: Fowler, M. (2020). _DarkLaunching_. [https://martinfowler.com/bliki/DarkLaunching.html](https://martinfowler.com/bliki/DarkLaunching.html)
+
+[^8]: Istio. _Mirroring_. [https://istio.io/latest/docs/tasks/traffic-management/mirroring/](https://istio.io/latest/docs/tasks/traffic-management/mirroring/)
+
+---

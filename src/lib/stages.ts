@@ -10,6 +10,12 @@ export type StageInfo = {
   name: string;
   reading: string;
   definition: string;
+  /** Âncora da seção do nível em "Níveis de Evolução". */
+  anchor: `estagio-${Lowercase<Stage>}`;
+  /** Desenho de construção do nível, em `static/`. */
+  art: string;
+  /** Critérios: frases de "Uma nota está aqui quando". */
+  criteria: readonly string[];
 };
 
 /** Os quatro estágios de maturidade, de A a D. */
@@ -21,6 +27,14 @@ export const STAGES: readonly StageInfo[] = [
     name: "Semente",
     reading: "Iniciais",
     definition: "Artigos em construção que começam a explorar um tema.",
+    anchor: "estagio-a",
+    art: "/img/dossier/stages/estagio-a-semente-dossier.svg",
+    criteria: [
+      "Tem tema e esboço.",
+      "Pode ter tópicos soltos, frases incompletas e lacunas.",
+      "As referências podem faltar.",
+      "Ainda não passou por revisão.",
+    ],
   },
   {
     stage: "B",
@@ -29,6 +43,13 @@ export const STAGES: readonly StageInfo[] = [
     name: "Broto",
     reading: "Melhorados",
     definition: "Artigos que foram revisados e melhorados.",
+    anchor: "estagio-b",
+    art: "/img/dossier/stages/estagio-b-broto-dossier.svg",
+    criteria: [
+      "Todas as seções têm texto corrido.",
+      "O autor revisou a nota ao menos uma vez.",
+      "As fontes principais estão citadas.",
+    ],
   },
   {
     stage: "C",
@@ -37,6 +58,14 @@ export const STAGES: readonly StageInfo[] = [
     name: "Árvore",
     reading: "Intermediários",
     definition: "Artigos que estão em um nível intermediário de revisão.",
+    anchor: "estagio-c",
+    art: "/img/dossier/stages/estagio-c-arvore-dossier.svg",
+    criteria: [
+      "Foi revisada mais de uma vez.",
+      "Tem exemplo, diagrama ou figura que explica a ideia.",
+      "Liga a outras notas do garden.",
+      "As referências estão completas.",
+    ],
   },
   {
     stage: "D",
@@ -45,6 +74,13 @@ export const STAGES: readonly StageInfo[] = [
     name: "Fruto",
     reading: "Completos",
     definition: "Artigos que estão maduros e completos.",
+    anchor: "estagio-d",
+    art: "/img/dossier/stages/estagio-d-fruto-dossier.svg",
+    criteria: [
+      "Não tem lacuna conhecida.",
+      "Texto, figuras e referências foram conferidos numa revisão final.",
+      "Só muda com correção ou fonte nova.",
+    ],
   },
 ];
 

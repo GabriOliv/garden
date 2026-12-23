@@ -1,0 +1,81 @@
+.sheet {
+  position: relative;
+  overflow: hidden;
+  /* Antes de montar, reserva a dobra para a página não pular. */
+  min-height: calc(100svh - var(--ifm-navbar-height));
+}
+
+.sheet:not([data-ready]) {
+  visibility: hidden;
+}
+
+.svg {
+  position: absolute;
+  inset: 0 0 auto;
+  display: block;
+  width: 100%;
+}
+
+.title,
+.tagline,
+.flask,
+.cta {
+  position: absolute;
+  margin: 0;
+}
+
+.title,
+.tagline {
+  width: max-content;
+  transform: translateX(-50%);
+  line-height: 1;
+  color: var(--ds-ink);
+}
+
+.title {
+  font: 700 64px/1 var(--ds-font-display);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.tagline {
+  font: 400 16px/1 var(--ds-font-sans);
+}
+
+/* Letreiro de prancheta: as linhas guia param em volta das letras. */
+.knock {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 10px var(--ds-paper);
+}
+
+.flask img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cta :global(.ds-btn) {
+  width: 200px;
+  height: 40px;
+}
+
+/* Desenho */
+.sheet :global(.t-lbl) { font: 500 11px var(--ds-font-mono); letter-spacing: 0.14em; fill: var(--ds-ink); }
+.sheet :global(.t-s) { font-size: 9px; fill: var(--ds-ink-muted); }
+.sheet :global(.t-title) { font: 700 32px var(--ds-font-display); letter-spacing: 0.02em; fill: var(--ds-ink); }
+.sheet :global(.t-val) { font: 500 13px var(--ds-font-mono); letter-spacing: 0.04em; fill: var(--ds-ink); font-variant-numeric: tabular-nums; }
+.sheet :global(.hair) { fill: none; stroke: var(--ds-ink); stroke-width: 1; }
+.sheet :global(.rule) { stroke-width: 2; }
+.sheet :global(.thick) { stroke-width: 3; }
+.sheet :global(.con) { fill: none; stroke: var(--ds-rule-soft); stroke-width: 1; }
+.sheet :global(.center) { fill: none; stroke: var(--ds-ink-muted); stroke-width: 1; stroke-dasharray: 24 4 4 4; }
+.sheet :global(.dash) { stroke-dasharray: 4 3; }
+.sheet :global(.sig-s) { stroke: var(--ds-signal); }
+.sheet :global(.ink-f) { fill: var(--ds-ink); }
+.sheet :global(.paper-f) { fill: var(--ds-paper); }
+.sheet :global(.panel-f) { fill: var(--ds-panel); }
+.sheet :global(.sigtxt) { fill: var(--ds-signal); }
+.sheet :global(.hatch) { stroke: var(--ds-ink); stroke-width: 0.8; }
+.sheet :global(.hatch-sig) { stroke: var(--ds-signal); stroke-width: 0.8; }

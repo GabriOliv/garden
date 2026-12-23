@@ -7,11 +7,11 @@ type AxeOptions = ConstructorParameters<typeof AxeBuilder>[0];
 import { PAGES, TOKENS, openIn, rgb, type Theme } from "./support/site";
 
 /** Documento com código em linha e blocos de código. */
-const DOC = "docs/project/getting_started";
+const DOC = "concepts/testes_mutacao";
 /** Índice de tags: chips com contagem. */
-const TAGS = "docs/tags";
+const TAGS = "tags";
 /** Página índice de uma categoria do menu lateral. */
-const CATEGORY = "docs/istqb/ctfl";
+const CATEGORY = "studies/istqb/ctfl";
 
 /** `--ds-paper`, `--ds-panel` e `--ds-inverse` de Paper e Void (Dossier 1.0.0). */
 const SURFACES: Record<Theme, string[]> = {
@@ -226,7 +226,7 @@ test("CHROME-06 chip de tag em IBM Plex Mono e maiúsculas por CSS", async ({ pa
 test("CHROME-07 cabeçalho de tabela Markdown em IBM Plex Mono e maiúsculas por CSS", async ({
   page,
 }) => {
-  const mdx = readFileSync("docs/project/about.mdx", "utf8");
+  const mdx = readFileSync("docs/overview/about.mdx", "utf8");
   const header = mdx.split("\n").find((l) => l.trim().startsWith("|"))!;
   const written = header.split("|").map((c) => c.trim()).filter(Boolean);
   expect(written.length).toBeGreaterThan(0);
@@ -311,6 +311,15 @@ test("CHROME-10 contraste sem violações nas cinco páginas, em Paper e em Void
     for (const [name, path] of Object.entries(PAGES)) {
       await openIn(page, path, theme);
       await page.waitForLoadState("networkidle");
+      // A folha de desenho da home entra com fade: mede o contraste depois da entrada.
+      await page.evaluate(() =>
+        Promise.all(
+          document
+            .getAnimations()
+            .filter((a) => a.effect?.getTiming().iterations !== Infinity)
+            .map((a) => a.finished.catch(() => undefined)),
+        ),
+      );
       // O lockfile resolve o `playwright-core` do axe em 1.65.0 e o do runner em 1.64.1:
       // em runtime é a mesma página, só os tipos divergem.
       const { violations } = await new AxeBuilder({ page } as unknown as AxeOptions)

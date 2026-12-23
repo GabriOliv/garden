@@ -1,0 +1,34 @@
+.level {
+  margin-top: 3rem;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.summary p {
+  margin: 0;
+}
+
+/* Desktop: texto à esquerda, desenho à direita. Abaixo de 997 px (o corte do tema), um abaixo do outro. */
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 996px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+}

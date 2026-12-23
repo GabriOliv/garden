@@ -1,10 +1,12 @@
-# 🌱 Garden
+# Garden
 
 > Uma Coleção de Notas em Evolução.
 
-Repositório de documentação sobre teste e qualidade de software em formato de digital garden. Este projeto utiliza Docusaurus para criar uma base de conhecimento interativa e organizada.
+Base de conhecimento sobre teste e qualidade de software, publicada como um *digital garden*.
 
 [![Docusaurus](https://img.shields.io/badge/Docusaurus-3.9.2-blue?logo=docusaurus&style=for-the-badge)](https://docusaurus.io/)
+&nbsp;&nbsp;
+[![Dossier](https://img.shields.io/badge/Dossier-1.2.0-002fa7?style=for-the-badge)](https://gabrioliv.github.io/dossier/)
 &nbsp;&nbsp;
 [![CD Workflow](https://img.shields.io/github/actions/workflow/status/gabrioliv/garden/deploy.yml?style=for-the-badge&logo=github)](https://github.com/GabriOliv/garden/actions)
 &nbsp;&nbsp;
@@ -12,83 +14,38 @@ Repositório de documentação sobre teste e qualidade de software em formato de
 &nbsp;&nbsp;
 [![License](https://img.shields.io/github/license/gabrioliv/garden?style=for-the-badge)](LICENSE)
 
-[![Visit Site](https://img.shields.io/badge/Visit%20Site-gabrioliv.github.io%2Fgarden-brightgreen?style=for-the-badge&logo=github)](https://gabrioliv.github.io/garden/)
-&nbsp;&nbsp;&nbsp;
-
 ---
 
-## 📋 Pré-requisitos
+## Como o site é feito
 
-- [Node.js](https://nodejs.org/) >= 18.0
-- npm ou yarn
+O Garden é um site estático. Os textos são arquivos Markdown e MDX na pasta `docs`, e o Docusaurus os transforma em páginas HTML. Não há servidor nem banco de dados: o resultado do build é um conjunto de arquivos que o GitHub Pages serve.
 
-## 🚀 Instalação e Execução
+### Tecnologias
 
-### 1. Clone o repositório
+- **Docusaurus** 3.9.2: gera o site a partir dos arquivos Markdown e MDX, com a navegação, as páginas de tags e a verificação de links quebrados.
+- **React** 18: o Docusaurus e os componentes das páginas rodam sobre ele.
+- **Node.js** 22: roda o Docusaurus, no container e no workflow de deploy.
+- **Dossier** 1.2.0: o design system do site, descrito abaixo.
+- **Mermaid**, pelo tema `@docusaurus/theme-mermaid` 3.9.2: desenha os diagramas escritos em texto dentro dos artigos.
+- **KaTeX**, pelo plugin `rehype-katex` 7.0.1: renderiza as fórmulas matemáticas.
+- **Playwright** 1.64.1: testa o site gerado em um navegador de verdade.
+- **Docker**: roda o servidor de desenvolvimento e os testes em containers, com o Node.js e o Playwright já instalados.
+- **GitHub Actions** e **GitHub Pages**: testam, constroem e publicam o site.
 
-```bash
-git clone git@github.com:GabriOliv/garden.git
-cd garden
-```
+### O design system
 
-### 2. Instale as dependências
+O visual do Garden vem do [Dossier](https://gabrioliv.github.io/dossier/), um design system próprio. Ele chega ao site por dois caminhos. O primeiro é o pacote `@gabrioliv/dossier`, que o `package.json` baixa como arquivo `.tgz` da release da versão 1.2.0 no GitHub; os artigos importam dele os componentes React, como citações, tabelas e linhas do tempo. O segundo é a folha de estilo `docusaurus.css` do mesmo pacote, que o `docusaurus.config.ts` registra como CSS do tema do Docusaurus. Os ajustes que só o Garden precisa ficam em `src/css/custom.css`, carregado depois dela.
 
-```bash
-npm install
-```
+### Build e deploy
 
-### 3. Execute em modo de desenvolvimento
+O Docusaurus lê a pasta `docs` e escreve o site pronto na pasta `build`. Se algum link interno estiver quebrado, o build falha, e isso impede a publicação de páginas com defeito.
 
-```bash
-npm start
-```
+A publicação é automática. Um push na branch `main` (ou um disparo manual) aciona o workflow `deploy.yml`, do GitHub Actions, com três jobs. O primeiro faz o build do site. O segundo roda a suíte do Playwright, que abre o site em um navegador e confere rotas, links, imagens, os temas claro e escuro e a acessibilidade. Os dois rodam em paralelo. O terceiro só começa depois que os dois passam, e publica o resultado no GitHub Pages, em [gabrioliv.github.io/garden](https://gabrioliv.github.io/garden/).
 
-O site estará disponível em `http://localhost:3000`
+## Rodar, testar e publicar o seu
 
-### Alternativa: Docker
+O passo a passo para rodar o site na sua máquina, executar os testes, publicar e fazer um fork está em [DEVELOPMENT.md](DEVELOPMENT.md).
 
-```bash
-docker compose up -d garden
-```
+## Licença
 
-O site fica em `http://localhost:3000/garden/`.
-
-O container guarda o `node_modules` num volume próprio, separado do host. Quando a versão do `@gabrioliv/dossier` (ou de outra dependência) subir no `package.json`, recrie a imagem e o volume. Sem isso, o container continua com a versão antiga e componentes novos ou props novas não funcionam:
-
-```bash
-docker compose build garden
-docker compose up -d --renew-anon-volumes garden
-```
-
-Para conferir a versão em uso no container:
-
-```bash
-docker compose exec garden grep '"version"' node_modules/@gabrioliv/dossier/package.json
-```
-
-## 🔨 Build e Deploy Local
-
-### Build para produção
-
-```bash
-npm run build
-```
-
-### Servir build local
-
-```bash
-npm run serve
-```
-
-## 🚢 Deploy Automático
-
-O deploy é realizado automaticamente via GitHub Actions após merge na branch `main`.
-
-### Configuração necessária:
-
-- ✅ Branch `gh-pages` configurada como fonte de deploy no GitHub Pages
-- ✅ Branch `main` protegida e com permissão de deploy para a branch de GitHub Pages
-
-**URL de publicação:** `USERNAME.github.io/garden`
-
----
+MIT. O texto completo está em [LICENSE](LICENSE).

@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="19 42.25 330 88.35" width="660" height="177" role="img" aria-labelledby="cn-t">
+  <title id="cn-t">Os quatro níveis de evolução com os riscos de construção — estilo Dossier</title>
+  <style>
+    svg { --paper:#f4f4f1; --ink:#0b0c0e; --ink-muted:#50535a; --rule-soft:#c6c7c1; --signal:#002fa7; --signal-tint:#d7dff3; }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper:#0a0b0d; --ink:#eeeeea; --ink-muted:#9ea1a8; --rule-soft:#2c2f36; --signal:#2b7fff; --signal-tint:#101a3c; }
+    }
+    .frame, .soft { fill: none; stroke: var(--rule-soft); stroke-width: 0.889; }
+    .hair { fill: none; stroke: var(--ink); stroke-width: 0.889; }
+    .guide { fill: none; stroke: var(--ink-muted); stroke-width: 0.8; stroke-dasharray: 2.133 3.2; }
+    .guide-sig { fill: none; stroke: var(--signal); stroke-width: 0.8; stroke-dasharray: 2.133 3.2; }
+    .axis { fill: none; stroke: var(--rule-soft); stroke-width: 0.889; stroke-dasharray: 4.267 3.2; }
+    .dot { fill: var(--ink); opacity: 0; }
+    .reveal { fill: none; stroke: #fff; stroke-width: 5.333; }
+    .icon { fill: none; stroke: var(--ink); stroke-width: 1.778; stroke-linejoin: miter; }
+    .icon-sig { fill: none; stroke: var(--signal); stroke-width: 1.778; }
+
+    @keyframes k0 { 0% { stroke-dashoffset: 512 } 2% { stroke-dashoffset: 512 } 10% { stroke-dashoffset: 0 } 62% { stroke-dashoffset: 0 } 70% { stroke-dashoffset: -512 } 100% { stroke-dashoffset: -512 } }
+    @keyframes k1 { 0% { stroke-dashoffset: 251.327 } 3.2% { stroke-dashoffset: 251.327 } 11.2% { stroke-dashoffset: 0 } 62.5% { stroke-dashoffset: 0 } 70.5% { stroke-dashoffset: -251.327 } 100% { stroke-dashoffset: -251.327 } }
+    @keyframes k2 { 0% { stroke-dashoffset: 92.8 } 4.4% { stroke-dashoffset: 92.8 } 12.4% { stroke-dashoffset: 0 } 63% { stroke-dashoffset: 0 } 71% { stroke-dashoffset: -92.8 } 100% { stroke-dashoffset: -92.8 } }
+    @keyframes k3 { 0% { stroke-dashoffset: 108.8 } 5.6% { stroke-dashoffset: 108.8 } 13.6% { stroke-dashoffset: 0 } 63.5% { stroke-dashoffset: 0 } 71.5% { stroke-dashoffset: -108.8 } 100% { stroke-dashoffset: -108.8 } }
+    @keyframes k4 { 0% { stroke-dashoffset: 6 } 6.8% { stroke-dashoffset: 6 } 14.8% { stroke-dashoffset: 0 } 64% { stroke-dashoffset: 0 } 72% { stroke-dashoffset: -6 } 100% { stroke-dashoffset: -6 } }
+    @keyframes k5 { 0% { stroke-dashoffset: 6 } 8% { stroke-dashoffset: 6 } 16% { stroke-dashoffset: 0 } 64.5% { stroke-dashoffset: 0 } 72.5% { stroke-dashoffset: -6 } 100% { stroke-dashoffset: -6 } }
+    @keyframes k6 { 0% { opacity: 0 } 15.2% { opacity: 0 } 17.2% { opacity: 1 } 65% { opacity: 1 } 68% { opacity: 0 } 100% { opacity: 0 } }
+    @keyframes k7 { 0% { opacity: 0 } 16.4% { opacity: 0 } 18.4% { opacity: 1 } 65.5% { opacity: 1 } 68.5% { opacity: 0 } 100% { opacity: 0 } }
+    @keyframes k8 { 0% { stroke-dashoffset: 512 } 16% { stroke-dashoffset: 512 } 24% { stroke-dashoffset: 0 } 68% { stroke-dashoffset: 0 } 76% { stroke-dashoffset: -512 } 100% { stroke-dashoffset: -512 } }
+    @keyframes k9 { 0% { stroke-dashoffset: 251.327 } 17.2% { stroke-dashoffset: 251.327 } 25.2% { stroke-dashoffset: 0 } 68.5% { stroke-dashoffset: 0 } 76.5% { stroke-dashoffset: -251.327 } 100% { stroke-dashoffset: -251.327 } }
+    @keyframes k10 { 0% { stroke-dashoffset: 251.327 } 18.4% { stroke-dashoffset: 251.327 } 26.4% { stroke-dashoffset: 0 } 69% { stroke-dashoffset: 0 } 77% { stroke-dashoffset: -251.327 } 100% { stroke-dashoffset: -251.327 } }
+    @keyframes k11 { 0% { stroke-dashoffset: 66.086 } 19.6% { stroke-dashoffset: 66.086 } 27.6% { stroke-dashoffset: 0 } 69.5% { stroke-dashoffset: 0 } 77.5% { stroke-dashoffset: -66.086 } 100% { stroke-dashoffset: -66.086 } }
+    @keyframes k12 { 0% { stroke-dashoffset: 251.327 } 20.8% { stroke-dashoffset: 251.327 } 28.8% { stroke-dashoffset: 0 } 70% { stroke-dashoffset: 0 } 78% { stroke-dashoffset: -251.327 } 100% { stroke-dashoffset: -251.327 } }
+    @keyframes k13 { 0% { stroke-dashoffset: 251.327 } 22% { stroke-dashoffset: 251.327 } 30% { stroke-dashoffset: 0 } 70.5% { stroke-dashoffset: 0 } 78.5% { stroke-dashoffset: -251.327 } 100% { stroke-dashoffset: -251.327 } }
+    @keyframes k14 { 0% { stroke-dashoffset: 66.086 } 23.2% { stroke-dashoffset: 66.086 } 31.2% { stroke-dashoffset: 0 } 71% { stroke-dashoffset: 0 } 79% { stroke-dashoffset: -66.086 } 100% { stroke-dashoffset: -66.086 } }
+    @keyframes k15 { 0% { stroke-dashoffset: 121.6 } 24.4% { stroke-dashoffset: 121.6 } 32.4% { stroke-dashoffset: 0 } 71.5% { stroke-dashoffset: 0 } 79.5% { stroke-dashoffset: -121.6 } 100% { stroke-dashoffset: -121.6 } }
+    @keyframes k16 { 0% { stroke-dashoffset: 38.4 } 25.6% { stroke-dashoffset: 38.4 } 33.6% { stroke-dashoffset: 0 } 72% { stroke-dashoffset: 0 } 80% { stroke-dashoffset: -38.4 } 100% { stroke-dashoffset: -38.4 } }
+    @keyframes k17 { 0% { stroke-dashoffset: 38.4 } 26.8% { stroke-dashoffset: 38.4 } 34.8% { stroke-dashoffset: 0 } 72.5% { stroke-dashoffset: 0 } 80.5% { stroke-dashoffset: -38.4 } 100% { stroke-dashoffset: -38.4 } }
+    @keyframes k18 { 0% { stroke-dashoffset: 512 } 30% { stroke-dashoffset: 512 } 38% { stroke-dashoffset: 0 } 74% { stroke-dashoffset: 0 } 82% { stroke-dashoffset: -512 } 100% { stroke-dashoffset: -512 } }
+    @keyframes k19 { 0% { stroke-dashoffset: 150.796 } 31.2% { stroke-dashoffset: 150.796 } 39.2% { stroke-dashoffset: 0 } 74.5% { stroke-dashoffset: 0 } 82.5% { stroke-dashoffset: -150.796 } 100% { stroke-dashoffset: -150.796 } }
+    @keyframes k20 { 0% { stroke-dashoffset: 251.327 } 32.4% { stroke-dashoffset: 251.327 } 40.4% { stroke-dashoffset: 0 } 75% { stroke-dashoffset: 0 } 83% { stroke-dashoffset: -251.327 } 100% { stroke-dashoffset: -251.327 } }
+    @keyframes k21 { 0% { stroke-dashoffset: 46.191 } 33.6% { stroke-dashoffset: 46.191 } 41.6% { stroke-dashoffset: 0 } 75.5% { stroke-dashoffset: 0 } 83.5% { stroke-dashoffset: -46.191 } 100% { stroke-dashoffset: -46.191 } }
+    @keyframes k22 { 0% { stroke-dashoffset: 118.4 } 34.8% { stroke-dashoffset: 118.4 } 42.8% { stroke-dashoffset: 0 } 76% { stroke-dashoffset: 0 } 84% { stroke-dashoffset: -118.4 } 100% { stroke-dashoffset: -118.4 } }
+    @keyframes k23 { 0% { stroke-dashoffset: 92.8 } 36% { stroke-dashoffset: 92.8 } 44% { stroke-dashoffset: 0 } 76.5% { stroke-dashoffset: 0 } 84.5% { stroke-dashoffset: -92.8 } 100% { stroke-dashoffset: -92.8 } }
+    @keyframes k24 { 0% { stroke-dashoffset: 92.8 } 37.2% { stroke-dashoffset: 92.8 } 45.2% { stroke-dashoffset: 0 } 77% { stroke-dashoffset: 0 } 85% { stroke-dashoffset: -92.8 } 100% { stroke-dashoffset: -92.8 } }
+    @keyframes k25 { 0% { stroke-dashoffset: 6 } 38.4% { stroke-dashoffset: 6 } 46.4% { stroke-dashoffset: 0 } 77.5% { stroke-dashoffset: 0 } 85.5% { stroke-dashoffset: -6 } 100% { stroke-dashoffset: -6 } }
+    @keyframes k26 { 0% { stroke-dashoffset: 6 } 39.6% { stroke-dashoffset: 6 } 47.6% { stroke-dashoffset: 0 } 78% { stroke-dashoffset: 0 } 86% { stroke-dashoffset: -6 } 100% { stroke-dashoffset: -6 } }
+    @keyframes k27 { 0% { stroke-dashoffset: 6 } 40.8% { stroke-dashoffset: 6 } 48.8% { stroke-dashoffset: 0 } 78.5% { stroke-dashoffset: 0 } 86.5% { stroke-dashoffset: -6 } 100% { stroke-dashoffset: -6 } }
+    @keyframes k28 { 0% { stroke-dashoffset: 6 } 42% { stroke-dashoffset: 6 } 50% { stroke-dashoffset: 0 } 79% { stroke-dashoffset: 0 } 87% { stroke-dashoffset: -6 } 100% { stroke-dashoffset: -6 } }
+    @keyframes k29 { 0% { stroke-dashoffset: 512 } 44% { stroke-dashoffset: 512 } 52% { stroke-dashoffset: 0 } 80% { stroke-dashoffset: 0 } 88% { stroke-dashoffset: -512 } 100% { stroke-dashoffset: -512 } }
+    @keyframes k30 { 0% { stroke-dashoffset: 150.796 } 45.2% { stroke-dashoffset: 150.796 } 53.2% { stroke-dashoffset: 0 } 80.5% { stroke-dashoffset: 0 } 88.5% { stroke-dashoffset: -150.796 } 100% { stroke-dashoffset: -150.796 } }
+    @keyframes k31 { 0% { stroke-dashoffset: 150.796 } 46.4% { stroke-dashoffset: 150.796 } 54.4% { stroke-dashoffset: 0 } 81% { stroke-dashoffset: 0 } 89% { stroke-dashoffset: -150.796 } 100% { stroke-dashoffset: -150.796 } }
+    @keyframes k32 { 0% { stroke-dashoffset: 48.001 } 47.6% { stroke-dashoffset: 48.001 } 55.6% { stroke-dashoffset: 0 } 81.5% { stroke-dashoffset: 0 } 89.5% { stroke-dashoffset: -48.001 } 100% { stroke-dashoffset: -48.001 } }
+    @keyframes k33 { 0% { stroke-dashoffset: 128 } 48.8% { stroke-dashoffset: 128 } 56.8% { stroke-dashoffset: 0 } 82% { stroke-dashoffset: 0 } 90% { stroke-dashoffset: -128 } 100% { stroke-dashoffset: -128 } }
+    @keyframes k34 { 0% { stroke-dashoffset: 108.8 } 50% { stroke-dashoffset: 108.8 } 58% { stroke-dashoffset: 0 } 82.5% { stroke-dashoffset: 0 } 90.5% { stroke-dashoffset: -108.8 } 100% { stroke-dashoffset: -108.8 } }
+    @keyframes k35 { 0% { stroke-dashoffset: 6 } 51.2% { stroke-dashoffset: 6 } 59.2% { stroke-dashoffset: 0 } 83% { stroke-dashoffset: 0 } 91% { stroke-dashoffset: -6 } 100% { stroke-dashoffset: -6 } }
+    @keyframes k36 { 0% { stroke-dashoffset: 6 } 52.4% { stroke-dashoffset: 6 } 60.4% { stroke-dashoffset: 0 } 83.5% { stroke-dashoffset: 0 } 91.5% { stroke-dashoffset: -6 } 100% { stroke-dashoffset: -6 } }
+    @keyframes k37 { 0% { stroke-dashoffset: 150.796 } 53.6% { stroke-dashoffset: 150.796 } 61.6% { stroke-dashoffset: 0 } 84% { stroke-dashoffset: 0 } 92% { stroke-dashoffset: -150.796 } 100% { stroke-dashoffset: -150.796 } }
+    @keyframes k38 { 0% { stroke-dashoffset: 6 } 54.8% { stroke-dashoffset: 6 } 62.8% { stroke-dashoffset: 0 } 84.5% { stroke-dashoffset: 0 } 92.5% { stroke-dashoffset: -6 } 100% { stroke-dashoffset: -6 } }
+    @keyframes k39 { 0% { stroke-dashoffset: 6 } 56% { stroke-dashoffset: 6 } 64% { stroke-dashoffset: 0 } 85% { stroke-dashoffset: 0 } 93% { stroke-dashoffset: -6 } 100% { stroke-dashoffset: -6 } }
+    @keyframes k40 { 0% { opacity: 0 } 63.2% { opacity: 0 } 65.2% { opacity: 1 } 85.5% { opacity: 1 } 88.5% { opacity: 0 } 100% { opacity: 0 } }
+    @keyframes k41 { 0% { opacity: 0 } 64.4% { opacity: 0 } 66.4% { opacity: 1 } 86% { opacity: 1 } 89% { opacity: 0 } 100% { opacity: 0 } }
+    @keyframes k42 { 0% { opacity: 0 } 65.6% { opacity: 0 } 67.6% { opacity: 1 } 86.5% { opacity: 1 } 89.5% { opacity: 0 } 100% { opacity: 0 } }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+      .reveal { stroke-dashoffset: 0 !important; } .dot { opacity: 1; }
+    }
+  </style>
+  <defs>
+    <mask id="m0" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><rect x="28" y="52" width="128" height="128" class="reveal" style="stroke-dasharray: 512 512; stroke-dashoffset: 512; animation: k0 12s linear infinite"/></mask>
+    <mask id="m1" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><circle cx="92" cy="140" r="40" class="reveal" style="stroke-dasharray: 251.327 251.327; stroke-dashoffset: 251.327; animation: k1 12s linear infinite"/></mask>
+    <mask id="m2" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><line x1="92" y1="93.6" x2="92" y2="186.4" class="reveal" style="stroke-dasharray: 92.8 92.8; stroke-dashoffset: 92.8; animation: k2 12s linear infinite"/></mask>
+    <mask id="m3" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><line x1="37.6" y1="140" x2="146.4" y2="140" class="reveal" style="stroke-dasharray: 108.8 108.8; stroke-dashoffset: 108.8; animation: k3 12s linear infinite"/></mask>
+    <mask id="m4" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><line x1="89" y1="140" x2="95" y2="140" class="reveal" style="stroke-dasharray: 6 6; stroke-dashoffset: 6; animation: k4 12s linear infinite"/></mask>
+    <mask id="m5" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><line x1="92" y1="137" x2="92" y2="143" class="reveal" style="stroke-dasharray: 6 6; stroke-dashoffset: 6; animation: k5 12s linear infinite"/></mask>
+    <mask id="m8" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><rect x="28" y="52" width="128" height="128" class="reveal" style="stroke-dasharray: 512 512; stroke-dashoffset: 512; animation: k8 12s linear infinite"/></mask>
+    <mask id="m9" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><circle cx="92.4" cy="96" r="40" class="reveal" style="stroke-dasharray: 251.327 251.327; stroke-dashoffset: 251.327; animation: k9 12s linear infinite"/></mask>
+    <mask id="m10" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><circle cx="52" cy="136.4" r="40" class="reveal" style="stroke-dasharray: 251.327 251.327; stroke-dashoffset: 251.327; animation: k10 12s linear infinite"/></mask>
+    <mask id="m11" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><line x1="92" y1="136" x2="45.27" y2="89.27" class="reveal" style="stroke-dasharray: 66.086 66.086; stroke-dashoffset: 66.086; animation: k11 12s linear infinite"/></mask>
+    <mask id="m12" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><circle cx="132" cy="120.4" r="40" class="reveal" style="stroke-dasharray: 251.327 251.327; stroke-dashoffset: 251.327; animation: k12 12s linear infinite"/></mask>
+    <mask id="m13" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><circle cx="91.6" cy="80" r="40" class="reveal" style="stroke-dasharray: 251.327 251.327; stroke-dashoffset: 251.327; animation: k13 12s linear infinite"/></mask>
+    <mask id="m14" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><line x1="92" y1="120" x2="138.73" y2="73.27" class="reveal" style="stroke-dasharray: 66.086 66.086; stroke-dashoffset: 66.086; animation: k14 12s linear infinite"/></mask>
+    <mask id="m15" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><line x1="92" y1="61.6" x2="92" y2="183.2" class="reveal" style="stroke-dasharray: 121.6 121.6; stroke-dashoffset: 121.6; animation: k15 12s linear infinite"/></mask>
+    <mask id="m16" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><line x1="72.8" y1="136" x2="111.2" y2="136" class="reveal" style="stroke-dasharray: 38.4 38.4; stroke-dashoffset: 38.4; animation: k16 12s linear infinite"/></mask>
+    <mask id="m17" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><line x1="72.8" y1="120" x2="111.2" y2="120" class="reveal" style="stroke-dasharray: 38.4 38.4; stroke-dashoffset: 38.4; animation: k17 12s linear infinite"/></mask>
+    <mask id="m18" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><rect x="28" y="52" width="128" height="128" class="reveal" style="stroke-dasharray: 512 512; stroke-dashoffset: 512; animation: k18 12s linear infinite"/></mask>
+    <mask id="m19" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><circle cx="92" cy="88" r="24" class="reveal" style="stroke-dasharray: 150.796 150.796; stroke-dashoffset: 150.796; animation: k19 12s linear infinite"/></mask>
+    <mask id="m20" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><circle cx="92" cy="120" r="40" class="reveal" style="stroke-dasharray: 251.327 251.327; stroke-dashoffset: 251.327; animation: k20 12s linear infinite"/></mask>
+    <mask id="m21" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><polyline points="80.45,100 92,80 103.55,100" class="reveal" style="stroke-dasharray: 46.191 46.191; stroke-dashoffset: 46.191; animation: k21 12s linear infinite"/></mask>
+    <mask id="m22" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><line x1="92" y1="56.8" x2="92" y2="175.2" class="reveal" style="stroke-dasharray: 118.4 118.4; stroke-dashoffset: 118.4; animation: k22 12s linear infinite"/></mask>
+    <mask id="m23" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><line x1="45.6" y1="100" x2="138.4" y2="100" class="reveal" style="stroke-dasharray: 92.8 92.8; stroke-dashoffset: 92.8; animation: k23 12s linear infinite"/></mask>
+    <mask id="m24" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><line x1="45.6" y1="140" x2="138.4" y2="140" class="reveal" style="stroke-dasharray: 92.8 92.8; stroke-dashoffset: 92.8; animation: k24 12s linear infinite"/></mask>
+    <mask id="m25" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><line x1="89" y1="88" x2="95" y2="88" class="reveal" style="stroke-dasharray: 6 6; stroke-dashoffset: 6; animation: k25 12s linear infinite"/></mask>
+    <mask id="m26" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><line x1="92" y1="85" x2="92" y2="91" class="reveal" style="stroke-dasharray: 6 6; stroke-dashoffset: 6; animation: k26 12s linear infinite"/></mask>
+    <mask id="m27" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><line x1="89" y1="120" x2="95" y2="120" class="reveal" style="stroke-dasharray: 6 6; stroke-dashoffset: 6; animation: k27 12s linear infinite"/></mask>
+    <mask id="m28" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><line x1="92" y1="117" x2="92" y2="123" class="reveal" style="stroke-dasharray: 6 6; stroke-dashoffset: 6; animation: k28 12s linear infinite"/></mask>
+    <mask id="m29" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><rect x="28" y="52" width="128" height="128" class="reveal" style="stroke-dasharray: 512 512; stroke-dashoffset: 512; animation: k29 12s linear infinite"/></mask>
+    <mask id="m30" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><circle cx="115.95" cy="89.49" r="24" class="reveal" style="stroke-dasharray: 150.796 150.796; stroke-dashoffset: 150.796; animation: k30 12s linear infinite"/></mask>
+    <mask id="m31" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><circle cx="102.69" cy="66.51" r="24" class="reveal" style="stroke-dasharray: 150.796 150.796; stroke-dashoffset: 150.796; animation: k31 12s linear infinite"/></mask>
+    <mask id="m32" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><line x1="92" y1="88" x2="133.57" y2="64" class="reveal" style="stroke-dasharray: 48.001 48.001; stroke-dashoffset: 48.001; animation: k32 12s linear infinite"/></mask>
+    <mask id="m33" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><line x1="92" y1="58.4" x2="92" y2="186.4" class="reveal" style="stroke-dasharray: 128 128; stroke-dashoffset: 128; animation: k33 12s linear infinite"/></mask>
+    <mask id="m34" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><line x1="37.6" y1="140" x2="146.4" y2="140" class="reveal" style="stroke-dasharray: 108.8 108.8; stroke-dashoffset: 108.8; animation: k34 12s linear infinite"/></mask>
+    <mask id="m35" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><line x1="89" y1="140" x2="95" y2="140" class="reveal" style="stroke-dasharray: 6 6; stroke-dashoffset: 6; animation: k35 12s linear infinite"/></mask>
+    <mask id="m36" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><line x1="92" y1="137" x2="92" y2="143" class="reveal" style="stroke-dasharray: 6 6; stroke-dashoffset: 6; animation: k36 12s linear infinite"/></mask>
+    <mask id="m37" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><circle cx="92" cy="140" r="24" class="reveal" style="stroke-dasharray: 150.796 150.796; stroke-dashoffset: 150.796; animation: k37 12s linear infinite"/></mask>
+    <mask id="m38" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><line x1="89" y1="140" x2="95" y2="140" class="reveal" style="stroke-dasharray: 6 6; stroke-dashoffset: 6; animation: k38 12s linear infinite"/></mask>
+    <mask id="m39" maskUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"><line x1="92" y1="137" x2="92" y2="143" class="reveal" style="stroke-dasharray: 6 6; stroke-dashoffset: 6; animation: k39 12s linear infinite"/></mask>
+  </defs>
+
+  <g transform="translate(6.25 22.75) scale(0.5625)">
+    <rect x="28" y="52" width="128" height="128" class="frame" mask="url(#m0)"/>
+    <circle cx="92" cy="140" r="40" class="guide" mask="url(#m1)"/>
+    <line x1="92" y1="93.6" x2="92" y2="186.4" class="axis" mask="url(#m2)"/>
+    <line x1="37.6" y1="140" x2="146.4" y2="140" class="axis" mask="url(#m3)"/>
+    <line x1="89" y1="140" x2="95" y2="140" class="hair" mask="url(#m4)"/>
+    <line x1="92" y1="137" x2="92" y2="143" class="hair" mask="url(#m5)"/>
+    <circle cx="92" cy="100" r="1.6" class="dot draw-dot" style="animation: k6 12s linear infinite"/>
+    <circle cx="92" cy="180" r="1.6" class="dot draw-dot" style="animation: k7 12s linear infinite"/>
+    <line x1="52" y1="100" x2="132" y2="100" class="icon"/>
+    <circle cx="92" cy="140" r="24" class="icon"/>
+  </g>
+  <g transform="translate(90.25 22.75) scale(0.5625)">
+    <rect x="28" y="52" width="128" height="128" class="frame" mask="url(#m8)"/>
+    <circle cx="92.4" cy="96" r="40" class="guide" mask="url(#m9)"/>
+    <circle cx="52" cy="136.4" r="40" class="guide" mask="url(#m10)"/>
+    <line x1="92" y1="136" x2="45.27" y2="89.27" class="axis" mask="url(#m11)"/>
+    <circle cx="132" cy="120.4" r="40" class="guide" mask="url(#m12)"/>
+    <circle cx="91.6" cy="80" r="40" class="guide" mask="url(#m13)"/>
+    <line x1="92" y1="120" x2="138.73" y2="73.27" class="axis" mask="url(#m14)"/>
+    <line x1="92" y1="61.6" x2="92" y2="183.2" class="axis" mask="url(#m15)"/>
+    <line x1="72.8" y1="136" x2="111.2" y2="136" class="axis" mask="url(#m16)"/>
+    <line x1="72.8" y1="120" x2="111.2" y2="120" class="axis" mask="url(#m17)"/>
+    <line x1="92" y1="172" x2="92" y2="116" class="icon"/>
+    <path d="M92 136 A40 40 0 0 1 52.4 96.4 A40 40 0 0 1 92 136 Z" class="icon"/>
+    <path d="M92 120 A40 40 0 0 1 131.6 80.4 A40 40 0 0 1 92 120 Z" class="icon"/>
+  </g>
+  <g transform="translate(174.25 22.75) scale(0.5625)">
+    <rect x="28" y="52" width="128" height="128" class="frame" mask="url(#m18)"/>
+    <circle cx="92" cy="88" r="24" class="guide" mask="url(#m19)"/>
+    <circle cx="92" cy="120" r="40" class="guide" mask="url(#m20)"/>
+    <polyline points="80.45,100 92,80 103.55,100" class="guide" mask="url(#m21)"/>
+    <line x1="92" y1="56.8" x2="92" y2="175.2" class="axis" mask="url(#m22)"/>
+    <line x1="45.6" y1="100" x2="138.4" y2="100" class="axis" mask="url(#m23)"/>
+    <line x1="45.6" y1="140" x2="138.4" y2="140" class="axis" mask="url(#m24)"/>
+    <line x1="89" y1="88" x2="95" y2="88" class="hair" mask="url(#m25)"/>
+    <line x1="92" y1="85" x2="92" y2="91" class="hair" mask="url(#m26)"/>
+    <line x1="89" y1="120" x2="95" y2="120" class="hair" mask="url(#m27)"/>
+    <line x1="92" y1="117" x2="92" y2="123" class="hair" mask="url(#m28)"/>
+    <polygon points="92,64 71.22,100 112.78,100" class="icon"/>
+    <polyline points="80.45,100 57.36,140 126.64,140 103.55,100" class="icon"/>
+    <rect x="84" y="140" width="16" height="28" class="icon"/>
+  </g>
+  <g transform="translate(258.25 22.75) scale(0.5625)">
+    <rect x="28" y="52" width="128" height="128" class="frame" mask="url(#m29)"/>
+    <circle cx="115.95" cy="89.49" r="24" class="guide" mask="url(#m30)"/>
+    <circle cx="102.69" cy="66.51" r="24" class="guide" mask="url(#m31)"/>
+    <line x1="92" y1="88" x2="133.57" y2="64" class="axis" mask="url(#m32)"/>
+    <line x1="92" y1="58.4" x2="92" y2="186.4" class="axis" mask="url(#m33)"/>
+    <line x1="37.6" y1="140" x2="146.4" y2="140" class="axis" mask="url(#m34)"/>
+    <line x1="89" y1="140" x2="95" y2="140" class="hair" mask="url(#m35)"/>
+    <line x1="92" y1="137" x2="92" y2="143" class="hair" mask="url(#m36)"/>
+    <circle cx="92" cy="140" r="24" class="guide-sig" mask="url(#m37)"/>
+    <line x1="89" y1="140" x2="95" y2="140" class="hair" mask="url(#m38)"/>
+    <line x1="92" y1="137" x2="92" y2="143" class="hair" mask="url(#m39)"/>
+    <circle cx="126.64" cy="68" r="1.6" class="dot draw-dot" style="animation: k40 12s linear infinite"/>
+    <circle cx="132" cy="140" r="1.6" class="dot draw-dot" style="animation: k41 12s linear infinite"/>
+    <circle cx="92" cy="180" r="1.6" class="dot draw-dot" style="animation: k42 12s linear infinite"/>
+    <circle cx="92" cy="140" r="40" class="icon-sig"/>
+    <line x1="92" y1="100" x2="92" y2="72" class="icon"/>
+    <path d="M92 88 A24 24 0 0 1 126.64 68 A24 24 0 0 1 92 88 Z" class="icon"/>
+  </g>
+</svg>

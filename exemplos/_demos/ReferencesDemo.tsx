@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { FieldList, Footnotes, Link } from "@gabrioliv/dossier";
 import styles from "./references.module.css";
 
-/** Referências reais de docs/notes/e2e_useful.mdx. */
+/** Referências reais de docs/essays/e2e_useful.mdx. */
 type Ref = {
   key: string;
   kind: "Artigo" | "Livro";

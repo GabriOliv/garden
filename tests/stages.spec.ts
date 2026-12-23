@@ -22,7 +22,7 @@ const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 test("STAGE-05 título da aba das páginas de estágio em texto", async ({ page }) => {
   for (const { tag, label } of PUBLISHED) {
-    await page.goto(`docs/tags/${tag}`);
+    await page.goto(`tags/${tag}`);
     await expect(page).toHaveTitle(new RegExp(escape(label)));
     expect(await page.title()).not.toMatch(EMOJI);
   }
@@ -30,7 +30,7 @@ test("STAGE-05 título da aba das páginas de estágio em texto", async ({ page 
 
 test("STAGE-06 descrição das tags de estágio sem emoji", async ({ page }) => {
   for (const { tag, description } of PUBLISHED) {
-    await page.goto(`docs/tags/${tag}`);
+    await page.goto(`tags/${tag}`);
     await expect(page.locator("main header p")).toHaveText(description);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       "content",
@@ -41,7 +41,7 @@ test("STAGE-06 descrição das tags de estágio sem emoji", async ({ page }) => 
 
 /** Chip de uma tag pelo fim do `href`. */
 const chip = (scope: Page | Locator, tag: string) =>
-  scope.locator(`a[rel="tag"][href$="/docs/tags/${tag}"]`);
+  scope.locator(`a[rel="tag"][href$="/tags/${tag}"]`);
 
 /** Rodapé de tags de um documento. */
 const footer = (page: Page) => page.locator("article footer");
@@ -51,7 +51,7 @@ const byTag = (tag: string) => STAGE_TAGS.find((s) => s.tag === tag)!;
 /** Uma nota com cada estágio publicado. */
 const NOTE_OF = {
   stageA: PAGES.about,
-  stageB: "docs/notes/hawthorne_effect_on_documentation",
+  stageB: "essays/hawthorne_effect_on_documentation",
   stageD: PAGES.peltzman,
 } as const;
 
@@ -65,13 +65,13 @@ test("STAGE-02 nome acessível do chip de estágio", async ({ page }) => {
 test("STAGE-03 clicar no chip abre a página da tag de estágio", async ({ page }) => {
   await page.goto(PAGES.peltzman);
   await chip(footer(page), "stageD").click();
-  await expect(page).toHaveURL(/\/garden\/docs\/tags\/stageD$/);
+  await expect(page).toHaveURL(/\/garden\/tags\/stageD$/);
   await expect(page.locator("h1")).toContainText(byTag("stageD").label);
 
   for (const { tag, label } of PUBLISHED) {
-    await page.goto("docs/tags");
+    await page.goto("tags");
     await chip(page, tag).click();
-    await expect(page).toHaveURL(new RegExp(`/garden/docs/tags/${tag}$`));
+    await expect(page).toHaveURL(new RegExp(`/garden/tags/${tag}$`));
     await expect(page.locator("h1")).toContainText(label);
   }
 });
@@ -143,15 +143,15 @@ test("STAGE-09 tag que não é de estágio mostra o texto, sem ícone", async ({
   await expect(link).toHaveText("QA", { useInnerText: true });
   await expect(link.locator("svg")).toHaveCount(0);
   await link.click();
-  await expect(page).toHaveURL(/\/garden\/docs\/tags\/qa$/);
+  await expect(page).toHaveURL(/\/garden\/tags\/qa$/);
   await expect(page.locator("h1")).toContainText('"QA"');
 });
 
 test("STAGE-10 SVG do estágio no HTML estático do build", () => {
-  const html = readFileSync(join("build-test", "docs", "notes", "peltzman_effect.html"), "utf8");
+  const html = readFileSync(join("build-test", "essays", "peltzman_effect.html"), "utf8");
   const anchors = [...html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map((m) => m[0]);
   const stageD = anchors.filter(
-    (a) => /\brel="tag"/.test(a) && /\bhref="\/garden\/docs\/tags\/stageD"/.test(a),
+    (a) => /\brel="tag"/.test(a) && /\bhref="\/garden\/tags\/stageD"/.test(a),
   );
   expect(stageD.length).toBeGreaterThan(0);
   for (const a of stageD) expect(a).toContain("<svg");
@@ -174,7 +174,7 @@ test("STAGE-04 ícone decorativo antes do nome no título da página de estágio
   expect(new Set(Object.values(expected)).size, "desenhos distintos nos chips").toBe(PUBLISHED.length);
 
   for (const { tag, label, description } of PUBLISHED) {
-    await page.goto(`docs/tags/${tag}`);
+    await page.goto(`tags/${tag}`);
     const h1 = page.locator("main h1");
     const svg = h1.locator("svg");
     await expect(svg).toHaveCount(1);
@@ -202,10 +202,10 @@ test("STAGE-04 ícone decorativo antes do nome no título da página de estágio
     await expect(h1).toHaveText(tagPageTitle(n, label));
     await expect(page).toHaveTitle(`${tagPageTitle(n, label)} | Garden`);
     await expect(page.locator("main header p")).toHaveText(description);
-    await expect(page.locator("main header a")).toHaveAttribute("href", "/garden/docs/tags");
+    await expect(page.locator("main header a")).toHaveAttribute("href", "/garden/tags");
   }
 
-  await page.goto("docs/tags/qa");
+  await page.goto("tags/qa");
   const h1 = page.locator("main h1");
   await expect(h1.locator("svg")).toHaveCount(0);
   const n = await page.locator("main article").count();
@@ -225,15 +225,6 @@ const htmlFiles = (dir: string): string[] =>
         ? [join(dir, e.name)]
         : [],
   );
-
-/** HTML do `h2` com `heading` e de tudo que vem depois dele, até o próximo `h2` ou `hr`. */
-const sectionHTML = (page: Page, heading: string) =>
-  page.locator("article h2", { hasText: heading }).evaluate((h2) => {
-    let html = h2.outerHTML;
-    for (let el = h2.nextElementSibling; el && !/^(H2|HR)$/.test(el.tagName); el = el.nextElementSibling)
-      html += el.outerHTML;
-    return html;
-  });
 
 /** HTML da tabela que vem depois do `h2` com `heading`. */
 const tableHTML = (page: Page, heading: string) =>
@@ -263,31 +254,28 @@ test("STAGE-11 nenhum emoji de estágio em chips, páginas de tag, legendas e t�
   expect(chips).toBeGreaterThan(0);
 
   // Índice de tags e cada página de tag que ele lista, estágios inclusive.
-  await page.goto("docs/tags");
+  await page.goto("tags");
   expect(await page.locator("main").evaluate((m) => m.outerHTML)).not.toMatch(STAGE_EMOJI);
   expect(await page.title()).not.toMatch(STAGE_EMOJI);
   const tagPages = await page
     .locator('main a[rel="tag"]')
     .evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
-  for (const { tag } of PUBLISHED) expect(tagPages).toContain(`/garden/docs/tags/${tag}`);
+  for (const { tag } of PUBLISHED) expect(tagPages).toContain(`/garden/tags/${tag}`);
   for (const href of tagPages) {
     await page.goto(href.replace(/^\/garden\//, ""));
     expect(await page.locator("main").evaluate((m) => m.outerHTML), href).not.toMatch(STAGE_EMOJI);
     expect(await page.title(), href).not.toMatch(STAGE_EMOJI);
   }
 
-  // Legenda de "Comece a Leitura".
-  await page.goto(PAGES.start);
-  const legend = await sectionHTML(page, "Organização por Evolução");
-  expect(legend).toContain("Semente");
-  expect(legend).not.toMatch(STAGE_EMOJI);
+  // Legenda e seções de "Níveis de Evolução".
+  await page.goto(PAGES.levels);
+  const levels = await page.locator("article").evaluate((a) => a.outerHTML);
+  expect(levels).toContain("Semente");
+  expect(levels).not.toMatch(STAGE_EMOJI);
   expect(await page.title()).not.toMatch(STAGE_EMOJI);
 
-  // Tabela de estágios do "Sobre"; a de objetivos prova que a varredura enxerga emoji.
+  // A tabela de objetivos do "Sobre" prova que a varredura enxerga emoji.
   await page.goto(PAGES.about);
-  const stages = await tableHTML(page, "Organização dos Conteúdos");
-  expect(stages).toContain("Semente");
-  expect(stages).not.toMatch(STAGE_EMOJI);
   expect(await tableHTML(page, "Objetivos do Projeto")).toMatch(STAGE_EMOJI);
   expect(await page.title()).not.toMatch(STAGE_EMOJI);
 });

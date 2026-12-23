@@ -1,0 +1,285 @@
+---
+sidebar_position: 44
+title: Observability-Driven Testing
+description: Como usar o rastro que cada requisição deixa no sistema para provar que um fluxo assíncrono chegou ao fim e coube no tempo, e o que a propagação de contexto e a amostragem fazem com essa prova.
+tags: [stageA, concepts, qa, theory, qa_process, integration_testing, performance_testing]
+draft: false
+---
+
+import { Referencia, Referencias } from "@site/src/components/Referencias";
+import { Comparison, DataTable, Quote, Timeline } from "@gabrioliv/dossier";
+
+# Observability-Driven Testing
+
+_Quando o teste lê o rastro que o sistema deixa pelo caminho_
+
+{frontMatter.description}
+
+---
+
+Quem já mandou um documento importante pelo correio com aviso de recebimento conhece os dois papéis da operação. No balcão, o atendente carimba o comprovante de postagem e devolve para você. Esse papel prova que a carta entrou no sistema. Dias depois volta pelo correio um cartão com a assinatura de quem recebeu, e só ele diz que a carta chegou. Entre um papel e outro há triagem, caminhão e carteiro, e você não vê nenhuma dessas etapas. Se o cartão nunca volta, o comprovante do balcão não serve de nada.
+
+Se você escreve código para mais de um serviço, já confiou no comprovante do balcão. A requisição entra, a API responde 201 e o teste fica verde. No dia seguinte, alguém do suporte pergunta por que um cliente pagou e não recebeu nada.
+
+Imagine a Fernanda, que mantém a plataforma de matrículas de uma escola de idiomas online. Quando o aluno paga, a API grava a matrícula no banco, publica uma mensagem numa fila e responde. Um _worker_, processo separado que consome essa fila, gera o contrato em PDF e manda o e-mail com o link da primeira aula. O teste de integração da Fernanda chama a API, confere o 201 e confere a linha no banco. Ele passa toda manhã. Só que o aluno espera o e-mail, e o e-mail acontece em outro processo, depois da resposta, num lugar para onde o teste não olha.
+
+Em junho de 2020, Charity Majors, da Honeycomb, publicou um texto chamado _A Next Step Beyond Test Driven Development_[^1]. A crítica dela ao desenvolvimento guiado por testes, o TDD, mira esse ponto cego: os testes rodam num ambiente isolado, refeito do zero a cada execução, e os desvios que o código encontra quando roda de verdade ficam de fora. O passo seguinte, que ela chama de _observability-driven development_, é usar dados reais da operação do software em produção para escrever código melhor. Na leitura deste texto, o teste guiado por observabilidade leva essa ideia para dentro da suíte: além de conferir a resposta, o teste lê o que o próprio sistema registrou sobre o caminho que a requisição fez.
+
+<Quote source="Charity Majors, A Next Step Beyond Test Driven Development (2020), tradução livre">
+  Com o TDD, seus testes rodam num <span className="ds-hl">ambiente hermeticamente fechado</span>. [...] Todos os desvios interessantes que o seu código pode encontrar no mundo real foram retirados desse ambiente.
+</Quote>
+
+Em abril de 2010, Benjamin H. Sigelman e outros sete engenheiros do Google publicaram o relatório técnico do Dapper[^2], a infraestrutura de rastreamento distribuído que a empresa usava em produção havia mais de dois anos. O relatório modela cada rastro como uma árvore. Cada nó é uma unidade básica de trabalho, que o Dapper chama de _span_, e cada span guarda um nome, o próprio identificador e o identificador do span que o chamou, o _parent id_. O span sem pai é a raiz. Todos os spans de um mesmo rastro, o _trace_, compartilham um _trace id_. Como cada span também registra o início e o fim, dá para reconstruir quem chamou quem e quanto tempo cada etapa levou.
+
+Os autores queriam pouco custo de execução, transparência para as aplicações e presença no sistema inteiro. Para isso fizeram duas escolhas que voltam mais adiante: instrumentar só um conjunto pequeno de bibliotecas comuns e usar amostragem, registrando só uma fração das requisições. Segundo o relatório, uma taxa de 1 em 1.024 ainda dava dados suficientes para os serviços de grande volume. O texto também conta que, quando o processamento era adiado ou ficava assíncrono, os _callbacks_ guardavam o contexto do rastro de quem os criou, e assim os identificadores seguiam o caminho assíncrono. Os mecanismos de comunicação que não eram RPC ainda estavam nos planos de instrumentação.
+
+<DataTable
+  caption="O vocabulário do Dapper no fluxo da Fernanda"
+  columns={[
+    { key: "t", label: "Termo" },
+    { key: "r", label: "No relatório do Dapper" },
+    { key: "f", label: "Na matrícula" },
+  ]}
+  rows={[
+    { t: "Trace", r: "A árvore de spans que compartilham o mesmo trace id", f: "Da chamada à API até o e-mail enviado" },
+    { t: "Span", r: "Unidade básica de trabalho, com nome, início e fim", f: "Gravar no banco, publicar na fila, gerar o PDF" },
+    { t: "Parent id", r: "O identificador do span que originou este", f: "O envio do e-mail aponta para o span do worker" },
+    { t: "Root span", r: "Span criado sem parent id", f: "O POST que abre a matrícula" },
+    { t: "Amostragem", r: "Registrar só parte das requisições; 1 em 1.024 bastava nos serviços de grande volume", f: "Decide se o trace da matrícula existe para ser lido" },
+  ]}
+/>
+
+O Dapper era interno. Fora do Google, dois projetos abertos disputavam o mesmo espaço, o OpenTracing e o OpenCensus. Em maio de 2019, Ben Sigelman, cocriador do OpenTracing, e Morgan McLean, gerente de produto do OpenCensus no Google, anunciaram no blog da Cloud Native Computing Foundation, a CNCF, que os dois se fundiriam no OpenTelemetry[^3]. O maior problema de cada projeto, escreveram, era o fato de existirem dois. O OpenTelemetry já era então um projeto _sandbox_ da fundação e, em agosto de 2021, passou a projeto incubado[^4].
+
+A especificação do OpenTelemetry organiza a telemetria em sinais, como traces e métricas. Cada sinal funciona de forma independente dos outros, mas todos compartilham um subsistema comum, a propagação de contexto, e o contexto do span precisa atravessar as fronteiras entre processos[^5]. Os logs entram na mesma trama: o OpenTelemetry inclui o _TraceId_ e o _SpanId_ nos registros de log, o que liga cada log ao trace da mesma execução[^6]. Para a Fernanda, a linha de log em que o provedor de e-mail recusou o envio passa a apontar para o trace da matrícula que a gerou.
+
+<Timeline
+  events={[
+    { at: "2010", label: "Dapper", note: "relatório técnico do Google sobre rastreamento distribuído" },
+    { at: "2019", label: "OpenTelemetry", note: "OpenTracing e OpenCensus anunciam a fusão" },
+    { at: "fev. 2020", label: "Trace Context", note: "o formato do cabeçalho vira recomendação do W3C" },
+    { at: "jun. 2020", label: "ODD", note: "Charity Majors propõe ir além do TDD", active: true },
+    { at: "2021", label: "Incubação", note: "o OpenTelemetry vira projeto incubado da CNCF" },
+  ]}
+/>
+
+Com o trace disponível, o teste pode ler o caminho. A documentação do Tracetest, ferramenta da Kubeshop, chama isso de _trace-based testing_: um jeito de fazer testes profundos de integração ou de sistema, que valida fluxos inteiros da aplicação[^7]. A especificação de um teste tem duas partes. O seletor traz os critérios que limitam quais spans do trace interessam, e a checagem é a verificação lógica aplicada a todos os spans que casaram com o seletor. Um exemplo da documentação seleciona os spans cujo comando de banco contém SELECT e exige que cada um dure menos de 500 ms[^8].
+
+A Fernanda reescreve o teste nesse formato. Ela dispara o POST da matrícula e espera o trace chegar. Um seletor aponta para o span de processamento do _worker_, e a checagem exige pelo menos um, no mesmo trace da matrícula. Outro seletor pega o span de envio do e-mail e exige que ele dure menos de 3 segundos. O número é ilustrativo.
+
+<Figure title="O TRACE DE UMA MATRÍCULA, DO 201 AO E-MAIL">
+  ![image](./assets/testes-guiados-observabilidade-dossier.svg)
+</Figure>
+
+O mesmo trace serve para desempenho. Um teste de carga mostra que o fluxo ficou lento, e os spans mostram qual etapa ficou lenta, porque cada um carrega a própria duração. Isso permite dar um orçamento de tempo a cada etapa, como no exemplo do SELECT, em vez de um único limite para o fluxo inteiro. Uma recomendação deste texto, e não da ferramenta: trate o orçamento como margem. O ambiente de teste tem ruído, e um limite apertado demais troca um defeito invisível por um teste que falha sem motivo. A nota sobre [flakiness](../essays/flakiness_efeito_nocebo) conta o que isso faz com a confiança na suíte.
+
+O ganho maior está nos fluxos assíncronos, e eles trazem um problema próprio. Numa chamada HTTP, o contexto viaja num cabeçalho. O W3C padronizou esse formato no _Trace Context_, que virou recomendação em fevereiro de 2020: o cabeçalho _traceparent_ leva o trace id, o identificador da requisição como quem chamou a conhece e um campo de opções[^9]. Numa fila, ninguém escreve esse cabeçalho por você. As convenções semânticas do OpenTelemetry para mensageria pedem que o produtor anexe a cada mensagem um contexto de criação e que o span que recebe ou processa a mensagem se ligue a esse contexto[^10]. O documento ainda está marcado como em desenvolvimento e não especifica o mecanismo exato de anexar e extrair esse contexto. Na leitura deste texto, quando a propagação falha, o _worker_ abre um span sem pai e começa um trace novo. O teste da Fernanda procura o _worker_ no trace da matrícula e não encontra, e o vermelho aponta um defeito de instrumentação.
+
+Há também a espera. O e-mail pode sair um minuto depois da resposta, e o teste precisa consultar o trace repetidas vezes até um prazo, em vez de olhar uma vez só. O teste novo fica mais lento que o antigo, e esse é o preço de verificar o que o aluno de fato recebe.
+
+<Figure title="O TESTE FICOU VERMELHO: ONDE ESTÁ O SPAN?" full>
+
+```mermaid
+%%{init:{'flowchart':{'useMaxWidth':'true'}}}%%
+flowchart LR
+
+	a{"O span do worker<br>não apareceu"}:::inverse
+	b{"O trace da matrícula<br>foi guardado?"}:::inverse
+	c["<b>Amostragem</b><br>no teste, registrar<br>todos os traces"]:::muted
+	d{"Existe um trace órfão<br>com o worker?"}:::inverse
+	e["<b>Contexto perdido</b><br>propagar o contexto<br>pela mensagem"]:::panel
+	f{"O worker gera span<br>quando é chamado?"}:::inverse
+	g["<b>Sem instrumentação</b><br>instrumentar antes<br>de confiar no teste"]:::panel
+	h["<b>Defeito real</b><br>a mensagem nunca<br>foi processada"]:::error
+
+	a l0@==> b
+	b -->|"não"| c
+	b -->|"sim"| d
+	d -->|"sim"| e
+	d -->|"não"| f
+	f -->|"não"| g
+	f l1@==>|"sim"| h
+
+	l0@{ animate: true }
+	l1@{ animate: true }
+```
+
+</Figure>
+
+A asserção de ausência é a mais traiçoeira. Às vezes a Fernanda quer provar que algo não aconteceu, como a cobrança não se repetir quando a fila entrega a mesma mensagem duas vezes. Um seletor que não casa com nenhum span parece a prova, só que um serviço sem instrumentação também não gera span. O relatório do Dapper conta a instrumentação de poucas bibliotecas comuns entre as escolhas que explicam o sucesso do sistema, e o que ficava fora delas ficava fora do rastro. Na leitura deste texto, uma asserção de ausência só vale depois que um caso positivo mostrou que aquele ponto gera span quando é chamado.
+
+O último limite é a conta. Gerar, transportar e guardar telemetria custa dinheiro, e a documentação do OpenTelemetry chama a amostragem de uma das formas mais eficazes de reduzir o custo da observabilidade sem perder visibilidade[^11]. A página descreve dois estilos. Na amostragem na entrada, a decisão sai o mais cedo possível. É fácil de entender, fácil de configurar e eficiente, mas sozinha não garante guardar todos os traces que tiveram erro. Na amostragem na saída, a decisão considera todos ou quase todos os spans do trace, o que permite guardar sempre os traces com erro ou os mais lentos. O custo são sistemas que guardam estado, são difíceis de operar e muitas vezes ficam presos a um fornecedor.
+
+<Comparison
+  level={2}
+  columns={[
+    {
+      code: "01",
+      title: "Amostragem na entrada",
+      lead: "Segundo a documentação do OpenTelemetry:",
+      items: [
+        "A decisão sai o mais cedo possível",
+        "Fácil de entender e configurar, e eficiente",
+        "Sozinha, não garante guardar os traces com erro",
+      ],
+    },
+    {
+      code: "02",
+      title: "Amostragem na saída",
+      lead: "Também segundo a documentação:",
+      items: [
+        "A decisão considera todos ou quase todos os spans",
+        "Pode guardar sempre os traces com erro ou lentos",
+        "Exige sistemas com estado, difíceis de operar",
+      ],
+      active: true,
+    },
+  ]}
+/>
+
+Nenhuma asserção lê um trace descartado. A mesma página diz que talvez você não precise amostrar quando gera pouco dado, na casa de dezenas de traces pequenos por segundo ou menos[^11]. O W3C trata a marca de amostragem do _traceparent_ como recomendação para os serviços seguintes e deixa a decisão real com cada fornecedor[^9], então vale conferir que todos os serviços do ambiente de teste registram tudo. Em produção, onde o mesmo rastro sustenta os [testes em produção](./testes_em_producao) e a engenharia do caos, a amostragem passa a decidir o que existe para investigar.
+
+O cartão do aviso de recebimento vale porque volta pelo mesmo sistema que levou a carta, com a assinatura de quem recebeu. O trace faz o papel do cartão, desde que ele exista. Na próxima vez que um fluxo assíncrono der dor de cabeça, a Fernanda pode começar pequeno: propagar o contexto pela fila, deixar a amostragem completa no ambiente de teste e escrever duas asserções. A primeira confere que o _worker_ processou a mensagem dentro do mesmo trace. A segunda confere que cada etapa coube no orçamento. O e-mail que não chegou passa a aparecer como um teste vermelho, com o span culpado à vista.
+
+---
+
+## Mapa Mental
+
+- **✉️ O Aviso de Recebimento**
+  - O comprovante do balcão só prova a entrada
+  - O 201 não diz se o e-mail saiu do worker
+- **🧪 De TDD a ODD**
+  - Charity Majors, 2020: testes num ambiente hermeticamente fechado
+  - Usar dados reais da operação para escrever código melhor
+- **🌳 Dapper, 2010**
+  - Trace como árvore de spans com trace id e parent id
+  - Poucas bibliotecas instrumentadas e amostragem
+  - 1 em 1.024 bastava nos serviços de grande volume
+- **🧩 OpenTelemetry**
+  - Fusão de OpenTracing e OpenCensus em 2019, incubado na CNCF em 2021
+  - Sinais independentes ligados pela propagação de contexto
+  - Logs com TraceId e SpanId
+- **🎯 Trace-Based Testing**
+  - Disparar, esperar o trace, aplicar seletor e checagem
+  - Existência do span do worker e orçamento de tempo por etapa
+  - Orçamento como margem, por causa do ruído
+- **📬 Filas e Contexto**
+  - Trace Context do W3C no cabeçalho traceparent
+  - Produtor anexa o contexto de criação à mensagem
+  - Sem propagação, o worker abre um trace órfão
+  - Esperar com prazo em vez de olhar uma vez
+- **⚠️ Limites**
+  - Ausência de span pode ser ausência de instrumentação
+  - Amostragem na entrada pode perder os erros
+  - Amostragem na saída exige estado e operação
+  - No teste, registrar todos os traces
+
+---
+
+## Referências
+
+<Referencias>
+
+<Referencia tipo="Artigo" tema="Observability-Driven Development">
+
+Majors, C. (2020). A Next Step Beyond Test Driven Development. Blog da Honeycomb (publicado antes em The New Stack, em 9 de junho de 2020).
+
+[https://www.honeycomb.io/blog/a-next-step-beyond-test-driven-development-2](https://www.honeycomb.io/blog/a-next-step-beyond-test-driven-development-2)
+
+</Referencia>
+
+<Referencia tipo="Artigo" tema="Rastreamento Distribuído">
+
+Sigelman, B. H., Barroso, L. A., Burrows, M., Stephenson, P., Plakal, M., Beaver, D., Jaspan, S., & Shanbhag, C. (2010). Dapper, a Large-Scale Distributed Systems Tracing Infrastructure. Google Technical Report dapper-2010-1.
+
+[https://research.google/pubs/pub36356/](https://research.google/pubs/pub36356/)
+
+[https://static.googleusercontent.com/media/research.google.com/en//archive/papers/dapper-2010-1.pdf](https://static.googleusercontent.com/media/research.google.com/en//archive/papers/dapper-2010-1.pdf)
+
+</Referencia>
+
+<Referencia tipo="Referência" tema="História do OpenTelemetry">
+
+Sigelman, B., & McLean, M. (2019). A brief history of OpenTelemetry (so far). CNCF Blog.
+
+[https://www.cncf.io/blog/2019/05/21/a-brief-history-of-opentelemetry-so-far/](https://www.cncf.io/blog/2019/05/21/a-brief-history-of-opentelemetry-so-far/)
+
+CNCF. (2021). OpenTelemetry becomes a CNCF incubating project. CNCF Blog.
+
+[https://www.cncf.io/blog/2021/08/26/opentelemetry-becomes-a-cncf-incubating-project/](https://www.cncf.io/blog/2021/08/26/opentelemetry-becomes-a-cncf-incubating-project/)
+
+</Referencia>
+
+<Referencia tipo="Referência" tema="Sinais e Contexto">
+
+OpenTelemetry. _Overview_. Especificação do OpenTelemetry.
+
+[https://opentelemetry.io/docs/specs/otel/overview/](https://opentelemetry.io/docs/specs/otel/overview/)
+
+OpenTelemetry. _Logs_. Especificação do OpenTelemetry.
+
+[https://opentelemetry.io/docs/specs/otel/logs/](https://opentelemetry.io/docs/specs/otel/logs/)
+
+</Referencia>
+
+<Referencia tipo="Referência" tema="Trace-Based Testing">
+
+Tracetest. _What is Trace-Based Testing_. Documentação do Tracetest (Kubeshop).
+
+[https://docs.tracetest.io/concepts/what-is-trace-based-testing](https://docs.tracetest.io/concepts/what-is-trace-based-testing)
+
+Tracetest. _Creating Test Specifications_. Documentação do Tracetest (Kubeshop).
+
+[https://docs.tracetest.io/cli/creating-test-specifications](https://docs.tracetest.io/cli/creating-test-specifications)
+
+</Referencia>
+
+<Referencia tipo="Referência" tema="Propagação de Contexto">
+
+W3C. _Trace Context_. W3C Recommendation (primeira recomendação em 6 de fevereiro de 2020; versão de 23 de novembro de 2021).
+
+[https://www.w3.org/TR/trace-context/](https://www.w3.org/TR/trace-context/)
+
+</Referencia>
+
+<Referencia tipo="Referência" tema="Mensageria e Filas">
+
+OpenTelemetry. _Semantic conventions for messaging spans_. Status: Development.
+
+[https://opentelemetry.io/docs/specs/semconv/messaging/messaging-spans/](https://opentelemetry.io/docs/specs/semconv/messaging/messaging-spans/)
+
+</Referencia>
+
+<Referencia tipo="Referência" tema="Amostragem e Custo">
+
+OpenTelemetry. _Sampling_. Conceitos do OpenTelemetry.
+
+[https://opentelemetry.io/docs/concepts/sampling/](https://opentelemetry.io/docs/concepts/sampling/)
+
+</Referencia>
+
+</Referencias>
+
+[^1]: Majors, C. (2020). _A Next Step Beyond Test Driven Development_. [https://www.honeycomb.io/blog/a-next-step-beyond-test-driven-development-2](https://www.honeycomb.io/blog/a-next-step-beyond-test-driven-development-2)
+
+[^2]: Sigelman, B. H. et al. (2010). _Dapper, a Large-Scale Distributed Systems Tracing Infrastructure_. [https://static.googleusercontent.com/media/research.google.com/en//archive/papers/dapper-2010-1.pdf](https://static.googleusercontent.com/media/research.google.com/en//archive/papers/dapper-2010-1.pdf)
+
+[^3]: Sigelman, B., & McLean, M. (2019). _A brief history of OpenTelemetry (so far)_. [https://www.cncf.io/blog/2019/05/21/a-brief-history-of-opentelemetry-so-far/](https://www.cncf.io/blog/2019/05/21/a-brief-history-of-opentelemetry-so-far/)
+
+[^4]: CNCF. (2021). _OpenTelemetry becomes a CNCF incubating project_. [https://www.cncf.io/blog/2021/08/26/opentelemetry-becomes-a-cncf-incubating-project/](https://www.cncf.io/blog/2021/08/26/opentelemetry-becomes-a-cncf-incubating-project/)
+
+[^5]: OpenTelemetry. _Overview_. [https://opentelemetry.io/docs/specs/otel/overview/](https://opentelemetry.io/docs/specs/otel/overview/)
+
+[^6]: OpenTelemetry. _Logs_. [https://opentelemetry.io/docs/specs/otel/logs/](https://opentelemetry.io/docs/specs/otel/logs/)
+
+[^7]: Tracetest. _What is Trace-Based Testing_. [https://docs.tracetest.io/concepts/what-is-trace-based-testing](https://docs.tracetest.io/concepts/what-is-trace-based-testing)
+
+[^8]: Tracetest. _Creating Test Specifications_. [https://docs.tracetest.io/cli/creating-test-specifications](https://docs.tracetest.io/cli/creating-test-specifications)
+
+[^9]: W3C. _Trace Context_. [https://www.w3.org/TR/trace-context/](https://www.w3.org/TR/trace-context/)
+
+[^10]: OpenTelemetry. _Semantic conventions for messaging spans_. [https://opentelemetry.io/docs/specs/semconv/messaging/messaging-spans/](https://opentelemetry.io/docs/specs/semconv/messaging/messaging-spans/)
+
+[^11]: OpenTelemetry. _Sampling_. [https://opentelemetry.io/docs/concepts/sampling/](https://opentelemetry.io/docs/concepts/sampling/)
+
+---

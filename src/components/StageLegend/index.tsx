@@ -20,7 +20,7 @@ export default function StageLegend(): ReactNode {
           </span>
           <Link
             className="ds-link ds-t-title ds-toc-title"
-            to={`/docs/tags/${s.tag}`}
+            to={`/tags/${s.tag}`}
             data-noBrokenLinkCheck>
             {s.name}
           </Link>

@@ -1,0 +1,39 @@
+---
+title: Banner de Níveis
+sidebar_position: 13
+---
+
+import useBaseUrl from "@docusaurus/useBaseUrl";
+
+{/* No MDX, require() de um .svg devolve um componente React (SVGR), não uma URL: os arquivos vêm de static/ por useBaseUrl. */}
+export const Banner = ({src, alt}) => {
+  const url = useBaseUrl(src);
+  return (
+    <div style={{display: "flex", gap: "1rem", alignItems: "flex-start", flexWrap: "wrap"}}>
+      <img src={url} alt={alt} style={{width: "100%", maxWidth: 720}} />
+      <img src={url} alt="" style={{width: 340}} />
+    </div>
+  );
+};
+
+# Banner de Níveis
+
+Propostas de banner de topo para [Níveis de Evolução](/overview/niveis): uma imagem só, no celular e no desktop. Cada uma aparece na largura do desktop e na do celular (340 px).
+
+## Construção
+
+Os quatro ícones enfileirados, sempre visíveis. Os riscos de construção de cada um (moldura, círculos-guia, eixos, cruzetas e pontos, os mesmos dos desenhos `estagio-*-dossier.svg`) se desenham de A a D, ficam um tempo e se apagam, num ciclo de 12 s. É a versão em uso em Níveis de Evolução. Sem fundo, sem pontilhado e sem texto: o desenho fica sobre o fundo da página. Com `prefers-reduced-motion`, os riscos ficam parados e visíveis.
+
+<Banner
+  src="/img/dossier/banner-niveis-evolucao-dossier.svg"
+  alt="Os quatro níveis de evolução com os riscos de construção"
+/>
+
+## Rastro
+
+Os quatro estágios em camadas sobrepostas, da esquerda para a direita, cada um maior que o anterior. Semente, broto e árvore ficam em tracejado, como fantasmas; o fruto, em traço cheio azul. Estático, com pontilhado e só a legenda FIG. O desenho ocupa o terço direito e deixa o lado esquerdo para a legenda.
+
+<Banner
+  src="/img/dossier/banner-rastro-dossier.svg"
+  alt="Rastro dos quatro níveis de evolução"
+/>

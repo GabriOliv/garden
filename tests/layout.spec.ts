@@ -1,18 +1,29 @@
 import { expect, test } from "@playwright/test";
 
-test("LAY-01 em 1280 px o item Notas tem a largura de um item de Certificações", async ({ page }) => {
+test("LAY-01 em 1280 px as portas dividem a linha e as etapas de Certificações também", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("docs/project");
-  const cert = (await page.locator('main [data-item="CTFL"]').boundingBox())!;
-  const notes = (await page.locator('main [data-item="Notas"]').boundingBox())!;
-  expect(Math.abs(notes.width - cert.width)).toBeLessThanOrEqual(1);
-  expect(Math.abs(notes.x - cert.x)).toBeLessThanOrEqual(1);
+  await page.goto("overview");
+  const boxes = (items: string[]) =>
+    Promise.all(items.map(async (i) => (await page.locator(`main [data-item="${i}"]`).boundingBox())!));
+  for (const row of [
+    ["Ensaios", "Conceitos"],
+    ["CTFL", "CT-TAS", "CTAL-TM"],
+  ]) {
+    const [first, ...others] = await boxes(row);
+    let right = first.x + first.width;
+    for (const [k, box] of others.entries()) {
+      expect(Math.abs(box.y - first.y), row[k + 1]).toBeLessThanOrEqual(1);
+      expect(Math.abs(box.width - first.width), row[k + 1]).toBeLessThanOrEqual(1);
+      expect(box.x, row[k + 1]).toBeGreaterThanOrEqual(right - 1);
+      right = box.x + box.width;
+    }
+  }
 });
 
 test("LAY-02 o chip de estágio fica na mesma linha de base dos outros chips do rodapé", async ({ page }) => {
   for (const width of [1280]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("docs/notes/hawthorne_effect_on_documentation");
+    await page.goto("essays/hawthorne_effect_on_documentation");
     const chips = page.locator('.theme-doc-footer a[rel="tag"]');
     const stage = chips.filter({ has: page.locator("svg") }).first();
     const other = chips.filter({ hasNot: page.locator("svg") }).first();

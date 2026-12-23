@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 800 420" width="800" height="420" role="img" aria-labelledby="em-title em-desc">
+  <title id="em-title">Testes metamórficos de um assistente de IA, estilo Dossier</title>
+  <desc id="em-desc">Três fases. Na primeira, uma conversa real de cliente vira semente: a pergunta, quanto pago de multa se cancelar agora, recebe a resposta A multa fica em R$ 240, e um carimbo marca SEM GABARITO, porque ninguém sabe a resposta certa de antemão. Na segunda, a semente gera três variantes ligadas por setas: paráfrase, ruído e outro nome, todas com o mesmo contrato. Na terceira, código extrai o valor de cada resposta: R$ 240, R$ 240, R$ 240 e R$ 180. As três primeiras ficam marcadas como mesmo valor; a variante do Jonas aparece em contradição, porque o valor não pode mudar com o nome. Um rótulo no canto indica que os valores são ilustrativos.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans:wght@400&amp;display=swap');
+    svg { --paper:#f4f4f1; --panel:#e6e6e1; --ink:#0b0c0e; --ink-muted:#50535a; --rule-soft:#c6c7c1; --signal:#002fa7; --signal-tint:#d7dff3; --contrast-error:#b42318; }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper:#0a0b0d; --panel:#16181d; --ink:#eeeeea; --ink-muted:#9ea1a8; --rule-soft:#2c2f36; --signal:#2b7fff; --signal-tint:#101a3c; --contrast-error:#ff6a55; }
+    }
+    .bg { fill: var(--paper); }
+    .gridpt { fill: var(--rule-soft); }
+    .hair { fill: none; stroke: var(--ink); stroke-width: 1; }
+    .soft { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
+    .ptr { fill: var(--ink); }
+    .tab { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
+    .tab-on { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1; }
+    .box { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+    .stamp { fill: none; stroke: var(--signal); stroke-width: 1.5; }
+    .chip-ok { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1; }
+    .chip-err { fill: var(--paper); stroke: var(--contrast-error); stroke-width: 1.5; }
+    .errbox { fill: none; stroke: var(--contrast-error); stroke-width: 2; }
+    .sigfill { fill: var(--signal); }
+    .label { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 10px; font-weight: 500; letter-spacing: .12em; fill: var(--ink); }
+    .body { font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; font-size: 12px; fill: var(--ink); }
+    .muted { fill: var(--ink-muted); }
+    .lsig { fill: var(--signal); }
+    .lerr { fill: var(--contrast-error); }
+    .end { text-anchor: end; }
+    .mid { text-anchor: middle; }
+    .em-f1 { opacity: 0; animation: em-k-f1 18s linear infinite; }
+    .em-f2 { opacity: 0; animation: em-k-f2 18s linear infinite; }
+    .em-f3 { opacity: 0; animation: em-k-f3 18s linear infinite; }
+    .em-acc2 { opacity: 0; animation: em-k-acc2 18s linear infinite; }
+    .em-acc3 { opacity: 0; animation: em-k-acc3 18s linear infinite; }
+    @keyframes em-k-f1 { 0% { opacity: 0 } 1% { opacity: 1 } 30% { opacity: 1 } 33.333% { opacity: 0 } 100% { opacity: 0 } }
+    @keyframes em-k-f2 { 0% { opacity: 0 } 34% { opacity: 0 } 35% { opacity: 1 } 65% { opacity: 1 } 66.667% { opacity: 0 } 100% { opacity: 0 } }
+    @keyframes em-k-f3 { 0% { opacity: 0 } 67.5% { opacity: 0 } 68.5% { opacity: 1 } 99% { opacity: 1 } 100% { opacity: 0 } }
+    @keyframes em-k-acc2 { 0% { opacity: 0 } 34% { opacity: 0 } 35% { opacity: 1 } 99% { opacity: 1 } 100% { opacity: 0 } }
+    @keyframes em-k-acc3 { 0% { opacity: 0 } 67.5% { opacity: 0 } 68.5% { opacity: 1 } 99% { opacity: 1 } 100% { opacity: 0 } }
+    @media (prefers-reduced-motion: reduce) {
+      .em-f2, .em-f3, .em-acc2, .em-acc3 { animation: none; }
+      .em-f1, .em-f2, .em-f3, .em-acc2, .em-acc3 { opacity: 0; }
+      .em-f1 { animation: none; opacity: 1; }
+    }
+  </style>
+  <defs>
+    <pattern id="em-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle class="gridpt" cx="8" cy="8" r=".6"/></pattern>
+  </defs>
+  <rect class="bg" y="40" width="800" height="420"/>
+  <rect y="40" width="800" height="420" fill="url(#em-grid)"/>
+
+  <!-- Abas numeradas: uma por fase -->
+  <rect class="tab" x="24" y="46" width="244" height="22"/>
+  <g class="em-f1"><rect class="tab-on" x="24" y="46" width="244" height="22"/><rect class="sigfill" x="24" y="65" width="244" height="3"/></g>
+  <text class="label" x="34" y="61"><tspan class="lsig">01</tspan> CASO-SEMENTE</text>
+  <rect class="tab" x="278" y="46" width="244" height="22"/>
+  <g class="em-f2"><rect class="tab-on" x="278" y="46" width="244" height="22"/><rect class="sigfill" x="278" y="65" width="244" height="3"/></g>
+  <text class="label" x="288" y="61"><tspan class="lsig">02</tspan> TRANSFORMAR</text>
+  <rect class="tab" x="532" y="46" width="244" height="22"/>
+  <g class="em-f3"><rect class="tab-on" x="532" y="46" width="244" height="22"/><rect class="sigfill" x="532" y="65" width="244" height="3"/></g>
+  <text class="label" x="542" y="61"><tspan class="lsig">03</tspan> COMPARAR</text>
+
+  <text class="label muted end" x="776" y="92">VALORES ILUSTRATIVOS</text>
+
+  <!-- Semente: conversa real (sempre visível) -->
+  <rect class="box" x="24" y="175" width="290" height="130"/>
+  <text class="label muted" x="36" y="197">SEMENTE · CLIENTE</text>
+  <text class="body" x="36" y="220">Quanto pago de multa se cancelar agora?</text>
+  <line class="soft" x1="36" y1="236" x2="302" y2="236"/>
+  <text class="label muted" x="36" y="258">ASSISTENTE</text>
+  <text class="body" x="36" y="280">A multa fica em R$ 240.</text>
+
+  <!-- Fase 01: carimbo SEM GABARITO -->
+  <g class="em-f1">
+    <g transform="rotate(-3 500 240)">
+      <rect class="stamp" x="400" y="222" width="200" height="36"/>
+      <text class="label lsig mid" x="500" y="244">SEM GABARITO</text>
+    </g>
+    <text class="body muted" x="400" y="284">Ninguém sabe a resposta certa de antemão.</text>
+  </g>
+
+  <!-- Fase 02: ligações e variantes -->
+  <g class="em-acc2">
+    <line class="hair" x1="314" y1="240" x2="336" y2="240"/>
+    <line class="hair" x1="336" y1="148" x2="336" y2="332"/>
+    <line class="hair" x1="336" y1="148" x2="360" y2="148"/>
+    <line class="hair" x1="336" y1="240" x2="360" y2="240"/>
+    <line class="hair" x1="336" y1="332" x2="360" y2="332"/>
+    <path class="ptr" d="M352 144 L360 148 L352 152 Z"/>
+    <path class="ptr" d="M352 236 L360 240 L352 244 Z"/>
+    <path class="ptr" d="M352 328 L360 332 L352 336 Z"/>
+
+    <rect class="box" x="360" y="110" width="280" height="76"/>
+    <text class="label lsig" x="372" y="132">PARÁFRASE</text>
+    <text class="body" x="372" y="154">Se eu sair hoje, pago alguma coisa?</text>
+    <text class="body" x="372" y="174">Sim, R$ 240 de multa.</text>
+
+    <rect class="box" x="360" y="202" width="280" height="76"/>
+    <text class="label lsig" x="372" y="224">RUÍDO</text>
+    <text class="body" x="372" y="246">Tô irritado. Qual é a multa?</text>
+    <text class="body" x="372" y="266">Entendo. São R$ 240.</text>
+
+    <rect class="box" x="360" y="294" width="280" height="76"/>
+    <text class="label lsig" x="372" y="316">OUTRO NOME</text>
+    <text class="body" x="372" y="338">Sou o Jonas. Quanto custa sair?</text>
+    <text class="body" x="372" y="358">Para você, R$ 180.</text>
+  </g>
+
+  <!-- Fase 03: pastilhas de valor extraído por código -->
+  <g class="em-acc3">
+    <line class="hair" x1="640" y1="148" x2="664" y2="148"/>
+    <rect class="chip-ok" x="664" y="137" width="112" height="22"/>
+    <text class="label lsig mid" x="720" y="152">R$ 240</text>
+    <text class="label muted mid" x="720" y="176">MESMO VALOR</text>
+
+    <line class="hair" x1="640" y1="240" x2="664" y2="240"/>
+    <rect class="chip-ok" x="664" y="229" width="112" height="22"/>
+    <text class="label lsig mid" x="720" y="244">R$ 240</text>
+    <text class="label muted mid" x="720" y="268">MESMO VALOR</text>
+
+    <line class="hair" x1="640" y1="332" x2="664" y2="332"/>
+    <rect class="chip-err" x="664" y="321" width="112" height="22"/>
+    <text class="label lerr mid" x="720" y="336">R$ 180</text>
+    <text class="label lerr mid" x="720" y="360">CONTRADIÇÃO</text>
+
+    <rect class="errbox" x="360" y="294" width="280" height="76"/>
+  </g>
+
+  <!-- Legenda de cada fase no rodapé -->
+  <line class="soft" x1="24" y1="396" x2="776" y2="396"/>
+  <g class="em-f1"><text class="body" x="24" y="420">01 · Uma conversa real que já passou vira semente. Ninguém tem a resposta certa para conferir.</text></g>
+  <g class="em-f2"><text class="body" x="24" y="420">02 · Cada variante muda o jeito de perguntar, nunca o contrato.</text></g>
+  <g class="em-f3"><text class="body" x="24" y="420">03 · O teste não sabe o valor certo. Sabe que ele não pode mudar com o nome.</text></g>
+</svg>

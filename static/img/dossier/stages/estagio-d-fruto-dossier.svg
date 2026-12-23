@@ -7,8 +7,6 @@
     @media (prefers-color-scheme: dark) {
       svg { --paper:#0a0b0d; --ink:#eeeeea; --ink-muted:#9ea1a8; --rule-soft:#2c2f36; --signal:#2b7fff; --signal-tint:#101a3c; }
     }
-    .bg { fill: var(--paper); }
-    .gridpt { fill: var(--rule-soft); }
     .frame { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
     .hair { fill: none; stroke: var(--ink); stroke-width: 1; }
     .soft { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
@@ -39,11 +37,8 @@
       <rect class="pt-tint" width="6" height="6"/>
       <line class="pt-line" x1="0" y1="0" x2="0" y2="6"/>
     </pattern>
-    <pattern id="d-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle class="gridpt" cx="8" cy="8" r=".6"/></pattern>
   </defs>
 
-  <rect class="bg" width="360" height="240"/>
-  <rect width="360" height="240" fill="url(#d-grid)"/>
 
   <rect class="frame" x="28" y="52" width="128" height="128"/>
   <circle class="guide" cx="115.95" cy="89.49" r="24"/>

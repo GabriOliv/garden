@@ -23,11 +23,11 @@ type Paint = keyof Tokens | "transparent";
 /** Uma linha do mapa: página, seletor da forma e o que se espera de fundo, traço e texto. */
 type Row = { page: string; sel: string; fill: Paint; stroke?: Paint; strokeWidth?: string; text: Paint };
 
-const CTFL_01 = "docs/istqb/ctfl/ctfl_01";
-const PELTZMAN = "docs/notes/peltzman_effect";
-const ISTQB = "docs/istqb";
-const GOODHART = "docs/notes/efeito_cobra_lei_goodhart";
-const FLAKINESS = "docs/notes/flakiness_efeito_nocebo";
+const CTFL_01 = "studies/istqb/ctfl/ctfl_01";
+const PELTZMAN = "essays/peltzman_effect";
+const ISTQB = "studies/istqb";
+const GOODHART = "essays/efeito_cobra_lei_goodhart";
+const FLAKINESS = "essays/flakiness_efeito_nocebo";
 
 const MAP: Row[] = [
   { page: CTFL_01, sel: ".cluster.error", fill: "paper", stroke: "contrastError", strokeWidth: "2px", text: "ink" },
@@ -95,33 +95,33 @@ test("DIAG-04 cada classe do mapa com os tokens da coluna Depois, em Paper e em 
 
 /** Páginas publicadas com diagrama Mermaid (`draft: true` não é publicado, então fica de fora). */
 const DIAGRAM_PAGES = [
-  "docs/istqb",
-  "docs/istqb/ctfl",
-  "docs/istqb/ctfl/ctfl_01",
-  "docs/istqb/ctfl/ctfl_04",
-  "docs/istqb/cttas",
-  "docs/istqb/ctal-tm",
-  "docs/istqb/ctal-tm/ctaltm_01",
-  "docs/istqb/ctal-tm/ctaltm_02",
-  "docs/notes/e2e_useful",
-  "docs/notes/peltzman_effect",
-  "docs/project/getting_started",
+  "studies/istqb",
+  "studies/istqb/ctfl",
+  "studies/istqb/ctfl/ctfl_01",
+  "studies/istqb/ctfl/ctfl_04",
+  "studies/istqb/cttas",
+  "studies/istqb/ctal-tm",
+  "studies/istqb/ctal-tm/ctaltm_01",
+  "studies/istqb/ctal-tm/ctaltm_02",
+  "essays/e2e_useful",
+  "essays/peltzman_effect",
+  "concepts/testes_mutacao",
 ];
-/** Código de blocos em getting_started e test_coverage_sdlc (CODE-01 a CODE-05). */
-const GETTING = "docs/project/getting_started";
-const SDLC = "docs/notes/test_coverage_sdlc";
-/** Comentários e palavras-chave só aparecem em código Python (SDLC); getting_started tem só bash. */
+/** Código de blocos em testes_mutacao e test_coverage_sdlc (CODE-01 a CODE-05). */
+const GETTING = "concepts/testes_mutacao";
+const SDLC = "concepts/test_coverage_sdlc";
+/** Comentários e palavras-chave só aparecem em código Python (SDLC); testes_mutacao tem só JavaScript. */
 const CODE_PAGES = [GETTING, SDLC];
 /** As 8 páginas do critério LEFT-03. */
 const LEFT_PAGES = [
   "",
-  "docs/project",
-  "docs/project/about",
-  "docs/notes",
+  "overview",
+  "overview/about",
+  "essays",
   SDLC,
-  "docs/istqb/ctfl/ctfl_01",
-  "docs/tags",
-  "docs/tags/stageB",
+  "studies/istqb/ctfl/ctfl_01",
+  "tags",
+  "tags/stageB",
 ];
 
 /** Tokens `--ds-*` de cor do tema ativo, como tercetos `r, g, b` (valores lidos de `:root` em execução). */
@@ -258,7 +258,7 @@ test("CODE-04 todo outro texto de código em ink, em Paper e em Void", async ({ 
   }
 });
 
-test("CODE-05 zero color-contrast nos blocos de código de getting_started e test_coverage_sdlc, em Paper e em Void", async ({
+test("CODE-05 zero color-contrast nos blocos de código de testes_mutacao e test_coverage_sdlc, em Paper e em Void", async ({
   page,
 }) => {
   for (const theme of ["paper", "void"] as Theme[]) {
@@ -276,7 +276,7 @@ test("CODE-05 zero color-contrast nos blocos de código de getting_started e tes
 
 test("DIAG-01 texto dos diagramas em IBM Plex Sans, em Paper e em Void", async ({ page }) => {
   for (const theme of ["paper", "void"] as Theme[]) {
-    for (const path of ["docs/istqb/ctfl/ctfl_01", "docs/istqb", "docs/notes/peltzman_effect"]) {
+    for (const path of ["studies/istqb/ctfl/ctfl_01", "studies/istqb", "essays/peltzman_effect"]) {
       await openIn(page, path, theme);
       await expect(page.locator(".docusaurus-mermaid-container svg g.node").first()).toBeAttached();
       const labels = await page
@@ -344,7 +344,7 @@ test("DIAG-03 nós e grupos sem classe com fundo paper ou panel e traço ink, em
 });
 
 test("DIAG-05 ao trocar o modo de cor, os diagramas passam aos tokens do novo tema", async ({ page }) => {
-  await openIn(page, "docs/istqb", "paper");
+  await openIn(page, "studies/istqb", "paper");
   const node = page.locator(".docusaurus-mermaid-container svg g.node:not(.signal) rect, .docusaurus-mermaid-container svg g.node:not(.signal) polygon").first();
   await expect(node).toHaveCSS("fill", rgb(T.paper.panel));
   const toggle = page.getByRole("button", { name: /Mudar entre modo claro e escuro/ });
@@ -385,7 +385,7 @@ test("LEFT-03 toda cor de texto, fundo e borda do chrome e do artigo é token do
 test("DIAG-07 quadrantChart em panel, em Paper e em Void", async ({ page }) => {
   const quadrant = ".docusaurus-mermaid-container svg[aria-roledescription='quadrantChart']";
   for (const theme of ["paper", "void"] as Theme[]) {
-    await openIn(page, "docs/istqb/ctal-tm/ctaltm_01", theme);
+    await openIn(page, "studies/istqb/ctal-tm/ctaltm_01", theme);
     await expect(page.locator(`${quadrant} .quadrant rect`)).toHaveCount(4);
     for (const fill of await page.locator(`${quadrant} .quadrant rect`).evaluateAll((els) =>
       els.map((e) => getComputedStyle(e).fill),

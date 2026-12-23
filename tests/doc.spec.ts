@@ -9,9 +9,9 @@ const T = {
 } as const;
 
 const THEMES: Theme[] = ["paper", "void"];
-const CTFL_01 = "docs/istqb/ctfl/ctfl_01";
-const E2E = "docs/notes/e2e_useful";
-const GETTING = "docs/project/getting_started";
+const CTFL_01 = "studies/istqb/ctfl/ctfl_01";
+const E2E = "essays/e2e_useful";
+const GETTING = "concepts/testes_mutacao";
 
 const H2 = ".markdown h2";
 const WIDE = 1280;
@@ -54,7 +54,7 @@ test("DOC-05 barra de 32 × 6 px em signal acima de cada h2, em Paper e em Void"
 
 test("DOC-06 h2 em maiúsculas por CSS, com o texto do DOM como escrito, em Paper e em Void", async ({ page }) => {
   // Títulos como escritos no Markdown (o `{#id}` opcional não faz parte do texto).
-  const source = readFileSync(`${CTFL_01}.mdx`, "utf8")
+  const source = readFileSync(`docs/${CTFL_01}.mdx`, "utf8")
     .split("\n")
     .filter((l) => l.startsWith("## "))
     .map((l) => l.slice(3).replace(/\s*\{#[^}]+\}\s*$/, "").trim());
@@ -150,7 +150,7 @@ test("DOC-12 a 1280 px cada tabela tem a largura da coluna do artigo", async ({ 
 });
 
 test("DOC-13 alinhamento de cada coluna igual ao escrito no separador do Markdown", async ({ page }) => {
-  const want = markdownAlignments(`${CTFL_01}.mdx`);
+  const want = markdownAlignments(`docs/${CTFL_01}.mdx`);
   await page.goto(CTFL_01);
   const tables = page.locator(".markdown table");
   expect(await tables.count()).toBe(want.length);

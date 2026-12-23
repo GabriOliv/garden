@@ -61,7 +61,7 @@ const config: Config = {
         docs: {
           sidebarPath: "./sidebars.ts",
           // path: 'docs',
-          // routeBasePath: 'docs',
+          routeBasePath: "/",
           // Remove this to remove the "edit this page" links.
           editUrl:
             // 'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
@@ -105,21 +105,27 @@ const config: Config = {
       items: [
         {
           type: "docSidebar",
-          sidebarId: "project",
+          sidebarId: "overview",
           position: "left",
           label: "Sobre",
         },
         {
           type: "docSidebar",
-          sidebarId: "notes",
+          sidebarId: "concepts",
           position: "left",
-          label: "Notas",
+          label: "Conceitos",
         },
         {
           type: "docSidebar",
-          sidebarId: "istqb",
+          sidebarId: "essays",
           position: "left",
-          label: "ISTQB",
+          label: "Ensaios",
+        },
+        {
+          type: "docSidebar",
+          sidebarId: "studies",
+          position: "left",
+          label: "Estudos",
         },
         ...(examples
           ? [
@@ -228,6 +234,18 @@ const config: Config = {
       integrity:
         "sha384-odtC+0UGzzFL/6PNoE8rX/SPcQDXBJ+uRepguP4QkPCm2LBxH3FA3y+fKSiJ+AmM",
       crossorigin: "anonymous",
+    },
+  ],
+
+  // Sorteia o topo da home (a, b, c ou d) antes da primeira pintura; `?hero=` fixa um.
+  // src/pages/index.tsx lê e apaga o atributo.
+  headTags: [
+    {
+      tagName: "script",
+      attributes: {},
+      innerHTML:
+        "(function(){var h=['a','b','c','d'],q=new URLSearchParams(location.search).get('hero');" +
+        "document.documentElement.dataset.hero=h.indexOf(q)>-1?q:h[Math.floor(Math.random()*h.length)]})();",
     },
   ],
 

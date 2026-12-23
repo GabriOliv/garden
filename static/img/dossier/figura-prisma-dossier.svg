@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="parado" viewBox="0 0 480 240" width="480" height="240" role="img" aria-labelledby="fp13-t">
+  <title id="fp13-t">Prisma que abre um raio em vários, um deles azul — estilo Dossier</title>
+  <style>
+    svg { --paper:#f4f4f1; --ink:#0b0c0e; --ink-muted:#50535a; --rule-soft:#c6c7c1; --signal:#002fa7; --signal-tint:#d7dff3; }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper:#0a0b0d; --ink:#eeeeea; --ink-muted:#9ea1a8; --rule-soft:#2c2f36; --signal:#2b7fff; --signal-tint:#101a3c; }
+    }
+    .i { fill: none; stroke: var(--ink); stroke-width: 1.75; }
+    .h { fill: none; stroke: var(--ink); stroke-width: 1; }
+    .m { fill: none; stroke: var(--ink-muted); stroke-width: 1; }
+    .s { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
+    .gd { fill: none; stroke: var(--ink-muted); stroke-width: 1; stroke-dasharray: 2 4; }
+    .ax { fill: none; stroke: var(--ink-muted); stroke-width: 1; stroke-dasharray: 12 4 2 4; }
+    .b { fill: none; stroke: var(--signal); stroke-width: 1.75; }
+    .bh { fill: none; stroke: var(--signal); stroke-width: 1; }
+    .p { fill: var(--paper); stroke: var(--ink); stroke-width: 1.75; }
+    .ph { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+    .pb { fill: var(--paper); stroke: var(--signal); stroke-width: 1.75; }
+    .t { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1.75; }
+    .hatch { fill: url(#fp13-h); }
+    .ihatch { fill: url(#fp13-i); }
+    .d { fill: var(--ink); }
+    .bd { fill: var(--signal); }
+    .in, .fan { stroke-dasharray: 1 2; }
+    .in { animation: in 8s linear infinite; } .fan { animation: fan 8s linear infinite; } .end { animation: end 8s linear infinite; }
+    @keyframes in { 0%, 4% { stroke-dashoffset: 1; opacity: 1 } 20%, 90% { stroke-dashoffset: 0; opacity: 1 } 97%, 100% { stroke-dashoffset: 0; opacity: 0 } }
+    @keyframes fan { 0%, 20% { stroke-dashoffset: 1; opacity: 1 } 48%, 90% { stroke-dashoffset: 0; opacity: 1 } 97%, 100% { stroke-dashoffset: 0; opacity: 0 } }
+    @keyframes end { 0%, 47% { opacity: 0 } 50%, 90% { opacity: 1 } 97%, 100% { opacity: 0 } }
+    #parado:target * { animation: none !important; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <pattern id="fp13-h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="var(--signal)" stroke-width="1.4"/></pattern>
+    <pattern id="fp13-i" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0V5" stroke="var(--ink-muted)" stroke-width="1"/></pattern>
+  </defs>
+  <path class="i" d="M206 36 L290 181.49 L122 181.49 Z"/>
+  <path class="h" d="M98 181.49 L314 181.49"/>
+  <path class="i in" d="M36 154.44 L162.12 112" pathLength="1"/>
+  <path class="h fan" d="M162.12 112 L246.91 106.85 L440 131.94" pathLength="1"/>
+  <circle class="d end" cx="440" cy="131.94" r="2.5"/>
+  <path class="h fan" d="M162.12 112 L248.45 109.53 L440 153.01" pathLength="1"/>
+  <circle class="d end" cx="440" cy="153.01" r="2.5"/>
+  <path class="b fan" d="M162.12 112 L249.87 111.99 L440 175.91" pathLength="1"/>
+  <circle class="bd end" cx="440" cy="175.91" r="5"/>
+  <path class="h fan" d="M162.12 112 L251.19 114.27 L440 202.4" pathLength="1"/>
+  <circle class="d end" cx="440" cy="202.4" r="2.5"/>
+  <path class="h fan" d="M162.12 112 L252.41 116.39 L440 236.44" pathLength="1"/>
+  <circle class="d end" cx="440" cy="236.44" r="2.5"/>
+</svg>

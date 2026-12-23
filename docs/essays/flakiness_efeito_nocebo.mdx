@@ -1,0 +1,274 @@
+---
+sidebar_position: 35
+title: Flakiness e Efeito Nocebo
+description: Por que um teste que falha de vez em quando ensina o time a ignorar o vermelho, o que um ensaio com comprimidos de açúcar tem a ver com o seu pipeline e como fazer uma falha voltar a significar defeito.
+tags: [stageA, essays, qa, theory, flaky_tests, false_positives, alarm_fatigue, ci_cd, automation]
+draft: false
+---
+
+import { Referencia, Referencias } from "@site/src/components/Referencias";
+import { Comparison, DataTable, Quote, Timeline } from "@gabrioliv/dossier";
+
+# Flakiness e Efeito Nocebo
+
+_Quando tudo é urgente, nada é urgente: como flaky tests e falsos positivos transformam alertas de qualidade em ruído e destroem a confiança na qualidade._
+
+{frontMatter.description}
+
+---
+
+Entre 2016 e 2019, sessenta pessoas que tinham largado as estatinas por causa de efeitos colaterais aceitaram voltar a tomá-las. Cada uma levou para casa doze frascos, um para cada mês do ano. Quatro tinham atorvastatina, quatro tinham comprimidos de placebo idênticos e quatro estavam vazios, em ordem sorteada. Todo dia, no celular, cada participante dava uma nota de 0 a 100 aos sintomas. O estudo, feito no Hammersmith Hospital, em Londres, por pesquisadores do Imperial College London, se chamou SAMSON[^1][^2].
+
+O resultado saiu em novembro de 2020. Dos sintomas que as pessoas sentiam nos meses de estatina, 90% também apareciam nos meses de placebo[^1]. O incômodo era sério a ponto de fazer gente parar: houve 71 interrupções por efeito colateral intolerável, e 31 delas caíram em meses de placebo. Os pesquisadores atribuíram a maior parte dos sintomas ao efeito nocebo: o efeito colateral vem de uma associação negativa com o tratamento, sem ação farmacológica por trás.
+
+Se você trabalha com testes automatizados, já viu uma expectativa decidir o diagnóstico antes da investigação. O _pipeline_ fica vermelho, alguém olha o nome do teste e diz "esse aí é instável, roda de novo". Ninguém abre o log. A segunda execução passa, o _merge_ entra e a vida segue.
+
+Helena é QA no time de agendamento do aplicativo de uma rede de clínicas. Na suíte de ponta a ponta existe um teste que marca uma consulta e confere se a confirmação foi enviada ao paciente. Quem envia a confirmação é outro serviço, que lê uma fila de mensagens no próprio ritmo. O teste espera dois segundos fixos antes de conferir. Quase sempre dá tempo. Quando a fila está cheia, o teste olha cedo demais e falha.
+
+Esse é um teste _flaky_, ou instável. Em 2016, John Micco, do Google, definiu o resultado _flaky_ como o de um teste que passa e falha com o mesmo código[^3]. Ele contou que cerca de 1,5% de todas as execuções de teste da empresa terminavam com resultado instável, e que quase 16% dos testes tinham algum grau de instabilidade.
+
+Cada falha dessas é um falso positivo, porque no teste o resultado positivo é o que acusa defeito. O glossário do ISTQB define falso positivo como o resultado que relata um defeito que não existe no objeto de teste, e falso negativo como o resultado que deixa de identificar um defeito presente[^4]. O falso negativo é o verde que mente. Ele aparece quando o teste não confere o que deveria, e a nota sobre [Testes de Mutação](../concepts/testes_mutacao) mostra como medir isso.
+
+<Comparison
+  level={2}
+  columns={[
+    {
+      code: "FP",
+      title: "Falso positivo",
+      lead: "O teste relata um defeito que não existe:",
+      items: [
+        "Build vermelho com o código correto",
+        "A falha espúria de um teste flaky entra aqui",
+        "Custa investigação e, com o tempo, atenção",
+      ],
+      active: true,
+    },
+    {
+      code: "FN",
+      title: "Falso negativo",
+      lead: "O teste não identifica um defeito presente:",
+      items: [
+        "Build verde com o código quebrado",
+        "Aparece quando o teste não confere o que deveria",
+        "O defeito chega à produção sem aviso",
+      ],
+    },
+  ]}
+/>
+
+O falso positivo parece o mais barato dos dois, porque no dia ninguém sai prejudicado. O custo vem depois, pela expectativa que ele cria. A palavra nocebo foi cunhada em 1961 por Walter Kennedy, como o oposto de placebo[^5]. Placebo vem do latim "vou agradar"; nocebo, "vou fazer mal".
+
+No time da Helena, depois de muitos falsos positivos, o teste da confirmação ganhou fama, e a fama passou a ler o resultado. Um vermelho ali já chegava classificado como ruído. A analogia tem um limite. No SAMSON, a expectativa produzia o sintoma. No _pipeline_, o ruído existe de fato, e a expectativa produz só a leitura, que se aplica também ao vermelho que não é ruído.
+
+Em abril de 2013, a Joint Commission publicou o número 50 da série Sentinel Event Alert, sobre a segurança dos alarmes de equipamentos médicos em hospitais[^6]. Entre janeiro de 2009 e junho de 2012, ela tinha recebido notificações de 98 eventos ligados a alarmes, e 80 terminaram em morte. O alerta estima que de 85% a 99% dos sinais de alarme não pedem intervenção clínica, porque o limite está apertado demais, o eletrodo do eletrocardiograma ressecou ou o sensor saiu do lugar. A equipe se dessensibiliza, e o alerta chama isso de fadiga de alarme: diante do barulho constante, alguém abaixa o volume, desliga o alarme ou ajusta os limites para fora da faixa segura. Entre os fatores que contribuíram para os eventos, a fadiga de alarme foi o mais comum.
+
+O _pipeline_ de integração contínua é um monitor desse tipo. Ele existe para que um defeito novo vire, em minutos, um aviso que alguém leva a sério. Martin Fowler descreveu em 2011 o que acontece quando os testes não determinísticos se acumulam[^7]. Com dez testes instáveis numa suíte de cem, o vermelho vira rotina. O time perde a disciplina de investigar, e a falha dos testes saudáveis também passa a ser ignorada.
+
+<Quote source="Martin Fowler, Eradicating Non-Determinism in Tests (2011), tradução livre">
+  Quando você começa a ignorar a falha de um teste de regressão, <span className="ds-hl">esse teste fica inútil</span>, e é melhor jogá-lo fora.
+</Quote>
+
+O post do Google mostra o mesmo efeito em números[^3]. Cerca de 84% das transições de verde para vermelho observadas pelo sistema de integração contínua envolviam um teste instável. Micco escreve que é muito comum ignorar falhas legítimas nesses testes por causa do excesso de falsos positivos, e que às vezes o desenvolvedor descarta a falha como instabilidade e só depois descobre que o código tinha quebrado. Uma frase dele caberia no alerta dos hospitais: é da natureza humana ignorar alarmes quando o sistema tem histórico de sinais falsos.
+
+Numa sexta-feira, um colega da Helena mexe no serviço de confirmações e, sem perceber, faz as consultas por convênio pararem de gerar a mensagem. Os dados do teste usam um paciente de convênio, e o teste fica vermelho. Helena roda de novo, e de novo. Três execuções, três vermelhos. "A fila do ambiente de teste está lenta hoje", alguém escreve no canal, e o _merge_ entra com a aprovação de um administrador. Na segunda de manhã, as recepções das clínicas atendem pacientes ligando para saber se a consulta existe.
+
+<Figure title="QUANDO O VERMELHO VIRA RUÍDO">
+  ![image](./assets/flakiness-efeito-nocebo-dossier.svg)
+</Figure>
+
+Pela definição do Google, um teste instável passa e falha com o mesmo código, e esse falhou três vezes seguidas no mesmo _commit_. Três vermelhos não provam nada sozinhos. O Google tem uma marcação que faz um teste instável só reportar falha depois de três falhas seguidas, e Micco admite que, mesmo assim, alguém precisa decidir se o teste quebrou ou se falhou três vezes por azar[^3]. Na leitura deste texto, os três vermelhos invertem o ônus: se o teste não passa rodando de novo no mesmo _commit_, trate como defeito até provar o contrário.
+
+A prova vem do histórico. O teste começou a falhar num _commit_ específico ou falha espalhado ao longo de semanas? Passa nos ramos sem a mudança? A mensagem da asserção ajuda menos num teste com espera fixa, porque a falha por pressa e a falha por defeito dizem a mesma coisa: nenhuma confirmação na fila. No caso da Helena, o histórico mostrava o teste vermelho em todas as execuções desde o _commit_ de sexta e verde nos outros ramos.
+
+Ajuda também saber de onde costuma vir a instabilidade. Em 2014, Qingzhou Luo, Farah Hariri, Lamyaa Eloussi e Darko Marinov, da Universidade de Illinois, analisaram 201 _commits_ que provavelmente corrigiam testes instáveis em 51 projetos de código aberto[^8]. Entre os 161 que conseguiram classificar, as três causas mais comuns foram a espera assíncrona (o teste não espera direito um resultado que chega depois), com 45%, a concorrência entre _threads_, com 20%, e a dependência da ordem em que os testes rodam, com 12%. Um dos exemplos do artigo é um teste do HBase que dormia dois segundos esperando um servidor responder. Os autores também viram que 78% dos testes instáveis já nasceram assim e concluem que checar bem o teste quando ele entra pega a maior parte deles.
+
+<Timeline
+  events={[
+    { at: "1961", label: "Kennedy", note: "nocebo, o oposto do placebo" },
+    { at: "2011", label: "Fowler", note: "quarentena para testes não determinísticos" },
+    { at: "2013", label: "Joint Commission", note: "fadiga de alarme nos hospitais" },
+    { at: "2014", label: "Luo et al.", note: "as causas em 201 commits", active: true },
+    { at: "2016", label: "Google", note: "1,5% das execuções com resultado instável" },
+    { at: "2020", label: "SAMSON", note: "90% dos sintomas também com placebo" },
+  ]}
+/>
+
+Para recuperar a confiança, Fowler começa pela quarentena[^7]: tirar os testes não determinísticos do _pipeline_ principal, para que parem de contaminar o resultado dos outros. Ele limita a quarentena por número, como oito testes, ou por prazo, como uma semana, e pede que os testes em quarentena sejam corrigidos logo. O Google automatizou a ideia: uma ferramenta mede a instabilidade de cada teste, tira da linha crítica o que passa do limite e abre um _bug_ para o time[^3]. Micco aponta o custo, porque a quarentena pode esconder uma condição de corrida real no código testado. E ela melhora o painel sem melhorar a suíte, como mostra a nota sobre a [Lei de Goodhart](./efeito_cobra_lei_goodhart) com a taxa de aprovação.
+
+Depois vem a correção. Fowler dá um remédio para cada causa comum.
+
+<DataTable
+  caption="Causas de não determinismo e o que Fowler recomenda (2011)"
+  columns={[
+    { key: "c", label: "Causa" },
+    { key: "s", label: "O que acontece" },
+    { key: "r", label: "Remédio" },
+  ]}
+  rows={[
+    { c: "Falta de isolamento", s: "Um teste deixa estado que muda o resultado do próximo", r: "Reconstruir o estado inicial do zero, ou rodar o teste numa transação desfeita no fim" },
+    { c: "Comportamento assíncrono", s: "O teste confere antes de a resposta chegar", r: "Nunca usar pausa fixa: usar callback ou polling com intervalo curto e limite alto" },
+    { c: "Serviços remotos", s: "Um sistema de fora responde diferente a cada execução", r: "Trocar por um dublê de teste e conferir o dublê com testes de contrato fora do pipeline" },
+    { c: "Tempo", s: "O resultado depende da hora em que o teste roda", r: "Envolver o relógio do sistema para poder congelá-lo no teste" },
+    { c: "Vazamento de recursos", s: "Conexões ou arquivos não liberados esgotam o ambiente", r: "Usar um pool de recursos com tamanho 1 que lança exceção, para o vazamento falhar logo" },
+  ]}
+/>
+
+No HBase, os desenvolvedores trocaram a pausa de dois segundos por uma chamada que espera o servidor responder e puseram um limite de 180 segundos no teste[^8]. O teste da Helena pede o mesmo remédio: consultar a fila em intervalos curtos, com um limite de tempo generoso. Rodar de novo até passar fica fora da lista, porque Fowler descreve esse gesto como o sintoma[^7].
+
+<Figure title="O BUILD FICOU VERMELHO" full>
+
+```mermaid
+%%{init:{'flowchart':{'useMaxWidth':'true'}}}%%
+flowchart LR
+
+	v{"Build vermelho"}:::inverse
+	r{"Rodando de novo<br>no mesmo commit,<br>passa?"}:::panel
+	d["<b>Falha que se repete</b><br>trate como defeito<br>até provar o contrário"]:::error
+	h["<b>Histórico</b><br>commit de origem,<br>ramos sem a mudança"]:::panel
+	q["<b>Teste instável</b><br>quarentena com<br>limite e prazo"]:::signal
+	f["<b>Corrija a causa</b><br>espera, isolamento,<br>ordem, relógio"]:::signal
+	m["<b>De volta ao pipeline</b><br>vermelho volta a<br>significar defeito"]:::muted
+
+	v --> r
+	r -->|"não"| d
+	d --> h
+	r -->|"sim"| q
+	q l0@==> f
+	f l1@==> m
+
+	l0@{ animate: true }
+	l1@{ animate: true }
+```
+
+</Figure>
+
+Medir quantas execuções terminam com resultado instável, como o Google faz, mostra se a suíte melhora ou piora. Uma recomendação deste texto, que não vem das fontes: cada teste em quarentena ganha um dono e uma data, para não virar cobertura perdida. E apagar o teste que ninguém consegue estabilizar é uma saída legítima, já que, para Fowler, teste com falha ignorada não serve para nada.
+
+No fim do SAMSON, os participantes receberam os próprios resultados numa conversa com um médico e uma enfermeira do estudo. Seis meses depois, 30 dos 60 tinham voltado a tomar estatina[^2]. O histórico do _pipeline_ pode fazer o mesmo pelo time da Helena. Na próxima vez que um teste ficar vermelho e alguém disser "esse é instável", rode de novo no mesmo _commit_ e olhe o histórico antes de decidir. Se ele falhar de novo, trate como defeito até o histórico dizer o contrário. Se passar, o teste vai para a quarentena com o nome de alguém ao lado.
+
+---
+
+## Mapa Mental
+
+- **💊 O estudo SAMSON**
+  - Doze frascos: estatina, placebo ou vazio, em ordem sorteada
+  - 90% dos sintomas também apareciam nos meses de placebo
+  - 31 das 71 interrupções caíram em meses de placebo
+- **🧪 Flaky, falso positivo e falso negativo**
+  - Flaky: passa e falha com o mesmo código (Google)
+  - Google (2016): 1,5% das execuções e quase 16% dos testes
+  - Falso positivo: relata um defeito que não existe (ISTQB)
+  - Falso negativo: não identifica um defeito presente
+- **🧠 Efeito nocebo**
+  - Kennedy (1961): o oposto do placebo, "vou fazer mal"
+  - A fama do teste passa a ler o resultado
+  - Limite da analogia: o ruído existe, a expectativa produz a leitura
+- **🔔 Fadiga de alarme**
+  - Joint Commission (2013): 98 eventos, 80 mortes
+  - 85% a 99% dos alarmes sem intervenção clínica
+  - Abaixar o volume, desligar, mexer nos limites
+- **🚦 O pipeline como monitor**
+  - Fowler: teste com falha ignorada fica inútil
+  - O hábito de ignorar chega aos testes saudáveis
+  - Google: 84% das transições para vermelho envolviam teste instável
+- **🔍 Sinal ou ruído**
+  - Rodar de novo no mesmo commit inverte o ônus
+  - Histórico: commit de origem e ramos sem a mudança
+  - Luo et al. (2014): espera assíncrona, concorrência, ordem
+  - 78% dos testes instáveis já nasceram assim
+- **🛠️ Recuperar a confiança**
+  - Quarentena com limite de número ou de prazo
+  - Corrigir a causa: isolamento, espera, serviços remotos, tempo, recursos
+  - Medir a instabilidade e apagar o teste que não se estabiliza
+
+---
+
+## Referências
+
+<Referencias>
+
+<Referencia tipo="Referência" tema="Efeito Nocebo">
+
+Myers, M. (2020). Patients taking statins experience similar side effects from dummy pills. _Imperial News_, Imperial College London, 15 nov. 2020.
+
+[https://www.imperial.ac.uk/news/208436/patients-taking-statins-experience-similar-side/](https://www.imperial.ac.uk/news/208436/patients-taking-statins-experience-similar-side/)
+
+</Referencia>
+
+<Referencia tipo="Artigo" tema="Efeito Nocebo">
+
+Howard, J. P., Wood, F. A., Finegold, J. A., et al. (2021). Side Effect Patterns in a Crossover Trial of Statin, Placebo, and No Treatment. _Journal of the American College of Cardiology_, 78(12), 1210-1222.
+
+[https://pmc.ncbi.nlm.nih.gov/articles/PMC8453640](https://pmc.ncbi.nlm.nih.gov/articles/PMC8453640)
+
+</Referencia>
+
+<Referencia tipo="Referência" tema="Testes Instáveis">
+
+Micco, J. (2016). Flaky Tests at Google and How We Mitigate Them. _Google Testing Blog_, 27 maio 2016.
+
+[https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html](https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html)
+
+</Referencia>
+
+<Referencia tipo="Referência" tema="Falso Positivo e Falso Negativo">
+
+ISTQB. Glossary: false-positive result e false-negative result. International Software Testing Qualifications Board.
+
+[https://api.glossary.istqb.org/v1/terms/false-positive-result](https://api.glossary.istqb.org/v1/terms/false-positive-result)
+
+[https://api.glossary.istqb.org/v1/terms/false-negative-result](https://api.glossary.istqb.org/v1/terms/false-negative-result)
+
+</Referencia>
+
+<Referencia tipo="Contexto psicológico" tema="Efeito Nocebo">
+
+Wikipedia. Nocebo.
+
+[https://en.wikipedia.org/wiki/Nocebo](https://en.wikipedia.org/wiki/Nocebo)
+
+</Referencia>
+
+<Referencia tipo="Referência" tema="Fadiga de Alarme">
+
+The Joint Commission. (2013). Medical device alarm safety in hospitals. _Sentinel Event Alert_, 50, 8 abr. 2013.
+
+[https://digitalassets.jointcommission.org/api/public/content/f65e5c9df2b94000a99445e0a7877007](https://digitalassets.jointcommission.org/api/public/content/f65e5c9df2b94000a99445e0a7877007)
+
+</Referencia>
+
+<Referencia tipo="Referência" tema="Testes Não Determinísticos">
+
+Fowler, M. (2011). Eradicating Non-Determinism in Tests. _martinfowler.com_, 14 abr. 2011.
+
+[https://martinfowler.com/articles/nonDeterminism.html](https://martinfowler.com/articles/nonDeterminism.html)
+
+</Referencia>
+
+<Referencia tipo="Artigo" tema="Testes Instáveis">
+
+Luo, Q., Hariri, F., Eloussi, L., & Marinov, D. (2014). An empirical analysis of flaky tests. _Proceedings of the 22nd ACM SIGSOFT International Symposium on Foundations of Software Engineering (FSE)_, 643-653.
+
+[https://mir.cs.illinois.edu/marinov/publications/LuoETAL14FlakyTestsAnalysis.pdf](https://mir.cs.illinois.edu/marinov/publications/LuoETAL14FlakyTestsAnalysis.pdf)
+
+</Referencia>
+
+</Referencias>
+
+[^1]: Myers, M. (2020). _Patients taking statins experience similar side effects from dummy pills_. Imperial College London. [https://www.imperial.ac.uk/news/208436/patients-taking-statins-experience-similar-side/](https://www.imperial.ac.uk/news/208436/patients-taking-statins-experience-similar-side/)
+
+[^2]: Howard, J. P., et al. (2021). _Side Effect Patterns in a Crossover Trial of Statin, Placebo, and No Treatment_. JACC. [https://pmc.ncbi.nlm.nih.gov/articles/PMC8453640](https://pmc.ncbi.nlm.nih.gov/articles/PMC8453640)
+
+[^3]: Micco, J. (2016). _Flaky Tests at Google and How We Mitigate Them_. Google Testing Blog. [https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html](https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html)
+
+[^4]: ISTQB. _Glossary: false-positive result_ e _false-negative result_. [https://api.glossary.istqb.org/v1/terms/false-positive-result](https://api.glossary.istqb.org/v1/terms/false-positive-result) e [https://api.glossary.istqb.org/v1/terms/false-negative-result](https://api.glossary.istqb.org/v1/terms/false-negative-result)
+
+[^5]: Wikipedia. _Nocebo_. [https://en.wikipedia.org/wiki/Nocebo](https://en.wikipedia.org/wiki/Nocebo)
+
+[^6]: The Joint Commission (2013). _Medical device alarm safety in hospitals_. Sentinel Event Alert 50. [https://digitalassets.jointcommission.org/api/public/content/f65e5c9df2b94000a99445e0a7877007](https://digitalassets.jointcommission.org/api/public/content/f65e5c9df2b94000a99445e0a7877007)
+
+[^7]: Fowler, M. (2011). _Eradicating Non-Determinism in Tests_. martinfowler.com. [https://martinfowler.com/articles/nonDeterminism.html](https://martinfowler.com/articles/nonDeterminism.html)
+
+[^8]: Luo, Q., Hariri, F., Eloussi, L., & Marinov, D. (2014). _An empirical analysis of flaky tests_. FSE. [https://mir.cs.illinois.edu/marinov/publications/LuoETAL14FlakyTestsAnalysis.pdf](https://mir.cs.illinois.edu/marinov/publications/LuoETAL14FlakyTestsAnalysis.pdf)
+
+---

@@ -2,6 +2,7 @@
  * Cópia de `@docusaurus/theme-classic/lib/theme/DocTagDocListPage` (3.9.2).
  * Muda só o `<Heading as="h1">`: numa tag de estágio, o StageIcon de 16 px,
  * decorativo, vem antes do nome do estágio, e o desenho do estágio vem sob o título.
+ * Depois do `header`, um link leva à seção do nível em "Níveis de Evolução".
  */
 import type { ReactNode } from "react";
 import clsx from "clsx";
@@ -18,8 +19,8 @@ import Unlisted from "@theme/ContentVisibility/Unlisted";
 import Heading from "@theme/Heading";
 import useBaseUrl from "@docusaurus/useBaseUrl";
 import type { Props } from "@theme/DocTagDocListPage";
-import { StageIcon, type Stage } from "@gabrioliv/dossier";
-import { stageOfLabel } from "@site/src/lib/stages";
+import { StageIcon } from "@gabrioliv/dossier";
+import { STAGES, stageOfLabel } from "@site/src/lib/stages";
 
 type Tag = Props["tag"];
 
@@ -72,20 +73,25 @@ function TagTitle({ title, label }: { title: string; label: string }): ReactNode
   );
 }
 
-/** Desenho de cada estágio em `static/img/dossier/stages/`. */
-const STAGE_ART: Record<Stage, string> = {
-  A: "/img/dossier/stages/estagio-a-semente-dossier.svg",
-  B: "/img/dossier/stages/estagio-b-broto-dossier.svg",
-  C: "/img/dossier/stages/estagio-c-arvore-dossier.svg",
-  D: "/img/dossier/stages/estagio-d-fruto-dossier.svg",
-};
-
 /** O desenho do estágio da tag; nada para outra tag. */
 function StageArt({ label }: { label: string }): ReactNode {
-  const stage = stageOfLabel(label);
-  const src = useBaseUrl(stage ? STAGE_ART[stage] : "");
-  if (!stage) return null;
+  const info = STAGES.find((s) => s.label === label);
+  const src = useBaseUrl(info?.art ?? "");
+  if (!info) return null;
   return <img src={src} alt="" style={{ display: "block", width: "100%", height: "auto" }} />;
+}
+
+/** Link para a seção do nível em "Níveis de Evolução"; nada para outra tag. */
+function StageLevelLink({ label }: { label: string }): ReactNode {
+  const info = STAGES.find((s) => s.label === label);
+  if (!info) return null;
+  return (
+    <p>
+      <Link className="ds-link" to={`/overview/niveis#${info.anchor}`}>
+        Como funcionam os níveis
+      </Link>
+    </p>
+  );
 }
 
 function DocItem({ doc }: { doc: Tag["items"][number] }) {
@@ -129,6 +135,7 @@ function DocTagDocListPageContent({ tag, title }: Props & { title: string }) {
                 </Translate>
               </Link>
             </header>
+            <StageLevelLink label={tag.label} />
             <section className="margin-vert--lg">
               {tag.items.map((doc) => (
                 <DocItem key={doc.id} doc={doc} />

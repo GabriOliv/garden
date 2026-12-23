@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 800 400" width="800" height="400" role="img" aria-labelledby="mu-t mu-d">
+  <title id="mu-t">Testes de mutação: três mutantes contra a suíte do frete grátis</title>
+  <desc id="mu-d">Quatro fases. Na primeira, a função de frete grátis a partir de 200 reais tem dois testes, 250 reais com frete zero e 100 reais com frete 15, ambos passam e a cobertura de linhas e ramos marca 100 por cento. Na segunda, três operadores criam três mutantes: a condição negada, o retorno trocado por zero e a fronteira trocada de maior ou igual para maior. Na terceira, a suíte roda contra cada mutante: os dois primeiros morrem e o de fronteira sobrevive, porque ninguém testou um pedido de exatamente 200 reais; a pontuação de mutação fica em 67 por cento com cobertura de 100. Na quarta, um terceiro teste com pedido de 200 reais e frete zero mata o mutante de fronteira e a pontuação sobe para 100 por cento.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans:wght@400&amp;family=IBM+Plex+Sans+Condensed:wght@600&amp;display=swap');
+    svg { --paper:#f4f4f1; --panel:#e6e6e1; --ink:#0b0c0e; --ink-muted:#50535a; --rule-soft:#c6c7c1; --signal:#002fa7; --signal-tint:#d7dff3; --contrast-error:#b42318; }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper:#0a0b0d; --panel:#16181d; --ink:#eeeeea; --ink-muted:#9ea1a8; --rule-soft:#2c2f36; --signal:#2b7fff; --signal-tint:#101a3c; --contrast-error:#ff6a55; }
+    }
+    .bg { fill: var(--paper); }
+    .gridpt { fill: var(--rule-soft); }
+    .hair { fill: none; stroke: var(--ink); stroke-width: 1; }
+    .soft { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
+    .ptr { fill: var(--ink); }
+    .tab { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
+    .tab-on { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1; }
+    .plate { fill: var(--panel); stroke: var(--ink); stroke-width: 1; }
+    .box { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+    .box-sig { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1; }
+    .box-err { fill: none; stroke: var(--contrast-error); stroke-width: 2; }
+    .hatchbox { stroke: var(--ink); stroke-width: 1; }
+    .track { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+    .hl { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1; }
+    .sigfill { fill: var(--signal); }
+    .inkfill { fill: var(--ink); }
+    .plate-fill { fill: var(--panel); }
+    .pt-ground { fill: var(--paper); }
+    .pt-ink { stroke: var(--ink); stroke-width: 1; }
+    .label { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 10px; font-weight: 500; letter-spacing: .12em; fill: var(--ink); }
+    .code { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 11px; font-weight: 500; fill: var(--ink); }
+    .body { font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; font-size: 12px; fill: var(--ink); }
+    .big { font-family: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif; font-size: 26px; font-weight: 600; fill: var(--ink); }
+    .muted { fill: var(--ink-muted); }
+    .lsig { fill: var(--signal); }
+    .lerr { fill: var(--contrast-error); }
+    .end { text-anchor: end; }
+    .mid { text-anchor: middle; }
+    @keyframes mu-a1 { 0%{opacity:0} 1%{opacity:1} 24%{opacity:1} 25%{opacity:0} 100%{opacity:0} }
+    @keyframes mu-a2 { 0%{opacity:0} 25%{opacity:0} 26%{opacity:1} 49%{opacity:1} 50%{opacity:0} 100%{opacity:0} }
+    @keyframes mu-a3 { 0%{opacity:0} 50%{opacity:0} 51%{opacity:1} 74%{opacity:1} 75%{opacity:0} 100%{opacity:0} }
+    @keyframes mu-a4 { 0%{opacity:0} 75%{opacity:0} 76%{opacity:1} 99%{opacity:1} 100%{opacity:0} }
+    @keyframes mu-af2 { 0%{opacity:0} 25%{opacity:0} 26%{opacity:1} 99%{opacity:1} 100%{opacity:0} }
+    @keyframes mu-af3 { 0%{opacity:0} 50%{opacity:0} 51%{opacity:1} 99%{opacity:1} 100%{opacity:0} }
+    @keyframes mu-a12 { 0%{opacity:0} 1%{opacity:1} 49%{opacity:1} 50%{opacity:0} 100%{opacity:0} }
+    @keyframes mu-a123 { 0%{opacity:0} 1%{opacity:1} 74%{opacity:1} 75%{opacity:0} 100%{opacity:0} }
+    @keyframes mu-aall { 0%{opacity:0} 1%{opacity:1} 99%{opacity:1} 100%{opacity:0} }
+    .mu-p1{opacity:0;animation:mu-a1 24s linear infinite}
+    .mu-p2{opacity:0;animation:mu-a2 24s linear infinite}
+    .mu-p3{opacity:0;animation:mu-a3 24s linear infinite}
+    .mu-p4{opacity:0;animation:mu-a4 24s linear infinite}
+    .mu-f2{opacity:0;animation:mu-af2 24s linear infinite}
+    .mu-f3{opacity:0;animation:mu-af3 24s linear infinite}
+    .mu-p12{opacity:0;animation:mu-a12 24s linear infinite}
+    .mu-p123{opacity:0;animation:mu-a123 24s linear infinite}
+    .mu-all{opacity:0;animation:mu-aall 24s linear infinite}
+    @media (prefers-reduced-motion: reduce) {
+      .mu-p1, .mu-p2, .mu-p3, .mu-p4, .mu-f2, .mu-f3, .mu-p12, .mu-p123, .mu-all { animation: none; }
+      .mu-p1, .mu-p12, .mu-p123, .mu-all { opacity: 1; }
+    }
+  </style>
+  <defs>
+    <pattern id="mu-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect class="pt-ground" width="4" height="4"/><line class="pt-ink" x1="0" y1="0" x2="0" y2="4"/>
+    </pattern>
+    <pattern id="mu-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle class="gridpt" cx="8" cy="8" r=".6"/></pattern>
+  </defs>
+  <rect class="bg" y="40" width="800" height="400"/>
+  <rect y="40" width="800" height="400" fill="url(#mu-grid)"/>
+
+  <!-- abas -->
+  <rect class="tab" x="24" y="46" width="182" height="22"/>
+  <g class="mu-p1"><rect class="tab-on" x="24" y="46" width="182" height="22"/><rect class="sigfill" x="24" y="65" width="182" height="3"/></g>
+  <text class="label" x="34" y="61"><tspan class="lsig">01</tspan> SUÍTE VERDE</text>
+  <rect class="tab" x="214" y="46" width="182" height="22"/>
+  <g class="mu-p2"><rect class="tab-on" x="214" y="46" width="182" height="22"/><rect class="sigfill" x="214" y="65" width="182" height="3"/></g>
+  <text class="label" x="224" y="61"><tspan class="lsig">02</tspan> MUTANTES</text>
+  <rect class="tab" x="404" y="46" width="182" height="22"/>
+  <g class="mu-p3"><rect class="tab-on" x="404" y="46" width="182" height="22"/><rect class="sigfill" x="404" y="65" width="182" height="3"/></g>
+  <text class="label" x="414" y="61"><tspan class="lsig">03</tspan> A SUÍTE RODA</text>
+  <rect class="tab" x="594" y="46" width="182" height="22"/>
+  <g class="mu-p4"><rect class="tab-on" x="594" y="46" width="182" height="22"/><rect class="sigfill" x="594" y="65" width="182" height="3"/></g>
+  <text class="label" x="604" y="61"><tspan class="lsig">04</tspan> O TESTE QUE FALTAVA</text>
+
+  <!-- código original -->
+  <rect class="plate" x="24" y="84" width="242" height="180"/>
+  <text class="label" x="34" y="98">CÓDIGO ORIGINAL</text>
+  <line class="hair" x1="24" y1="104" x2="266" y2="104"/>
+  <rect class="box" x="34" y="114" width="222" height="72"/>
+  <text class="code muted" x="42" y="132">calcularFrete(total, frete)</text>
+  <rect class="hl mu-f2" x="111" y="143" width="17" height="16"/>
+  <text class="code" x="42" y="155">if (total &gt;= 200) return 0;</text>
+  <text class="code" x="42" y="175">return frete;</text>
+  <text class="label" x="34" y="208">COBERTURA</text>
+  <text class="label muted" x="34" y="221">LINHAS E RAMOS</text>
+  <rect class="track" x="34" y="230" width="170" height="14"/>
+  <rect class="sigfill" x="34" y="230" width="170" height="14"/>
+  <text class="big lsig" x="212" y="246">100</text>
+
+  <line class="hair mu-f2" x1="266" y1="174" x2="284" y2="174"/>
+  <path class="ptr mu-f2" d="M283 170 L290 174 L283 178 Z"/>
+
+  <!-- mutantes -->
+  <rect class="plate" x="290" y="84" width="240" height="180"/>
+  <text class="label" x="300" y="98">MUTANTES</text>
+  <text class="label muted end mu-f2" x="520" y="98">1 TROCA CADA</text>
+  <line class="hair" x1="290" y1="104" x2="530" y2="104"/>
+  <g class="mu-p1">
+    <rect x="300" y="112" width="220" height="144" fill="url(#mu-hatch)" class="hatchbox"/>
+    <rect class="plate-fill" x="346" y="176" width="128" height="16"/>
+    <text class="label mid" x="410" y="188">NENHUM AINDA</text>
+  </g>
+  <g class="mu-f2">
+    <rect class="box" x="298" y="112" width="224" height="44"/>
+    <text class="label" x="306" y="127">M1 · NEGAR CONDIÇÃO</text>
+    <text class="code" x="306" y="147">if (total &lt; 200)</text>
+    <rect class="box" x="298" y="162" width="224" height="44"/>
+    <text class="label" x="306" y="177">M2 · RETORNO PRIMITIVO</text>
+    <text class="code" x="306" y="197">return 0;</text>
+    <rect class="box" x="298" y="212" width="224" height="44"/>
+    <text class="label" x="306" y="227">M3 · FRONTEIRA</text>
+    <text class="code" x="306" y="247">if (total &gt; 200)</text>
+  </g>
+  <g class="mu-f3">
+    <text class="label muted end" x="514" y="147">MORTO</text>
+    <text class="label muted end" x="514" y="197">MORTO</text>
+  </g>
+  <g class="mu-p3">
+    <rect class="box-err" x="298" y="212" width="224" height="44"/>
+    <text class="label lerr end" x="514" y="247">SOBREVIVE</text>
+  </g>
+  <g class="mu-p4">
+    <rect class="box-sig" x="298" y="212" width="224" height="44"/>
+    <text class="label" x="306" y="227">M3 · FRONTEIRA</text>
+    <text class="code" x="306" y="247">if (total &gt; 200)</text>
+    <text class="label lsig end" x="514" y="247">MORTO</text>
+  </g>
+
+  <line class="hair mu-f3" x1="530" y1="174" x2="548" y2="174"/>
+  <path class="ptr mu-f3" d="M549 170 L542 174 L549 178 Z"/>
+
+  <!-- testes -->
+  <rect class="plate" x="554" y="84" width="222" height="180"/>
+  <text class="label" x="564" y="98">TESTES</text>
+  <line class="hair" x1="554" y1="104" x2="776" y2="104"/>
+  <rect class="box" x="562" y="112" width="206" height="44"/>
+  <text class="label" x="570" y="127">T1 · 250 REAIS · FRETE 0</text>
+  <text class="label lsig mu-p12" x="570" y="147">PASSA</text>
+  <text class="label mu-f3" x="570" y="147">MATA M1</text>
+  <rect class="box" x="562" y="162" width="206" height="44"/>
+  <text class="label" x="570" y="177">T2 · 100 REAIS · FRETE 15</text>
+  <text class="label lsig mu-p12" x="570" y="197">PASSA</text>
+  <text class="label mu-f3" x="570" y="197">MATA M1 E M2</text>
+  <g class="mu-p123">
+    <rect class="soft" x="562" y="212" width="206" height="44" stroke-dasharray="3 3"/>
+    <text class="label muted" x="570" y="227">T3 · ?</text>
+    <text class="label lerr mu-p3" x="570" y="247">200 REAIS: SEM TESTE</text>
+  </g>
+  <g class="mu-p4">
+    <rect class="box-sig" x="562" y="212" width="206" height="44"/>
+    <text class="label lsig" x="570" y="227">T3 · 200 REAIS · FRETE 0</text>
+    <text class="label" x="570" y="247">MATA M1 E M3</text>
+  </g>
+
+  <!-- rodapé -->
+  <line class="soft" x1="24" y1="282" x2="776" y2="282"/>
+  <g class="mu-p1">
+    <text class="label lsig" x="24" y="304">FASE 01 · SUÍTE VERDE</text>
+    <text class="body" x="24" y="328">Dois testes: 250 reais sai com frete zero, 100 reais paga 15.</text>
+    <text class="body" x="24" y="347">A ferramenta de cobertura marca 100% de linhas e de ramos.</text>
+    <text class="label muted" x="24" y="372">TUDO VERDE · NADA CONFERIDO AINDA</text>
+  </g>
+  <g class="mu-p2">
+    <text class="label lsig" x="24" y="304">FASE 02 · MUTANTES PLANTADOS</text>
+    <text class="body" x="24" y="328">Três operadores do PIT criam três cópias da função,</text>
+    <text class="body" x="24" y="347">cada uma com uma única mudança no código original.</text>
+    <text class="label muted" x="24" y="372">3 MUTANTES · A SUÍTE AINDA NÃO RODOU</text>
+  </g>
+  <g class="mu-p3">
+    <text class="label lsig" x="24" y="304">FASE 03 · A SUÍTE RODA</text>
+    <text class="body" x="24" y="328">Negação e retorno fazem testes falharem: os dois morrem.</text>
+    <text class="body" x="24" y="347">A fronteira passa pelos dois testes e sobrevive.</text>
+    <text class="label lerr" x="24" y="372">NINGUÉM TESTOU UM PEDIDO DE 200 REAIS</text>
+  </g>
+  <g class="mu-p4">
+    <text class="label lsig" x="24" y="304">FASE 04 · O TESTE QUE FALTAVA</text>
+    <text class="body" x="24" y="328">Um pedido de exatamente 200 reais, com frete zero.</text>
+    <text class="body" x="24" y="347">O mutante de fronteira morre na mesma rodada.</text>
+    <text class="label lsig" x="24" y="372">3 DE 3 MUTANTES MORTOS</text>
+  </g>
+
+  <text class="label" x="520" y="304">COBERTURA × PONTUAÇÃO</text>
+  <text class="label muted" x="520" y="328">COBERTURA</text>
+  <rect class="track" x="520" y="334" width="190" height="12"/>
+  <rect class="sigfill" x="520" y="334" width="190" height="12"/>
+  <text class="label lsig end" x="776" y="344">100%</text>
+  <text class="label muted" x="520" y="372">PONTUAÇÃO DE MUTAÇÃO</text>
+  <rect class="track" x="520" y="378" width="190" height="12"/>
+  <text class="label muted end mu-p12" x="776" y="388">SEM DADO</text>
+  <rect class="inkfill mu-p3" x="520" y="378" width="127" height="12"/>
+  <text class="label lerr end mu-p3" x="776" y="388">67%</text>
+  <rect class="sigfill mu-p4" x="520" y="378" width="190" height="12"/>
+  <text class="label lsig end mu-p4" x="776" y="388">100%</text>
+  <line class="soft" x1="520" y1="404" x2="776" y2="404"/>
+  <text class="label muted" x="520" y="420">DETECTADOS ÷ VÁLIDOS × 100</text>
+</svg>

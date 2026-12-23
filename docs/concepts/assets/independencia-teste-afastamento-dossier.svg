@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 800 400" width="800" height="400" role="img" aria-labelledby="it-t it-d">
+  <title id="it-t">O que a distância tira de quem testa, estilo Dossier</title>
+  <desc id="it-d">Um controle desliza por quatro degraus de independência no sistema de empréstimos de uma biblioteca: Caio, o autor; uma colega do time; um testador de outro time; uma consultoria de fora. Em cada degrau há três barras. As premissas que o testador compartilha com Caio caem, o conhecimento do código cai junto, e o tempo para aprender o domínio antes do primeiro teste útil sobe de minutos para dias. Escala ilustrativa.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans:wght@400&amp;display=swap');
+    svg { --paper:#f4f4f1; --panel:#e6e6e1; --ink:#0b0c0e; --ink-muted:#50535a; --rule-soft:#c6c7c1; --signal:#002fa7; --signal-tint:#d7dff3; --contrast-error:#b42318; }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper:#0a0b0d; --panel:#16181d; --ink:#eeeeea; --ink-muted:#9ea1a8; --rule-soft:#2c2f36; --signal:#2b7fff; --signal-tint:#101a3c; --contrast-error:#ff6a55; }
+    }
+    .bg { fill: var(--paper); }
+    .gridpt { fill: var(--rule-soft); }
+    .hair { fill: none; stroke: var(--ink); stroke-width: 1; }
+    .soft { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
+    .rule { fill: none; stroke: var(--ink); stroke-width: 2; }
+    .ptr { fill: var(--ink); }
+    .tab { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
+    .tab-on { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1; }
+    .stop { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+    .knob { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 2; }
+    .colhi { fill: var(--signal-tint); opacity: .55; }
+    .realbar { fill: url(#it-hatch); stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 2; }
+    .knowbar { fill: var(--panel); stroke: var(--ink); stroke-width: 1; }
+    .sigfill { fill: var(--signal); }
+    .pt-ground { fill: var(--paper); }
+    .pt-ink { stroke: var(--ink); stroke-width: 1; }
+    .label { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 10px; font-weight: 500; letter-spacing: .12em; fill: var(--ink); }
+    .body { font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; font-size: 12px; fill: var(--ink); }
+    .muted { fill: var(--ink-muted); }
+    .lsig { fill: var(--signal); }
+    .lerr { fill: var(--contrast-error); }
+    .end { text-anchor: end; }
+    .mid { text-anchor: middle; }
+    @keyframes it-p0 { 0%, 24% { opacity: 1 } 25%, 100% { opacity: 0 } }
+    @keyframes it-p1 { 0%, 25% { opacity: 0 } 26%, 49% { opacity: 1 } 50%, 100% { opacity: 0 } }
+    @keyframes it-p2 { 0%, 50% { opacity: 0 } 51%, 74% { opacity: 1 } 75%, 100% { opacity: 0 } }
+    @keyframes it-p3 { 0%, 75% { opacity: 0 } 76%, 99% { opacity: 1 } 100% { opacity: 0 } }
+    @keyframes it-knob {
+      0%, 20% { transform: translateX(0) }
+      25%, 45% { transform: translateX(200px) }
+      50%, 70% { transform: translateX(400px) }
+      75%, 95% { transform: translateX(600px) }
+      100% { transform: translateX(0) }
+    }
+    .it-p0 { opacity: 0; animation: it-p0 20s linear infinite; }
+    .it-p1 { opacity: 0; animation: it-p1 20s linear infinite; }
+    .it-p2 { opacity: 0; animation: it-p2 20s linear infinite; }
+    .it-p3 { opacity: 0; animation: it-p3 20s linear infinite; }
+    .it-knob { animation: it-knob 20s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .it-p0, .it-p1, .it-p2, .it-p3, .it-knob { animation: none; }
+      .it-p0 { opacity: 1; }
+    }
+  </style>
+  <defs>
+    <pattern id="it-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect class="pt-ground" width="4" height="4"/><line class="pt-ink" x1="0" y1="0" x2="0" y2="4"/>
+    </pattern>
+    <pattern id="it-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle class="gridpt" cx="8" cy="8" r=".6"/></pattern>
+  </defs>
+  <rect class="bg" y="40" width="800" height="400"/>
+  <rect y="40" width="800" height="400" fill="url(#it-grid)"/>
+
+  <!-- Abas: um degrau por fase -->
+  <rect class="tab" x="24" y="46" width="182" height="22"/>
+  <g class="it-p0"><rect class="tab-on" x="24" y="46" width="182" height="22"/><rect class="sigfill" x="24" y="65" width="182" height="3"/></g>
+  <text class="label" x="34" y="61"><tspan class="lsig">01</tspan> O AUTOR</text>
+  <rect class="tab" x="214" y="46" width="182" height="22"/>
+  <g class="it-p1"><rect class="tab-on" x="214" y="46" width="182" height="22"/><rect class="sigfill" x="214" y="65" width="182" height="3"/></g>
+  <text class="label" x="224" y="61"><tspan class="lsig">02</tspan> COLEGA DO TIME</text>
+  <rect class="tab" x="404" y="46" width="182" height="22"/>
+  <g class="it-p2"><rect class="tab-on" x="404" y="46" width="182" height="22"/><rect class="sigfill" x="404" y="65" width="182" height="3"/></g>
+  <text class="label" x="414" y="61"><tspan class="lsig">03</tspan> OUTRO TIME</text>
+  <rect class="tab" x="594" y="46" width="182" height="22"/>
+  <g class="it-p3"><rect class="tab-on" x="594" y="46" width="182" height="22"/><rect class="sigfill" x="594" y="65" width="182" height="3"/></g>
+  <text class="label" x="604" y="61"><tspan class="lsig">04</tspan> FORA DA EMPRESA</text>
+
+  <!-- Trilho do controle deslizante -->
+  <text class="label muted" x="24" y="92">PERTO DO AUTOR</text>
+  <text class="label muted end" x="776" y="92">LONGE DO AUTOR</text>
+  <text class="label mid" x="400" y="92">INDEPENDÊNCIA</text>
+  <line class="rule" x1="60" y1="110" x2="736" y2="110"/>
+  <path class="ptr" d="M734 105 L744 110 L734 115 Z"/>
+  <circle class="stop" cx="100" cy="110" r="4"/>
+  <circle class="stop" cx="300" cy="110" r="4"/>
+  <circle class="stop" cx="500" cy="110" r="4"/>
+  <circle class="stop" cx="700" cy="110" r="4"/>
+  <g class="it-knob"><circle class="knob" cx="100" cy="110" r="9"/><circle class="sigfill" cx="100" cy="110" r="3"/></g>
+  <text class="label mid" x="100" y="138">CAIO</text>
+  <text class="label muted mid" x="100" y="152">NENHUMA</text>
+  <text class="label mid" x="300" y="138">COLEGA</text>
+  <text class="label muted mid" x="300" y="152">ALGUMA</text>
+  <text class="label mid" x="500" y="138">OUTRO TIME</text>
+  <text class="label muted mid" x="500" y="152">ALTA</text>
+  <text class="label mid" x="700" y="138">CONSULTORIA</text>
+  <text class="label muted mid" x="700" y="152">MUITO ALTA</text>
+
+  <!-- Legenda das barras -->
+  <rect class="realbar" x="24" y="168" width="10" height="10"/>
+  <text class="label muted" x="40" y="177">PREMISSAS DE CAIO</text>
+  <rect class="knowbar" x="200" y="168" width="10" height="10"/>
+  <text class="label muted" x="216" y="177">CONHECIMENTO DO CÓDIGO</text>
+  <rect class="sigfill" x="414" y="168" width="10" height="10"/>
+  <text class="label muted" x="430" y="177">TEMPO PARA APRENDER</text>
+  <text class="label muted end" x="776" y="177">ESCALA ILUSTRATIVA</text>
+
+  <!-- Coluna em destaque acompanha o controle -->
+  <rect class="colhi it-p0" x="14" y="188" width="172" height="140"/>
+  <rect class="colhi it-p1" x="214" y="188" width="172" height="140"/>
+  <rect class="colhi it-p2" x="414" y="188" width="172" height="140"/>
+  <rect class="colhi it-p3" x="614" y="188" width="172" height="140"/>
+
+  <!-- Barras: premissas e conhecimento caem juntos, tempo para aprender sobe -->
+  <rect class="realbar" x="58" y="200" width="24" height="100"/>
+  <rect class="knowbar" x="88" y="204" width="24" height="96"/>
+  <rect class="sigfill" x="118" y="292" width="24" height="8"/>
+
+  <rect class="realbar" x="258" y="228" width="24" height="72"/>
+  <rect class="knowbar" x="288" y="232" width="24" height="68"/>
+  <rect class="sigfill" x="318" y="276" width="24" height="24"/>
+
+  <rect class="realbar" x="458" y="260" width="24" height="40"/>
+  <rect class="knowbar" x="488" y="266" width="24" height="34"/>
+  <rect class="sigfill" x="518" y="244" width="24" height="56"/>
+
+  <rect class="realbar" x="658" y="288" width="24" height="12"/>
+  <rect class="knowbar" x="688" y="290" width="24" height="10"/>
+  <rect class="sigfill" x="718" y="200" width="24" height="100"/>
+
+  <line class="hair" x1="24" y1="300" x2="776" y2="300"/>
+  <text class="label lsig mid" x="100" y="316">MINUTOS</text>
+  <text class="label lsig mid" x="300" y="316">UMA CONVERSA</text>
+  <text class="label lsig mid" x="500" y="316">HORAS</text>
+  <text class="label lsig mid" x="700" y="316">DIAS</text>
+
+  <line class="soft" x1="24" y1="338" x2="776" y2="338"/>
+
+  <!-- Legenda de cada fase -->
+  <g class="it-p0">
+  <text class="label lsig" x="24" y="360">DEGRAU 01 · CAIO TESTA O PRÓPRIO CÓDIGO</text>
+  <text class="body" x="24" y="382">Sabe onde mora cada regra e o que fez às pressas, como o prazo que vence num feriado.</text>
+  <text class="body" x="24" y="402">Carrega a premissa errada: para ele, todo livro pode ser renovado duas vezes.</text>
+  </g>
+  <g class="it-p1">
+  <text class="label lsig" x="24" y="360">DEGRAU 02 · UMA COLEGA DO TIME</text>
+  <text class="body" x="24" y="382">Uma conversa curta basta para entender a renovação. Revisa o pull request antes de rodar.</text>
+  <text class="body" x="24" y="402">Tem contexto para seguir a mudança e premissas próprias para estranhar alguma coisa.</text>
+  </g>
+  <g class="it-p2">
+  <text class="label lsig" x="24" y="360">DEGRAU 03 · UM TESTADOR DE OUTRO TIME</text>
+  <text class="body" x="24" y="382">Lê o requisito e monta dados com leitores, exemplares e filas de reserva.</text>
+  <text class="body" x="24" y="402">Confere o comportamento contra o requisito sem saber como o código foi escrito.</text>
+  </g>
+  <g class="it-p3">
+  <text class="label lerr" x="24" y="360">DEGRAU 04 · UMA CONSULTORIA DE FORA</text>
+  <text class="body" x="24" y="382">Passa dias aprendendo o vocabulário: exemplar, obra de referência, fila de reserva.</text>
+  <text class="body" x="24" y="402">Não tem as premissas de Caio nem o que ele sabe. Sem entender o sistema, testa o óbvio.</text>
+  </g>
+</svg>

@@ -40,28 +40,55 @@ test("IMG-02 home em Void mostra o frasco -void.svg", async ({ page }) => {
   ownAnimated(`static/img/dossier/${FLASK("void")}`);
 });
 
-/** O `img` de um card de "Comece a Leitura" tem o arquivo `stem` e carrega. */
-const expectBanner = async (page: Page, item: string, stem: string) => {
-  const img = page.locator(`main [data-item="${item}"] img`);
-  await expect(img).toBeVisible();
-  await expect(img).toHaveAttribute("src", new RegExp(`/${stem}[^/]*\\.svg(#.*)?$`));
-  await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+/** Os pares de figuras de "Comece a Leitura": a de Ensaios e a de Conceitos, na ordem do sorteio. */
+const PAIRS = [
+  ["prisma", "lente"],
+  ["novelo", "talha"],
+  ["balanca", "paquimetro"],
+  ["newton", "explodida"],
+] as const;
+
+/** Abre "Comece a Leitura" com o sorteio preso em `value` (0 a 1). */
+const openDrawn = async (page: Page, value: number) => {
+  await page.addInitScript((v) => {
+    Math.random = () => v;
+  }, value);
+  await page.goto(PAGES.start);
 };
 
-test("IMG-03 cards CTFL e CT-TAS com banner-flask-dossier.svg", async ({ page }) => {
-  await page.goto(PAGES.start);
-  for (const item of ["CTFL", "CT-TAS"]) await expectBanner(page, item, "banner-flask-dossier");
-  ownAnimated("docs/project/assets/banner/banner-flask-dossier.svg");
+/** A figura da porta `item`, já carregada. */
+const doorFigure = async (page: Page, item: string) => {
+  const img = page.locator(`main [data-item="${item}"] img`);
+  await img.scrollIntoViewIfNeeded();
+  await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+  return img;
+};
+
+test("IMG-03 as portas Ensaios e Conceitos mostram sempre figuras do mesmo par", async ({ browser }) => {
+  for (const [k, [essay, concept]] of PAIRS.entries()) {
+    const page = await browser.newPage();
+    await openDrawn(page, (k + 0.5) / PAIRS.length);
+    await expect(await doorFigure(page, "Ensaios")).toHaveAttribute("src", new RegExp(`/figura-${essay}-dossier\\.svg$`));
+    await expect(await doorFigure(page, "Conceitos")).toHaveAttribute("src", new RegExp(`/figura-${concept}-dossier\\.svg$`));
+    await page.close();
+  }
+  for (const name of PAIRS.flat()) ownAnimated(`static/img/dossier/figura-${name}-dossier.svg`);
 });
 
-test("IMG-04 card Notas com banner-flask-qa-dossier.svg", async ({ page }) => {
-  await page.goto(PAGES.start);
-  await expectBanner(page, "Notas", "banner-flask-qa-dossier");
-  ownAnimated("docs/project/assets/banner/banner-flask-qa-dossier.svg");
+test("IMG-04 o banner de Comece a Leitura é o jardim em 80% dos sorteios e o prédio em 20%", async ({ browser }) => {
+  for (const [value, name] of [[0, "jardim"], [0.79, "jardim"], [0.81, "predio"], [0.99, "predio"]] as const) {
+    const page = await browser.newPage();
+    await openDrawn(page, value);
+    const img = page.locator('main img[src*="/banner-planta-"]');
+    await expect(img, `sorteio ${value}`).toHaveAttribute("src", new RegExp(`/banner-planta-${name}-dossier\\.svg$`));
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+    await page.close();
+  }
+  for (const name of ["jardim", "predio"]) ownAnimated(`static/img/dossier/banner-planta-${name}-dossier.svg`);
 });
 
-const JENGA = "docs/notes/software_ongoing_manual_testing";
-const SDLC = "docs/notes/test_coverage_sdlc";
+const JENGA = "essays/software_ongoing_manual_testing";
+const SDLC = "concepts/test_coverage_sdlc";
 
 /** As imagens de `figure` de uma nota, com o `src` e o texto alternativo. */
 const figures = (page: Page) =>
@@ -81,7 +108,7 @@ test("IMG-05 nota Jenga mostra diagrama-jenga-dossier.svg", async ({ page }) => 
   expect(imgs[0].src).toMatch(/\/diagrama-jenga-dossier[^/]*\.svg(#.*)?$/);
   const img = page.locator("article figure img:visible");
   await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
-  ownThemed("docs/notes/assets/diagrama-jenga-dossier.svg");
+  ownThemed("docs/essays/assets/diagrama-jenga-dossier.svg");
 });
 
 test("IMG-06 nota de cobertura mostra os dois diagramas SDLC, na ordem de hoje", async ({ page }) => {
@@ -93,7 +120,7 @@ test("IMG-06 nota de cobertura mostra os dois diagramas SDLC, na ordem de hoje",
   for (const el of await page.locator("article figure img:visible").all()) {
     await expect.poll(() => el.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
   }
-  for (const name of ["sem", "com"]) ownThemed(`docs/notes/assets/diagrama-sdlc-${name}-cobertura-dossier.svg`);
+  for (const name of ["sem", "com"]) ownThemed(`docs/concepts/assets/diagrama-sdlc-${name}-cobertura-dossier.svg`);
 });
 
 test("IMG-07 cada imagem trocada mantém o alt de antes", async ({ page }) => {
@@ -108,11 +135,7 @@ test("IMG-07 cada imagem trocada mantém o alt de antes", async ({ page }) => {
     "alt",
     "Site Logo",
   );
-  // Os três cards e as três figuras das notas: `![image](...)`.
-  await page.goto(PAGES.start);
-  for (const item of ["CTFL", "CT-TAS", "Notas"]) {
-    await expect(page.locator(`main [data-item="${item}"] img`)).toHaveAttribute("alt", "image");
-  }
+  // As três figuras das notas: `![image](...)`.
   for (const path of [JENGA, SDLC]) {
     await page.goto(path);
     for (const { alt } of await figures(page)) expect(alt).toBe("image");
@@ -122,11 +145,11 @@ test("IMG-07 cada imagem trocada mantém o alt de antes", async ({ page }) => {
 /** Arquivos que `legacy-assets.md` lista nos itens 01, 02, 03, 15, 16 e 17. */
 const REPLACED = [
   "static/animation/flask-garden-001.gif",
-  "docs/project/assets/banner/banner_flask_default.webp",
-  "docs/project/assets/banner/banner_flask_qa_default.webp",
-  "docs/notes/assets/jenga_dev.svg",
-  "docs/notes/assets/test_coverage_sdlc_without_coverage.svg",
-  "docs/notes/assets/test_coverage_sdlc_with_coverage.svg",
+  "docs/overview/assets/banner/banner_flask_default.webp",
+  "docs/overview/assets/banner/banner_flask_qa_default.webp",
+  "docs/essays/assets/jenga_dev.svg",
+  "docs/concepts/assets/test_coverage_sdlc_without_coverage.svg",
+  "docs/concepts/assets/test_coverage_sdlc_with_coverage.svg",
 ];
 
 test("IMG-08 os arquivos dos itens 01, 02, 03, 15, 16 e 17 não existem mais", () => {
@@ -158,38 +181,51 @@ const twoShots = async (page: Page, selector: string, ms: number) => {
   return [a, await img.screenshot()];
 };
 
-test("IMG-10 o frasco da home e os banners de Comece a Leitura se mexem", async ({ page }) => {
+test("IMG-10 o frasco da home, o banner e as figuras de Comece a Leitura se mexem", async ({ page }) => {
   await openIn(page, PAGES.home, "paper");
   const [h1, h2] = await twoShots(page, `main img[src$="/${FLASK("paper")}"]`, 1500);
   expect(h1.equals(h2), "frasco da home").toBe(false);
   await openIn(page, PAGES.start, "paper");
-  for (const item of ["CTFL", "Notas"]) {
-    const [a, b] = await twoShots(page, `main [data-item="${item}"] img`, 1500);
-    expect(a.equals(b), `banner ${item}`).toBe(false);
+  for (const sel of ['main img[src*="/banner-planta-"]', 'main [data-item="Conceitos"] img', 'main [data-item="Ensaios"] img']) {
+    const [a, b] = await twoShots(page, sel, 1500);
+    expect(a.equals(b), sel).toBe(false);
   }
 });
 
-test("IMG-11 os banners de Comece a Leitura seguem o modo de cor do site, não o do sistema", async ({ browser }) => {
-  // Cor do canto de cima à esquerda do banner (o fundo), com o sistema num modo e o site no outro.
-  const corner = async (system: "light" | "dark", site: "light" | "dark") => {
-    const page = await browser.newPage({ colorScheme: system });
+test("IMG-11 o banner e as figuras de Comece a Leitura seguem o modo de cor do site, não o do sistema", async ({ browser }) => {
+  // O fundo dos desenhos é transparente: o que prova o modo é a cor da tinta, com o sistema num modo e o site no outro.
+  const inked = async (system: "light" | "dark", site: "light" | "dark", ink: string) => {
+    const page = await browser.newPage({ colorScheme: system, reducedMotion: "reduce" });
     await page.addInitScript((m) => localStorage.setItem("theme", m), site);
     await page.goto(PAGES.start);
     await expect(page.locator("html")).toHaveAttribute("data-theme", site);
-    const img = page.locator('main [data-item="CTFL"] img');
-    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
-    const png = await img.screenshot();
-    const rgb = await page.evaluate(async (b64) => {
-      const bmp = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
-      const c = new OffscreenCanvas(bmp.width, bmp.height).getContext("2d")!;
-      c.drawImage(bmp, 0, 0);
-      return Array.from(c.getImageData(2, 2, 1, 1).data.slice(0, 3)).join(", ");
-    }, png.toString("base64"));
+    const counts: number[] = [];
+    for (const sel of ['main img[src*="/banner-planta-"]', 'main [data-item="Ensaios"] img', 'main [data-item="Conceitos"] img']) {
+      const img = page.locator(sel);
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+      const png = (await img.screenshot()).toString("base64");
+      counts.push(
+        await page.evaluate(
+          async ([b64, want]) => {
+            const bmp = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
+            const c = new OffscreenCanvas(bmp.width, bmp.height).getContext("2d")!;
+            c.drawImage(bmp, 0, 0);
+            const { data } = c.getImageData(0, 0, bmp.width, bmp.height);
+            const rgb = [1, 3, 5].map((k) => parseInt(want.slice(k, k + 2), 16));
+            let n = 0;
+            for (let k = 0; k < data.length; k += 4) if (rgb.every((v, q) => Math.abs(data[k + q] - v) <= 24)) n++;
+            return n;
+          },
+          [png, ink] as const,
+        ),
+      );
+    }
     await page.close();
-    return `rgb(${rgb})`;
+    return Math.min(...counts);
   };
-  expect(await corner("dark", "light")).toBe(rgb("#f4f4f1"));
-  expect(await corner("light", "dark")).toBe(rgb("#0a0b0d"));
+  expect(await inked("dark", "light", "#0b0c0e"), "tinta escura no site claro").toBeGreaterThan(100);
+  expect(await inked("light", "dark", "#eeeeea"), "tinta clara no site escuro").toBeGreaterThan(100);
 });
 
 test("IMG-12 home e Comece a Leitura mostram banners do Dossier no lugar dos undraw", async ({ page }) => {
@@ -208,13 +244,15 @@ test("IMG-12 home e Comece a Leitura mostram banners do Dossier no lugar dos und
     );
     expect((await visible("main img")).filter((s) => s.includes("undraw")), `home ${theme}`).toEqual([]);
     for (const [width, want] of [
-      [1280, ["banner-filotaxia-dossier.svg", "banner-grafo-dossier.svg", "banner-harmonografo-dossier.svg"]],
-      [390, ["banner-acervo-dossier.svg"]],
+      [1280, /^banner-planta-(jardim|predio)-dossier\.svg$/],
+      [390, /^banner-acervo-dossier\.svg$/],
     ] as const) {
       await page.setViewportSize({ width, height: 900 });
       await openIn(page, PAGES.start, theme);
-      const top = (await visible("main img")).filter((s) => s.startsWith("banner-") && !s.startsWith("banner-flask"));
-      expect(top, `start ${width} ${theme}`).toEqual([...want]);
+      const top = async () => (await visible("main img")).filter((s) => s.startsWith("banner-"));
+      // O banner de computador só entra depois do sorteio no navegador.
+      await expect.poll(async () => (await top()).length, { message: `start ${width} ${theme}` }).toBe(1);
+      expect((await top())[0], `start ${width} ${theme}`).toMatch(want);
       expect((await visible("main img")).filter((s) => s.includes("undraw")), `start ${width} ${theme}`).toEqual([]);
     }
   }
@@ -262,4 +300,14 @@ test("IMG-14 figuras dos cubos guardadas: SVG estático em img/cubes e página a
     const a = await rig.evaluate((el) => el.innerHTML);
     await expect.poll(() => rig.evaluate((el) => el.innerHTML), { message: `${name} anima`, timeout: 10_000 }).not.toBe(a);
   }
+});
+
+test("IMG-15 com movimento reduzido o banner e as figuras de Comece a Leitura ficam parados", async ({ browser }) => {
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  await page.goto(PAGES.start);
+  for (const sel of ['main img[src*="/banner-planta-"]', 'main [data-item="Ensaios"] img', 'main [data-item="Conceitos"] img']) {
+    const [a, b] = await twoShots(page, sel, 1500);
+    expect(a.equals(b), sel).toBe(true);
+  }
+  await page.close();
 });

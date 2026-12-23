@@ -5,7 +5,7 @@ import { expect, test, type Locator } from "@playwright/test";
 import { PAGES, openIn, rgb } from "./support/site";
 
 const ROOT = join(__dirname, "..");
-const ASSETS = "docs/notes/assets";
+const ASSETS = "docs/essays/assets";
 
 /**
  * Os 11 SVGs com legenda no topo (spec figure-legend): a altura antes do recorte,
@@ -25,7 +25,9 @@ const SVGS: { file: string; height: number; themed: boolean; tags: number }[] = 
   { file: "peltzman-void.svg", height: 392, themed: false, tags: 167 },
 ];
 
-const read = (file: string) => readFileSync(join(ROOT, ASSETS, file), "utf-8");
+const CONCEPT_ASSETS = "docs/concepts/assets";
+const read = (file: string) =>
+  readFileSync(join(ROOT, file.startsWith("diagrama-sdlc") ? CONCEPT_ASSETS : ASSETS, file), "utf-8");
 
 test("SVG-01 os 11 SVGs não desenham a legenda nem a régua do topo", () => {
   for (const { file } of SVGS) {
@@ -54,9 +56,9 @@ test("SVG-03 tema mantido e só as 3 tags da legenda saem do desenho", () => {
   }
 });
 
-const SDLC = "docs/notes/test_coverage_sdlc";
-const JENGA = "docs/notes/software_ongoing_manual_testing";
-const HAWTHORNE = "docs/notes/hawthorne_effect_on_documentation";
+const SDLC = "concepts/test_coverage_sdlc";
+const JENGA = "essays/software_ongoing_manual_testing";
+const HAWTHORNE = "essays/hawthorne_effect_on_documentation";
 
 /** Legendas esperadas por nota, na ordem da página (FIG-04, FIG-05). */
 const LEGENDS: [string, string[]][] = [
@@ -252,7 +254,7 @@ test("FIG-12 legenda da figura Mermaid na largura toda, sem recuo", async ({ pag
 });
 
 test("FIG-13 bloco mermaid da nota Peltzman igual ao de 2101504 e diagrama desenhado", async ({ page }) => {
-  const mdx = readFileSync(join(ROOT, "docs/notes/peltzman_effect.mdx"), "utf-8");
+  const mdx = readFileSync(join(ROOT, "docs/essays/peltzman_effect.mdx"), "utf-8");
   const block = mdx.match(/```mermaid\n[\s\S]*?\n\s*```/)![0];
   expect(createHash("sha256").update(block).digest("hex")).toBe(
     "ecf04b3de37ce4c5e24107b1b074e0b4345798be1ff403a13d7ab65a24466ec0",
@@ -269,7 +271,7 @@ test("FIG-14 as 5 notas com <Figure> usam o Figure do Garden, sem figure.ds-fig 
     ["software_ongoing_manual_testing", 1],
     ["e2e_useful", 1],
   ] as [string, number][]) {
-    await page.goto(`docs/notes/${note}`);
+    await page.goto(`${note === "test_coverage_sdlc" ? "concepts" : "essays"}/${note}`);
     await expect(page.locator("article .garden-fig-legend"), note).toHaveCount(legends);
     await expect(page.locator("article figure.ds-fig"), note).toHaveCount(0);
   }
