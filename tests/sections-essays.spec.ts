@@ -65,7 +65,7 @@ test("SEC-11 essays lista os 6 ensaios numa lista só, com título e descrição
 
 test("SEC-13 overview tem cards para Conceitos e Ensaios e os três cards do ISTQB nos caminhos novos", async ({ page }) => {
   await page.goto(`${DOCS}overview`);
-  const href = (key: string) => page.locator(`main [data-item="${key}"] h3 a`);
+  const href = (key: string) => page.locator(`main [data-item="${key}"] :is(h2, h3) a`);
   await expect(href("Conceitos")).toHaveAttribute("href", `/garden/${DOCS}concepts`);
   await expect(href("Ensaios")).toHaveAttribute("href", `/garden/${DOCS}essays`);
   await expect(href("CTFL")).toHaveAttribute("href", `/garden/${DOCS}studies/istqb/ctfl`);

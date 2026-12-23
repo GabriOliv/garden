@@ -62,12 +62,13 @@ test("PAGE-03 home mostra os três blocos com ilustração e frase", async ({ pa
   }
 });
 
+/** Os cards de "Comece a Leitura", na ordem da página: chave, título, descrição, tem figura e destino. */
 const ITEMS = [
-  ["CTFL", "CTFL - Certified Tester Foundation Level", "Primeira certificação da ISTQB para a carreira de Teste de Software.", "banner-flask-dossier", "/garden/studies/istqb/ctfl"],
-  ["CT-TAS", "CT-TAS - Test Automation Strategy", "Certificação de Especialização para perspectiva estratégica sobre a automação de testes.", "banner-flask-dossier", "/garden/studies/istqb/cttas"],
-  ["CTAL-TM", "CTAL-TM - Test Management", "Certificação de nível avançado para a gestão de testes.", "banner-flask-dossier", "/garden/studies/istqb/ctal-tm"],
-  ["Conceitos", "Conceitos", "Termos e técnicas de teste explicados, com exemplos e referências.", "banner-flask-qa-dossier", "/garden/concepts"],
-  ["Ensaios", "Ensaios", "Teorias e especulações sobre qualidade de software.", "banner-flask-qa-dossier", "/garden/essays"],
+  ["Ensaios", "Pensar sobre qualidade", "Teorias e especulações sobre qualidade de software.", true, "/garden/essays"],
+  ["Conceitos", "Entender uma técnica", "Termos e técnicas de teste explicados, com exemplos e referências.", true, "/garden/concepts"],
+  ["CTFL", "CTFL", "Certified Tester Foundation Level", false, "/garden/studies/istqb/ctfl"],
+  ["CT-TAS", "CT-TAS", "Test Automation Strategy", false, "/garden/studies/istqb/cttas"],
+  ["CTAL-TM", "CTAL-TM", "Test Management", false, "/garden/studies/istqb/ctal-tm"],
 ] as const;
 
 test("PAGE-04 home e Comece a Leitura sem card, button, shadow nem cor em style", async ({ page }) => {
@@ -90,38 +91,41 @@ test("PAGE-04 home e Comece a Leitura sem card, button, shadow nem cor em style"
   }
 });
 
-test("PAGE-06 ORIG-03 seções Certificações e Documentações em ordem", async ({ page }) => {
+test("PAGE-06 ORIG-03 as duas portas e Certificações são os títulos de nível 2, em ordem", async ({ page }) => {
   await page.goto(PAGES.start);
   // textContent: o texto do DOM como escrito (DOC-06); innerText segue o text-transform: uppercase.
   const titles = await page.locator("main h2").allTextContents();
   expect(titles.map((t) => t.replace(/[\s​]+$/, ""))).toEqual([
+    "Pensar sobre qualidade",
+    "Entender uma técnica",
     "Certificações",
-    "Documentações",
   ]);
 });
 
-test("PAGE-07 itens CTFL, CT-TAS, CTAL-TM, Conceitos e Ensaios com imagem e descrição, nessa ordem", async ({ page }) => {
+test("PAGE-07 portas Ensaios e Conceitos com figura, depois CTFL, CT-TAS e CTAL-TM, todos com descrição", async ({ page }) => {
   await page.goto(PAGES.start);
   expect(await page.locator("main [data-item]").evaluateAll((els) => els.map((e) => e.getAttribute("data-item")))).toEqual(
     ITEMS.map(([key]) => key),
   );
-  for (const [key, title, description, image] of ITEMS) {
+  for (const [key, title, description, figure] of ITEMS) {
     const item = page.locator(`main [data-item="${key}"]`);
-    await expect(item.getByRole("heading", { level: 3, name: title, exact: true })).toBeVisible();
+    await expect(item.getByRole("heading", { level: figure ? 2 : 3, name: title, exact: true })).toBeVisible();
     await expect(item.getByText(description, { exact: true })).toBeVisible();
     const img = item.locator("img");
-    await expect(img).toBeVisible();
-    await expect(img).toHaveAttribute("src", new RegExp(`${image}.*\\.svg$`));
+    await expect(img).toHaveCount(figure ? 1 : 0);
+    if (!figure) continue;
+    await img.scrollIntoViewIfNeeded();
+    await expect(img).toHaveAttribute("alt", /\S/);
     await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
   }
 });
 
-test("PAGE-08 o título de CTFL, CT-TAS, CTAL-TM, Conceitos e Ensaios é o link, e o card todo abre a página", async ({ page }) => {
-  for (const [key, title, description, , url] of ITEMS) {
+test("PAGE-08 o título de cada card é o link, e o card todo abre a página", async ({ page }) => {
+  for (const [key, title, description, figure, url] of ITEMS) {
     await page.goto(PAGES.start);
     const item = page.locator(`main [data-item="${key}"]`);
     await expect(item.getByRole("link", { name: "Leia Mais" })).toHaveCount(0);
-    await expect(item.getByRole("heading", { level: 3 }).getByRole("link", { name: title, exact: true })).toBeVisible();
+    await expect(item.getByRole("heading", { level: figure ? 2 : 3 }).getByRole("link", { name: title, exact: true })).toBeVisible();
     // Clique na descrição, fora do título: o ::after do link cobre o card, então o clique cai no link.
     // `force` pula a checagem de alvo do Playwright, que acusaria o link por cima da descrição.
     await item.getByText(description, { exact: true }).click({ force: true });
@@ -241,4 +245,20 @@ test("PAGE-08 home sorteia o topo entre a, b, c e d; ?hero= fixa um e todos most
     seen.add((await page.locator("main header[data-hero]").getAttribute("data-hero"))!);
   }
   expect([...seen].sort()).toEqual(["a", "b", "c", "d"]);
+});
+
+test("PAGE-16 cada porta mostra 3 títulos da própria seção e conta os que faltam", async ({ page }) => {
+  for (const [key, , , figure, url] of ITEMS) {
+    if (!figure) continue;
+    await page.goto(url);
+    const titles = await page.locator("main a.ds-toc-title").allTextContents();
+    await page.goto(PAGES.start);
+    const item = page.locator(`main [data-item="${key}"]`);
+    const rows = (await item.locator("li").allTextContents()).map((t) => t.trim());
+    expect(rows, key).toHaveLength(4);
+    expect(new Set(rows).size, key).toBe(4);
+    for (const row of rows.slice(0, 3)) expect(titles.map((t) => t.trim()), key).toContain(row);
+    expect(rows[3], key).toContain(`e mais ${titles.length - 3} `);
+    await expect(item.getByText(`Ver os ${titles.length} `)).toBeVisible();
+  }
 });

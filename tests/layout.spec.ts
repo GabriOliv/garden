@@ -1,12 +1,23 @@
 import { expect, test } from "@playwright/test";
 
-test("LAY-01 em 1280 px o item Conceitos tem a largura de um item de Certificações", async ({ page }) => {
+test("LAY-01 em 1280 px as portas dividem a linha e as etapas de Certificações também", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("overview");
-  const cert = (await page.locator('main [data-item="CTFL"]').boundingBox())!;
-  const item = (await page.locator('main [data-item="Conceitos"]').boundingBox())!;
-  expect(Math.abs(item.width - cert.width)).toBeLessThanOrEqual(1);
-  expect(Math.abs(item.x - cert.x)).toBeLessThanOrEqual(1);
+  const boxes = (items: string[]) =>
+    Promise.all(items.map(async (i) => (await page.locator(`main [data-item="${i}"]`).boundingBox())!));
+  for (const row of [
+    ["Ensaios", "Conceitos"],
+    ["CTFL", "CT-TAS", "CTAL-TM"],
+  ]) {
+    const [first, ...others] = await boxes(row);
+    let right = first.x + first.width;
+    for (const [k, box] of others.entries()) {
+      expect(Math.abs(box.y - first.y), row[k + 1]).toBeLessThanOrEqual(1);
+      expect(Math.abs(box.width - first.width), row[k + 1]).toBeLessThanOrEqual(1);
+      expect(box.x, row[k + 1]).toBeGreaterThanOrEqual(right - 1);
+      right = box.x + box.width;
+    }
+  }
 });
 
 test("LAY-02 o chip de estágio fica na mesma linha de base dos outros chips do rodapé", async ({ page }) => {
