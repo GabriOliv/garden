@@ -1,0 +1,109 @@
+---
+title: Imagens de Comece a Leitura
+sidebar_position: 14
+hide_table_of_contents: true
+---
+
+export const Par = ({children}) => (
+  <div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "2rem", margin: "1rem 0 2rem"}}>{children}</div>
+);
+
+# Imagens de Comece a Leitura
+
+Propostas para as três imagens de [Comece a Leitura](/overview): o banner 3:1 do desktop e as duas figuras 2:1 das portas. As figuras vêm em pares, Ensaios à esquerda e Conceitos à direita, como na página. Todas são sem fundo e sem texto, e param no desenho completo com `prefers-reduced-motion`.
+
+## Banners
+
+### Prancheta
+
+Uma prancheta vista de cima, com a folha de blueprint presa por fitas, a régua T e o esquadro. Há vários caminhos possíveis no grafo, e a lapiseira traça um deles até o destino.
+
+![Prancheta vista de cima com uma rota sendo traçada num grafo](./assets/imagens-comece-a-leitura/banner-prancheta.svg)
+
+### Rolo de planta
+
+Um blueprint desenrolado, com uma partida e três destinos. O compasso de pontas secas anda pela rota escolhida, de nó em nó.
+
+![Rolo de planta aberto com um compasso medindo a rota até um de três destinos](./assets/imagens-comece-a-leitura/banner-rolo.svg)
+
+### Mesa isométrica
+
+A mesma rota numa prancha em isometria. Por onde o traço azul passa, os nós saem do papel e viram objetos: livros, frasco, cubo com visto, pinheiro e a bandeira do destino.
+
+![Prancha isométrica com uma rota da qual sobem livros, frasco, cubo, pinheiro e bandeira](./assets/imagens-comece-a-leitura/banner-isometrico.svg)
+
+### Planta do jardim
+
+A planta baixa de um jardim formal, com quatro entradas e oito canteiros diferentes. Os caminhos azuis saem de cada entrada e chegam ao mesmo centro: dá para começar por qualquer lado.
+
+Comece a Leitura sorteia uma das duas versões a cada visita.
+
+**Versão B.** Depois que os caminhos se desenham, a câmera se inclina da vista de cima até 45 graus com o solo, sem girar, e para. A vista passa de ortogonal a perspectiva: o fundo fica menor e a frente, maior. Sebes, árvores, colina, estufa e fonte ganham volume. Depois ela volta para a planta pelo mesmo caminho, e o ciclo de 22 s recomeça. Com `prefers-reduced-motion`, fica parada na vista em volume.
+
+![Planta de um jardim que se inclina e mostra o jardim em volume](/img/dossier/banner-planta-jardim-dossier.svg)
+
+**Versão D.** A mesma animação, com um prédio único que ocupa a quadra inteira, feito de blocos de concreto em balanço, desencontrados de andar para andar. Há árvores nas coberturas e vegetação pendendo das bordas, e os caminhos azuis saem da calçada e sobem de cobertura em cobertura, por escadas, até o espelho d'água do topo.
+
+![Planta de um jardim que se inclina e mostra um prédio de blocos em balanço com jardins nas coberturas](/img/dossier/banner-planta-predio-dossier.svg)
+
+### Estufa
+
+Uma estufa em elevação: vasos em vários estágios nas alas e uma palmeira azul no centro, balançando de leve.
+
+![Estufa em elevação com uma palmeira no centro](./assets/imagens-comece-a-leitura/banner-estufa.svg)
+
+### Gaveteiro
+
+Um gaveteiro de fichas de biblioteca. Uma gaveta aberta mostra a ficha azul que sobe; de outras saem plantas.
+
+![Gaveteiro de fichas com uma gaveta aberta e plantas saindo de outras](./assets/imagens-comece-a-leitura/banner-gaveteiro.svg)
+
+## Pares de figuras
+
+### Instrumentos
+
+Ensaios pesa argumentos na balança. Conceitos mede com precisão no paquímetro.
+
+<Par>
+
+![Balança de braços pesando duas formas](/img/dossier/figura-balanca-dossier.svg)
+
+![Paquímetro medindo uma porca sextavada](/img/dossier/figura-paquimetro-dossier.svg)
+
+</Par>
+
+### Mecanismos
+
+Ensaios é ação e consequência: uma esfera bate e a do outro lado responde, como nos efeitos Peltzman e Cobra. Conceitos abre a técnica em peças.
+
+<Par>
+
+![Pêndulo de Newton: uma esfera bate e a do outro lado responde](/img/dossier/figura-newton-dossier.svg)
+
+![Vista explodida de um mecanismo ao longo do eixo](/img/dossier/figura-explodida-dossier.svg)
+
+</Par>
+
+### Óptica
+
+Ensaios faz uma pergunta passar pelo prisma e sair em várias leituras. Conceitos junta vários raios num ponto só, o foco.
+
+<Par>
+
+![Prisma que abre um raio em vários, um deles azul](/img/dossier/figura-prisma-dossier.svg)
+
+![Lente que junta cinco raios paralelos num ponto azul](/img/dossier/figura-lente-dossier.svg)
+
+</Par>
+
+### Fio
+
+Ensaios desfaz o emaranhado de uma ideia até ela caber em ordem no carretel. Conceitos é a talha: com a técnica certa, o mesmo peso sobe com menos força.
+
+<Par>
+
+![Fio emaranhado que se desfaz e enche um carretel azul](/img/dossier/figura-novelo-dossier.svg)
+
+![Talha de duas roldanas erguendo um peso azul](/img/dossier/figura-talha-dossier.svg)
+
+</Par>
