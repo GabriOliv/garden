@@ -2,22 +2,15 @@ import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { DOCS } from "./support/site";
 
-/** Os 14 conceitos na ordem do índice (a ordem em que apareciam no índice de Notas). */
+/** Os 7 conceitos na ordem do índice (a ordem em que apareciam no índice de Notas). */
 const CONCEPTS = [
   "few_hiccupps_heuristica",
   "testes_mutacao",
   "independencia_teste_afastamento",
-  "ia_agentica_testes",
-  "mcp_protocolo_contexto_modelo",
   "evals_testes_metamorficos",
-  "red_teaming_ia",
-  "testes_baseados_propriedades",
-  "trofeu_testes_contrato",
   "test_coverage_sdlc",
   "testes_em_producao",
   "testes_guiados_observabilidade",
-  "engenharia_caos_continua",
-  "ambientes_efemeros",
 ];
 
 /** Título e descrição do front matter do conceito. */
@@ -28,7 +21,7 @@ function frontMatter(id: string) {
   return { title: field("title"), description: field("description") };
 }
 
-test("SEC-02 os 14 conceitos abrem em concepts", async ({ request }) => {
+test("SEC-02 os 7 conceitos abrem em concepts", async ({ request }) => {
   for (const id of CONCEPTS) {
     const res = await request.get(`${DOCS}concepts/${id}`);
     expect(res.status(), id).toBe(200);
@@ -36,7 +29,7 @@ test("SEC-02 os 14 conceitos abrem em concepts", async ({ request }) => {
   }
 });
 
-test("SEC-10 concepts lista os 14 conceitos numa lista só, na ordem, com título e descrição", async ({ page }) => {
+test("SEC-10 concepts lista os 7 conceitos numa lista só, na ordem, com título e descrição", async ({ page }) => {
   test.setTimeout(120_000);
   await page.goto(`${DOCS}concepts`);
   await expect(page.locator("main h2")).toHaveCount(0);

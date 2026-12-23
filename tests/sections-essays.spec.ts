@@ -88,7 +88,7 @@ test("SEC-14 a 404 tem links Sobre, Conceitos, Ensaios e Estudos para as quatro 
 });
 
 test("SEC-15 as sidebars de Conceitos e Ensaios listam o índice e os textos no primeiro nível, sem grupo", async ({ page }) => {
-  for (const [section, count] of [["concepts", 14], ["essays", 6]] as const) {
+  for (const [section, count] of [["concepts", 7], ["essays", 6]] as const) {
     await page.goto(`${DOCS}${section}`);
     const menu = page.locator(".theme-doc-sidebar-menu");
     await expect(menu.locator(".theme-doc-sidebar-item-category")).toHaveCount(0);

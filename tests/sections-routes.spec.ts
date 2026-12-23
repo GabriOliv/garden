@@ -36,7 +36,7 @@ test("SEC-17 o build usa onBrokenLinks throw e nenhuma página tem imagem quebra
   test.setTimeout(240_000);
   expect(readFileSync("docusaurus.config.ts", "utf8")).toMatch(/onBrokenLinks:\s*"throw"/);
   const routes = ["", ...docFiles("docs").map(route)];
-  expect(routes.length).toBeGreaterThan(40);
+  expect(routes.length).toBeGreaterThan(30);
   for (const path of routes) {
     await page.goto(path);
     await page.waitForLoadState("load");

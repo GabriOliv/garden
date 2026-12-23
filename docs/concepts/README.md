@@ -16,7 +16,7 @@ import notes from './data.ts';
 
 <Contents
 	labels={ptBR.Contents}
-	items={["few_hiccupps_heuristica", "testes_mutacao", "independencia_teste_afastamento", "ia_agentica_testes", "mcp_protocolo_contexto_modelo", "evals_testes_metamorficos", "red_teaming_ia", "testes_baseados_propriedades", "trofeu_testes_contrato", "test_coverage_sdlc", "testes_em_producao", "testes_guiados_observabilidade", "engenharia_caos_continua", "ambientes_efemeros"].map((id) => ({
+	items={["few_hiccupps_heuristica", "testes_mutacao", "independencia_teste_afastamento", "evals_testes_metamorficos", "test_coverage_sdlc", "testes_em_producao", "testes_guiados_observabilidade"].map((id) => ({
 		title: notes[id].title,
 		description: notes[id].description,
 		href: `./concepts/${id}`,

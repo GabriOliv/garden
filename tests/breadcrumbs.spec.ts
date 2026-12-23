@@ -82,7 +82,7 @@ async function docTitle(page: Page) {
 }
 
 test("CRUMB-01 conceito: casinha e Conceitos", async ({ page }) => {
-  expect(CONCEPTS).toHaveLength(14);
+  expect(CONCEPTS).toHaveLength(7);
   for (const path of CONCEPTS) {
     await page.goto(path);
     expect(await crumbs(page), path).toEqual([{ text: "Conceitos", href: "/garden/concepts" }]);
