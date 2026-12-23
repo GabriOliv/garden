@@ -75,12 +75,15 @@ for (const theme of ["paper", "void"] as Theme[]) {
   });
 }
 
-test("FN-04 nenhuma seta de volta visível nas notas de rodapé", async ({ page }) => {
+test("FN-04 seta de volta visível leva à marca da nota no texto", async ({ page }) => {
   await openIn(page, SDLC, "paper");
   const fn = await read(page);
-  // As setas existem no HTML (uma por nota); só não aparecem.
   expect(fn.backCount).toBe(2);
-  expect(fn.backVisible).toBe(0);
+  expect(fn.backVisible).toBe(2);
+  const back = page.locator("section[data-footnotes] a.data-footnote-backref").first();
+  await expect(back).toHaveCSS("color", rgb(T.paper.signal));
+  await back.click();
+  await expect(page.locator("#user-content-fnref-1")).toBeInViewport();
 });
 
 test("FN-06 o bloco das notas de rodapé mantém o título Footnotes", async ({ page }) => {

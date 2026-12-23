@@ -174,6 +174,13 @@ a:hover > .link-arrow {
 	color: var(--ds-ink);
 }
 
+/* Componentes do Dossier soltos no texto: o Dossier zera a margem que o Infima dá aos blocos do Markdown
+   (ex.: `.ds-table { margin: 0 }`) e o docusaurus.css dele não a devolve, então o bloco seguinte grudava.
+   Mesmo respiro dos parágrafos e do <Figure>. Remendo até o adaptador do Dossier cuidar disso. */
+html[data-theme] .markdown > :is(.ds-table, .ds-contents, .ds-compare, .ds-timeline, .ds-quote, .ds-fields, .ds-accordion, .ds-bars, .ds-linechart) {
+	margin-bottom: var(--ifm-leading);
+}
+
 /* DataTable do Dossier é display: table com overflow visível: tabela larga empurra a página no celular.
    Abaixo do breakpoint do Docusaurus, vira bloco com rolagem própria, como as tabelas do Markdown. */
 @media (max-width: 996px) {
@@ -181,4 +188,13 @@ a:hover > .link-arrow {
 		display: block;
 		overflow-x: auto;
 	}
+}
+
+/* O docusaurus.css do Dossier esconde a seta de volta das notas de rodapé, e sem ela não há como voltar
+   ao ponto da referência. Volta visível, no desenho da marca da nota no texto (mono, signal, sem sublinhado). */
+html[data-theme] .markdown section[data-footnotes] a.data-footnote-backref {
+	display: inline;
+	font-family: var(--ds-font-mono);
+	color: var(--ds-signal);
+	text-decoration: none;
 }
