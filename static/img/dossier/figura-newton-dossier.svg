@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="parado" viewBox="0 0 480 240" width="480" height="240" role="img" aria-labelledby="fn13-t">
+  <title id="fn13-t">Pêndulo de Newton: uma esfera bate e a do outro lado responde — estilo Dossier</title>
+  <style>
+    svg { --paper:#f4f4f1; --ink:#0b0c0e; --ink-muted:#50535a; --rule-soft:#c6c7c1; --signal:#002fa7; --signal-tint:#d7dff3; }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper:#0a0b0d; --ink:#eeeeea; --ink-muted:#9ea1a8; --rule-soft:#2c2f36; --signal:#2b7fff; --signal-tint:#101a3c; }
+    }
+    .i { fill: none; stroke: var(--ink); stroke-width: 1.75; }
+    .h { fill: none; stroke: var(--ink); stroke-width: 1; }
+    .m { fill: none; stroke: var(--ink-muted); stroke-width: 1; }
+    .s { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
+    .gd { fill: none; stroke: var(--ink-muted); stroke-width: 1; stroke-dasharray: 2 4; }
+    .ax { fill: none; stroke: var(--ink-muted); stroke-width: 1; stroke-dasharray: 12 4 2 4; }
+    .b { fill: none; stroke: var(--signal); stroke-width: 1.75; }
+    .bh { fill: none; stroke: var(--signal); stroke-width: 1; }
+    .p { fill: var(--paper); stroke: var(--ink); stroke-width: 1.75; }
+    .ph { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+    .pb { fill: var(--paper); stroke: var(--signal); stroke-width: 1.75; }
+    .t { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1.75; }
+    .hatch { fill: url(#fn13-h); }
+    .ihatch { fill: url(#fn13-i); }
+    .d { fill: var(--ink); }
+    .bd { fill: var(--signal); }
+    .nl { transform-origin: 172px 34px; animation: nl 2.8s infinite; }
+    .nr { transform-origin: 308px 34px; transform: rotate(-36deg); animation: nr 2.8s infinite; }
+    @keyframes nl { 0% { transform: rotate(36deg); animation-timing-function: cubic-bezier(.36,0,.64,.36) } 25%, 75% { transform: rotate(0); animation-timing-function: cubic-bezier(.36,.64,.64,1) } 100% { transform: rotate(36deg) } }
+    @keyframes nr { 0%, 25% { transform: rotate(0); animation-timing-function: cubic-bezier(.36,.64,.64,1) } 50% { transform: rotate(-36deg); animation-timing-function: cubic-bezier(.36,0,.64,.36) } 75%, 100% { transform: rotate(0) } }
+    #parado:target * { animation: none !important; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <pattern id="fn13-h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="var(--signal)" stroke-width="1.4"/></pattern>
+    <pattern id="fn13-i" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0V5" stroke="var(--ink-muted)" stroke-width="1"/></pattern>
+  </defs>
+  <path class="i" d="M52 218 V34 H428 V218"/>
+  <path class="h" d="M60 218 V42 H420 V218"/>
+  <path class="i" d="M32 218 H448 V226 H32 Z"/>
+  <path class="gd" d="M172 164 L167.46 163.92 L162.93 163.68 L158.41 163.29 L153.91 162.73 L149.43 162.03 L144.97 161.16 L140.55 160.14 L136.17 158.96 L131.83 157.64 L127.54 156.16 L123.3 154.53 L119.12 152.76 L115.01 150.84 L110.97 148.78 L107 146.58 L103.11 144.25 L99.3 141.77 L95.59 139.17"/>
+  <circle class="gd" cx="95.59" cy="139.17" r="17"/>
+  <path class="gd" d="M308 164 L312.54 163.92 L317.07 163.68 L321.59 163.29 L326.09 162.73 L330.57 162.03 L335.03 161.16 L339.45 160.14 L343.83 158.96 L348.17 157.64 L352.46 156.16 L356.7 154.53 L360.88 152.76 L364.99 150.84 L369.03 148.78 L373 146.58 L376.89 144.25 L380.7 141.77 L384.41 139.17"/>
+  <circle class="gd" cx="384.41" cy="139.17" r="17"/>
+  <path class="h" d="M206 34 L206 147"/>
+  <circle class="i" cx="206" cy="164" r="17"/>
+  <circle class="d" cx="206" cy="34" r="2.5"/>
+  <circle class="d" cx="206" cy="164" r="1.5"/>
+  <path class="h" d="M240 34 L240 147"/>
+  <circle class="i" cx="240" cy="164" r="17"/>
+  <circle class="d" cx="240" cy="34" r="2.5"/>
+  <circle class="d" cx="240" cy="164" r="1.5"/>
+  <path class="h" d="M274 34 L274 147"/>
+  <circle class="i" cx="274" cy="164" r="17"/>
+  <circle class="d" cx="274" cy="34" r="2.5"/>
+  <circle class="d" cx="274" cy="164" r="1.5"/>
+  <g class="nl">
+    <path class="h" d="M172 34 L172 147"/>
+    <circle class="i" cx="172" cy="164" r="17"/>
+    <circle class="d" cx="172" cy="34" r="2.5"/>
+    <circle class="d" cx="172" cy="164" r="1.5"/>
+  </g>
+  <g class="nr">
+    <circle class="hatch" cx="308" cy="164" r="17"/>
+    <path class="h" d="M308 34 L308 147"/>
+    <circle class="b" cx="308" cy="164" r="17"/>
+    <circle class="d" cx="308" cy="34" r="2.5"/>
+    <circle class="bd" cx="308" cy="164" r="1.5"/>
+  </g>
+</svg>

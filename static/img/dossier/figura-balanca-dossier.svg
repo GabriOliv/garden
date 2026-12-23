@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="parado" viewBox="0 0 480 240" width="480" height="240" role="img" aria-labelledby="fb14-t">
+  <title id="fb14-t">Balança de braços pesando duas formas — estilo Dossier</title>
+  <style>
+    svg { --paper:#f4f4f1; --ink:#0b0c0e; --ink-muted:#50535a; --rule-soft:#c6c7c1; --signal:#002fa7; --signal-tint:#d7dff3; }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper:#0a0b0d; --ink:#eeeeea; --ink-muted:#9ea1a8; --rule-soft:#2c2f36; --signal:#2b7fff; --signal-tint:#101a3c; }
+    }
+    .i { fill: none; stroke: var(--ink); stroke-width: 1.75; }
+    .h { fill: none; stroke: var(--ink); stroke-width: 1; }
+    .m { fill: none; stroke: var(--ink-muted); stroke-width: 1; }
+    .s { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
+    .gd { fill: none; stroke: var(--ink-muted); stroke-width: 1; stroke-dasharray: 2 4; }
+    .ax { fill: none; stroke: var(--ink-muted); stroke-width: 1; stroke-dasharray: 12 4 2 4; }
+    .b { fill: none; stroke: var(--signal); stroke-width: 1.75; }
+    .bh { fill: none; stroke: var(--signal); stroke-width: 1; }
+    .p { fill: var(--paper); stroke: var(--ink); stroke-width: 1.75; }
+    .ph { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+    .pb { fill: var(--paper); stroke: var(--signal); stroke-width: 1.75; }
+    .t { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1.75; }
+    .hatch { fill: url(#fb14-h); }
+    .ihatch { fill: url(#fb14-i); }
+    .d { fill: var(--ink); }
+    .bd { fill: var(--signal); }
+    .beam { transform-origin: 240px 72px; transform: rotate(6deg); animation: bt 9s ease-in-out infinite alternate; }
+    .pl { transform: translateY(-14.42px); animation: bl 9s ease-in-out infinite alternate; }
+    .pr { transform: translateY(14.42px); animation: br 9s ease-in-out infinite alternate; }
+    @keyframes bt { 0%, 12% { transform: rotate(6deg) } 88%, 100% { transform: rotate(-6deg) } }
+    @keyframes bl { 0%, 12% { transform: translateY(-14.42px) } 88%, 100% { transform: translateY(14.42px) } }
+    @keyframes br { 0%, 12% { transform: translateY(14.42px) } 88%, 100% { transform: translateY(-14.42px) } }
+    #parado:target * { animation: none !important; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <pattern id="fb14-h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="var(--signal)" stroke-width="1.4"/></pattern>
+    <pattern id="fb14-i" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0V5" stroke="var(--ink-muted)" stroke-width="1"/></pattern>
+  </defs>
+  <path class="h" d="M60 218 L420 218"/>
+  <path class="i" d="M196 218 V210 H284 V218"/>
+  <path class="i" d="M210 210 V202 H270 V210"/>
+  <path class="i" d="M236 202 V82"/>
+  <path class="i" d="M244 202 V82"/>
+  <path class="h" d="M218.4 31.38 A46 46 0 0 1 261.6 31.38"/>
+  <path class="h" d="M218.4 31.38 L214.65 24.32"/>
+  <path class="h" d="M223.52 29.06 L221.72 24.39"/>
+  <path class="h" d="M228.87 27.37 L227.66 22.51"/>
+  <path class="h" d="M234.39 26.34 L233.78 21.38"/>
+  <path class="h" d="M240 26 L240 18"/>
+  <path class="h" d="M245.61 26.34 L246.22 21.38"/>
+  <path class="h" d="M251.13 27.37 L252.34 22.51"/>
+  <path class="h" d="M256.48 29.06 L258.28 24.39"/>
+  <path class="h" d="M261.6 31.38 L265.35 24.32"/>
+  <g class="beam">
+    <path class="i" d="M102 72 L220 63 H260 L378 72 L260 78 H220 Z"/>
+    <path class="b" d="M240 63 L240 30"/>
+    <circle class="i" cx="240" cy="72" r="9"/>
+    <circle class="d" cx="240" cy="72" r="2.5"/>
+    <circle class="d" cx="102" cy="72" r="3"/>
+    <circle class="d" cx="378" cy="72" r="3"/>
+  </g>
+  <g class="pl">
+    <path class="h" d="M102 72 L60 166"/>
+    <path class="h" d="M102 72 L144 166"/>
+    <path class="i" d="M52 166 H152 C144 183 60 183 52 166 Z"/>
+    <rect class="i" x="76" y="140" width="26" height="26"/>
+    <rect class="i" x="102" y="140" width="26" height="26"/>
+    <rect class="i" x="89" y="114" width="26" height="26"/>
+    <path class="m" d="M76 140 l26 26 M102 140 l26 26 M89 114 l26 26"/>
+  </g>
+  <g class="pr">
+    <path class="h" d="M378 72 L336 166"/>
+    <path class="h" d="M378 72 L420 166"/>
+    <path class="i" d="M328 166 H428 C420 183 336 183 328 166 Z"/>
+    <circle class="hatch" cx="378" cy="145" r="21"/>
+    <circle class="b" cx="378" cy="145" r="21"/>
+  </g>
+</svg>

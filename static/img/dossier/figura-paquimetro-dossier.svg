@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="parado" viewBox="0 0 480 240" width="480" height="240" role="img" aria-labelledby="fp17-t">
+  <title id="fp17-t">Paquímetro medindo uma porca sextavada — estilo Dossier</title>
+  <style>
+    svg { --paper:#f4f4f1; --ink:#0b0c0e; --ink-muted:#50535a; --rule-soft:#c6c7c1; --signal:#002fa7; --signal-tint:#d7dff3; }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper:#0a0b0d; --ink:#eeeeea; --ink-muted:#9ea1a8; --rule-soft:#2c2f36; --signal:#2b7fff; --signal-tint:#101a3c; }
+    }
+    .i { fill: none; stroke: var(--ink); stroke-width: 1.75; }
+    .h { fill: none; stroke: var(--ink); stroke-width: 1; }
+    .m { fill: none; stroke: var(--ink-muted); stroke-width: 1; }
+    .s { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
+    .gd { fill: none; stroke: var(--ink-muted); stroke-width: 1; stroke-dasharray: 2 4; }
+    .ax { fill: none; stroke: var(--ink-muted); stroke-width: 1; stroke-dasharray: 12 4 2 4; }
+    .b { fill: none; stroke: var(--signal); stroke-width: 1.75; }
+    .bh { fill: none; stroke: var(--signal); stroke-width: 1; }
+    .p { fill: var(--paper); stroke: var(--ink); stroke-width: 1.75; }
+    .ph { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+    .pb { fill: var(--paper); stroke: var(--signal); stroke-width: 1.75; }
+    .t { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1.75; }
+    .hatch { fill: url(#fp17-h); }
+    .ihatch { fill: url(#fp17-i); }
+    .d { fill: var(--ink); }
+    .bd { fill: var(--signal); }
+    .cur { animation: cu 8s cubic-bezier(.65,0,.25,1) infinite; }
+    @keyframes cu { 0%, 6% { transform: translateX(72px) } 34%, 78% { transform: translateX(0) } 100% { transform: translateX(72px) } }
+    #parado:target * { animation: none !important; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <pattern id="fp17-h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="var(--signal)" stroke-width="1.4"/></pattern>
+    <pattern id="fp17-i" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0V5" stroke="var(--ink-muted)" stroke-width="1"/></pattern>
+  </defs>
+  <path class="i" d="M104 80 V196 L92 182 L70 118 V52 H94 V30 L104 16 V52 H444 V80"/>
+  <path class="i" d="M104 80 L444 80"/>
+  <path class="h" d="M104 80 L104 66"/>
+  <path class="h" d="M114 80 L114 74"/>
+  <path class="h" d="M124 80 L124 74"/>
+  <path class="h" d="M134 80 L134 74"/>
+  <path class="h" d="M144 80 L144 74"/>
+  <path class="h" d="M154 80 L154 70"/>
+  <path class="h" d="M164 80 L164 74"/>
+  <path class="h" d="M174 80 L174 74"/>
+  <path class="h" d="M184 80 L184 74"/>
+  <path class="h" d="M194 80 L194 74"/>
+  <path class="h" d="M204 80 L204 66"/>
+  <path class="h" d="M214 80 L214 74"/>
+  <path class="h" d="M224 80 L224 74"/>
+  <path class="h" d="M234 80 L234 74"/>
+  <path class="h" d="M244 80 L244 74"/>
+  <path class="h" d="M254 80 L254 70"/>
+  <path class="h" d="M264 80 L264 74"/>
+  <path class="h" d="M274 80 L274 74"/>
+  <path class="h" d="M284 80 L284 74"/>
+  <path class="h" d="M294 80 L294 74"/>
+  <path class="h" d="M304 80 L304 66"/>
+  <path class="h" d="M314 80 L314 74"/>
+  <path class="h" d="M324 80 L324 74"/>
+  <path class="h" d="M334 80 L334 74"/>
+  <path class="h" d="M344 80 L344 74"/>
+  <path class="h" d="M354 80 L354 70"/>
+  <path class="h" d="M364 80 L364 74"/>
+  <path class="h" d="M374 80 L374 74"/>
+  <path class="h" d="M384 80 L384 74"/>
+  <path class="h" d="M394 80 L394 74"/>
+  <path class="h" d="M404 80 L404 66"/>
+  <path class="h" d="M414 80 L414 74"/>
+  <path class="h" d="M424 80 L424 74"/>
+  <path class="hatch" d="M204 174.87 L154 203.74 L104 174.87 L104 117.13 L154 88.26 L204 117.13 Z M179.0 146 A25 25 0 1 0 129.0 146 A25 25 0 1 0 179.0 146 Z" fill-rule="evenodd"/>
+  <path class="b" d="M204 174.87 L154 203.74 L104 174.87 L104 117.13 L154 88.26 L204 117.13 Z"/>
+  <circle class="b" cx="154" cy="146" r="25"/>
+  <path class="bh" d="M174.0 146 A20 20 0 1 1 154.0 126"/>
+  <path class="m" d="M145.0 146 H163.0 M154.0 137 V155"/>
+  <g class="cur">
+    <path class="i" d="M204 96 V196 L216 182 L238 118 V96 H300 V80"/>
+    <path class="i" d="M204 52 V16 L214 30 V42 H300 V52"/>
+    <path class="i" d="M204 80 L204 96"/>
+    <path class="i" d="M300 52 L300 80"/>
+    <path class="i" d="M264 42 V36 H284 V42 M268 36 V28 H280 V36"/>
+    <path class="h" d="M300 84 H312 V96 A8 8 0 0 1 300 96"/>
+    <path class="h" d="M208 80 L208 90"/>
+    <path class="h" d="M217 80 L217 86"/>
+    <path class="h" d="M226 80 L226 86"/>
+    <path class="h" d="M235 80 L235 86"/>
+    <path class="h" d="M244 80 L244 86"/>
+    <path class="h" d="M253 80 L253 90"/>
+    <path class="h" d="M262 80 L262 86"/>
+    <path class="h" d="M271 80 L271 86"/>
+    <path class="h" d="M280 80 L280 86"/>
+    <path class="h" d="M289 80 L289 86"/>
+    <path class="h" d="M298 80 L298 90"/>
+  </g>
+  <path class="m" d="M104 208 V232 M204 208 V232"/>
+  <path class="m" d="M104 226 H204"/>
+  <path class="d" d="M104 226 L113 223 L113 229 Z"/>
+  <path class="d" d="M204 226 L195 223 L195 229 Z"/>
+</svg>

@@ -39,19 +39,19 @@
 	box-shadow: var(--ds-focus-ring);
 }
 
-.linkCard h3 a,
-.linkCard h3 a:hover {
+.linkCard :is(h2, h3) a,
+.linkCard :is(h2, h3) a:hover {
 	color: var(--ds-ink);
 	text-decoration: none;
 }
 
-.linkCard h3 a::after {
+.linkCard :is(h2, h3) a::after {
 	content: "";
 	position: absolute;
 	inset: 0;
 }
 
-.linkCard h3 a:focus-visible {
+.linkCard :is(h2, h3) a:focus-visible {
 	outline: none;
 }
 

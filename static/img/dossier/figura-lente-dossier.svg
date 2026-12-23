@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="parado" viewBox="0 0 480 240" width="480" height="240" role="img" aria-labelledby="fl12-t">
+  <title id="fl12-t">Lente que junta cinco raios paralelos num ponto azul — estilo Dossier</title>
+  <style>
+    svg { --paper:#f4f4f1; --ink:#0b0c0e; --ink-muted:#50535a; --rule-soft:#c6c7c1; --signal:#002fa7; --signal-tint:#d7dff3; }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper:#0a0b0d; --ink:#eeeeea; --ink-muted:#9ea1a8; --rule-soft:#2c2f36; --signal:#2b7fff; --signal-tint:#101a3c; }
+    }
+    .i { fill: none; stroke: var(--ink); stroke-width: 1.75; }
+    .h { fill: none; stroke: var(--ink); stroke-width: 1; }
+    .m { fill: none; stroke: var(--ink-muted); stroke-width: 1; }
+    .s { fill: none; stroke: var(--rule-soft); stroke-width: 1; }
+    .gd { fill: none; stroke: var(--ink-muted); stroke-width: 1; stroke-dasharray: 2 4; }
+    .ax { fill: none; stroke: var(--ink-muted); stroke-width: 1; stroke-dasharray: 12 4 2 4; }
+    .b { fill: none; stroke: var(--signal); stroke-width: 1.75; }
+    .bh { fill: none; stroke: var(--signal); stroke-width: 1; }
+    .p { fill: var(--paper); stroke: var(--ink); stroke-width: 1.75; }
+    .ph { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+    .pb { fill: var(--paper); stroke: var(--signal); stroke-width: 1.75; }
+    .t { fill: var(--signal-tint); stroke: var(--signal); stroke-width: 1.75; }
+    .hatch { fill: url(#fl12-h); }
+    .ihatch { fill: url(#fl12-i); }
+    .d { fill: var(--ink); }
+    .bd { fill: var(--signal); }
+    .in, .out { stroke-dasharray: 1 2; }
+    .in { animation: in 8s linear infinite; } .out { animation: out 8s linear infinite; }
+    .foc { transform-origin: 392px 120px; animation: foc 8s ease-out infinite; }
+    @keyframes in { 0%, 4% { stroke-dashoffset: 1; opacity: 1 } 24%, 90% { stroke-dashoffset: 0; opacity: 1 } 97%, 100% { stroke-dashoffset: 0; opacity: 0 } }
+    @keyframes out { 0%, 24% { stroke-dashoffset: 1; opacity: 1 } 46%, 90% { stroke-dashoffset: 0; opacity: 1 } 97%, 100% { stroke-dashoffset: 0; opacity: 0 } }
+    @keyframes foc { 0%, 45% { transform: scale(0); opacity: 1 } 54%, 90% { transform: none; opacity: 1 } 97%, 100% { transform: none; opacity: 0 } }
+    #parado:target * { animation: none !important; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <pattern id="fl12-h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="var(--signal)" stroke-width="1.4"/></pattern>
+    <pattern id="fl12-i" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0V5" stroke="var(--ink-muted)" stroke-width="1"/></pattern>
+  </defs>
+  <path class="ax" d="M36 120 L444 120"/>
+  <path class="i" d="M208 28 A200 200 0 0 1 208 212 A200 200 0 0 1 208 28 Z"/>
+  <path class="i" d="M198 28 H218 M198 212 H218"/>
+  <path class="h in" d="M36 56 L208 56" pathLength="1"/>
+  <path class="b out" d="M208 56 L392 120" pathLength="1"/>
+  <path class="h in" d="M36 88 L208 88" pathLength="1"/>
+  <path class="b out" d="M208 88 L392 120" pathLength="1"/>
+  <path class="h in" d="M36 120 L208 120" pathLength="1"/>
+  <path class="b out" d="M208 120 L392 120" pathLength="1"/>
+  <path class="h in" d="M36 152 L208 152" pathLength="1"/>
+  <path class="b out" d="M208 152 L392 120" pathLength="1"/>
+  <path class="h in" d="M36 184 L208 184" pathLength="1"/>
+  <path class="b out" d="M208 184 L392 120" pathLength="1"/>
+  <circle class="bd foc" cx="392" cy="120" r="8"/>
+</svg>

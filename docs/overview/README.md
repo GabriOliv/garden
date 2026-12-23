@@ -1,107 +1,83 @@
 ---
 sidebar_position: 0
 title: Comece a Leitura
-description: Página Inicial
+description: Notas sobre teste e qualidade de software que crescem com o tempo. Escolha por onde começar a leitura.
 custom_edit_url: null
 tags: [stageB, projeto, garden, readme]
 draft: false
 hide_table_of_contents: true
 ---
 
-import Link from '@docusaurus/Link';
-import {Grid, Icon, Stack} from '@gabrioliv/dossier';
+import {Doors, Door, RandomBanner, Trail, TrailStep} from '@site/src/components/ReadingIndex';
+import essays from '../essays/data.ts';
+import concepts from '../concepts/data.ts';
 
 import styles from '@site/src/css/styles.module.css';
-
-<!--<h1 style={{textAlign: 'center'}}> Garden </h1>-->
 
 <div className={styles.mobileOnly}>
 	<div className="img-center">
 		![Banner](/img/dossier/banner-acervo-dossier.svg)
 	</div>
 </div>
-<div className={styles.desktopOnly}>
-	<div className="container">
-		<div className="row">
-			<div className="col col--4">
-				![Banner](/img/dossier/banner-filotaxia-dossier.svg)
-			</div>
-			<div className="col col--4">
-				![Banner](/img/dossier/banner-grafo-dossier.svg)
-			</div>
-			<div className="col col--4">
-				![Banner](/img/dossier/banner-harmonografo-dossier.svg)
-			</div>
-		</div>
-	</div>
+<div className={styles.desktopOnly} style={{margin: "var(--ds-space-6) 0"}}>
+	<RandomBanner
+		banners={[
+			{weight: 80, src: "/img/dossier/banner-planta-jardim-dossier.svg", alt: "Planta de um jardim que se inclina e mostra o jardim em perspectiva"},
+			{weight: 20, src: "/img/dossier/banner-planta-predio-dossier.svg", alt: "Planta de uma quadra que se inclina e mostra um prédio de blocos com jardins nas coberturas"},
+		]}
+	/>
 </div>
 
+{frontMatter.description}<br />
+
 ---
+
+<Doors
+	figures={[
+		{
+			Ensaios: {src: "/img/dossier/figura-prisma-dossier.svg", alt: "Prisma que abre um raio em vários, um deles azul"},
+			Conceitos: {src: "/img/dossier/figura-lente-dossier.svg", alt: "Lente que junta cinco raios paralelos num ponto azul"},
+		},
+		{
+			Ensaios: {src: "/img/dossier/figura-novelo-dossier.svg", alt: "Fio emaranhado que se desfaz e enche um carretel azul"},
+			Conceitos: {src: "/img/dossier/figura-talha-dossier.svg", alt: "Talha de duas roldanas erguendo um peso azul"},
+		},
+		{
+			Ensaios: {src: "/img/dossier/figura-balanca-dossier.svg", alt: "Balança de braços pesando duas formas"},
+			Conceitos: {src: "/img/dossier/figura-paquimetro-dossier.svg", alt: "Paquímetro medindo uma porca sextavada"},
+		},
+		{
+			Ensaios: {src: "/img/dossier/figura-newton-dossier.svg", alt: "Pêndulo de Newton: uma esfera bate e a do outro lado responde"},
+			Conceitos: {src: "/img/dossier/figura-explodida-dossier.svg", alt: "Vista explodida de um mecanismo ao longo do eixo"},
+		},
+	]}
+>
+	<Door
+		item="Ensaios"
+		title="Pensar sobre qualidade"
+		to="/essays"
+		noun={["ensaio", "ensaios"]}
+		notes={Object.values(essays)}
+	>
+		Teorias e especulações sobre qualidade de software.
+	</Door>
+	<Door
+		item="Conceitos"
+		title="Entender uma técnica"
+		to="/concepts"
+		noun={["conceito", "conceitos"]}
+		notes={Object.values(concepts)}
+	>
+		Termos e técnicas de teste explicados, com exemplos e referências.
+	</Door>
+</Doors>
 
 ## Certificações
 
-Resumos de estudo usados para certificações.
+Resumos de estudo da ISTQB. A CTFL é a base exigida pelas outras duas.
 
-<Grid columns={3} gap={6}>
-	<Stack gap={3} data-item="CTFL" className={styles.linkCard}>
-
-    	![image](./assets/banner/banner-flask-dossier.svg)
-
-    	<h3 className="ds-t-heading"><Link to="/studies/istqb/ctfl">CTFL - Certified Tester Foundation Level</Link></h3>
-
-    	<p className="ds-t-body">Primeira certificação da ISTQB para a carreira de Teste de Software.</p>
-
-    	<span className={styles.linkCardFoot}><Icon name="arrow-right" size={24} className="link-arrow" /></span>
-    </Stack>
-    <Stack gap={3} data-item="CT-TAS" className={styles.linkCard}>
-
-    	![image](./assets/banner/banner-flask-dossier.svg)
-
-    	<h3 className="ds-t-heading"><Link to="/studies/istqb/cttas">CT-TAS - Test Automation Strategy</Link></h3>
-
-    	<p className="ds-t-body">Certificação de Especialização para perspectiva estratégica sobre a automação de testes.</p>
-
-    	<span className={styles.linkCardFoot}><Icon name="arrow-right" size={24} className="link-arrow" /></span>
-    </Stack>
-    <Stack gap={3} data-item="CTAL-TM" className={styles.linkCard}>
-
-    	![image](./assets/banner/banner-flask-dossier.svg)
-
-    	<h3 className="ds-t-heading"><Link to="/studies/istqb/ctal-tm">CTAL-TM - Test Management</Link></h3>
-
-    	<p className="ds-t-body">Certificação de nível avançado para a gestão de testes.</p>
-
-    	<span className={styles.linkCardFoot}><Icon name="arrow-right" size={24} className="link-arrow" /></span>
-    </Stack>
-
-</Grid>
-
----
-
-## Documentações
-
-Documentações variadas sobre Teste de Software, QA e Computação em geral.
-
-<Grid columns={3} gap={6}>
-	<Stack gap={3} data-item="Conceitos" className={styles.linkCard}>
-
-    	![image](./assets/banner/banner-flask-qa-dossier.svg)
-
-    	<h3 className="ds-t-heading"><Link to="/concepts">Conceitos</Link></h3>
-
-    	<p className="ds-t-body">Termos e técnicas de teste explicados, com exemplos e referências.</p>
-
-    	<span className={styles.linkCardFoot}><Icon name="arrow-right" size={24} className="link-arrow" /></span>
-    </Stack>
-    <Stack gap={3} data-item="Ensaios" className={styles.linkCard}>
-
-    	![image](./assets/banner/banner-flask-qa-dossier.svg)
-
-    	<h3 className="ds-t-heading"><Link to="/essays">Ensaios</Link></h3>
-
-    	<p className="ds-t-body">Teorias e especulações sobre qualidade de software.</p>
-
-    	<span className={styles.linkCardFoot}><Icon name="arrow-right" size={24} className="link-arrow" /></span>
-    </Stack>
-
-</Grid>
+<Trail>
+	<TrailStep item="CTFL" level="Fundação" name="Certified Tester Foundation Level" to="/studies/istqb/ctfl" />
+	<TrailStep item="CT-TAS" level="Especialista" name="Test Automation Strategy" to="/studies/istqb/cttas" />
+	<TrailStep item="CTAL-TM" level="Avançado" name="Test Management" to="/studies/istqb/ctal-tm" />
+</Trail>

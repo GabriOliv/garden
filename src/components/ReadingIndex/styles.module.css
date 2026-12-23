@@ -1,0 +1,181 @@
+/* Desenho sorteado: a proporção, reservada antes de a imagem chegar, vem do componente. */
+.drawing img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+/* Portas: duas colunas que dividem a largura; uma no celular. */
+.doors {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--ds-space-8);
+	margin-bottom: var(--ds-space-12);
+}
+
+.door {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ds-space-4);
+	padding: var(--ds-space-6) var(--ds-space-4) var(--ds-space-4);
+	border-top-color: var(--ds-ink);
+}
+
+.door p,
+.step p {
+	margin: 0;
+}
+
+.door .doorTitle {
+	margin: 0;
+	font-family: var(--ds-font-display);
+	font-size: 28px;
+	line-height: 30px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	text-wrap: balance;
+}
+
+/* Amostra de títulos: lista com fio entre os itens, sem marcador. */
+.previews {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-top: var(--ds-stroke-hair) solid var(--ds-rule-soft);
+}
+
+.previews li {
+	margin: 0;
+	padding: var(--ds-space-2) 0;
+	border-bottom: var(--ds-stroke-hair) solid var(--ds-rule-soft);
+	font: var(--ds-text-body);
+	color: var(--ds-ink-muted);
+}
+
+/* Os títulos são links, mas leem como título: o card inteiro já é o alvo. */
+.door .doorTitle a,
+.step .code a {
+	color: var(--ds-ink);
+	text-decoration: none;
+}
+
+.foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: auto;
+	color: var(--ds-ink-muted);
+}
+
+.foot :global(.ds-t-label) {
+	text-transform: uppercase;
+}
+
+.foot :global(.link-arrow) {
+	color: var(--ds-signal);
+	transition: transform 160ms ease-out;
+}
+
+/* Trilha: três etapas numa linha, ligadas pelo fio do topo. */
+.trail {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0;
+	margin: var(--ds-space-6) 0 var(--ds-space-12);
+	padding: 0;
+	list-style: none;
+}
+
+.trail > .step {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ds-space-3);
+	margin: 0;
+	padding: var(--ds-space-6) var(--ds-space-4) var(--ds-space-4);
+	border-top-color: var(--ds-ink);
+}
+
+/* Marca da etapa: quadrado na linha da trilha. */
+.step::before {
+	content: "";
+	position: absolute;
+	top: calc(-1 * var(--ds-space-2) + var(--ds-stroke-rule) / -2);
+	left: var(--ds-space-4);
+	width: var(--ds-space-4);
+	height: var(--ds-space-4);
+	background: var(--ds-paper);
+	border: var(--ds-stroke-rule) solid var(--ds-ink);
+}
+
+.step:first-child::before {
+	background: var(--ds-signal);
+	border-color: var(--ds-signal);
+}
+
+.level {
+	color: var(--ds-ink-muted);
+	text-transform: uppercase;
+}
+
+.step .code {
+	margin: 0;
+	font: var(--ds-text-title);
+	letter-spacing: 0.02em;
+}
+
+@media (max-width: 996px) {
+	.doors {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--ds-space-6);
+		margin-bottom: var(--ds-space-8);
+	}
+
+	/* No celular as etapas empilham. */
+	.trail {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--ds-space-6);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.foot :global(.link-arrow) {
+		transition: none;
+	}
+}
+
+/* Última linha da amostra: diz que a lista continua no índice. */
+.previews li.more {
+	border-bottom: none;
+	font-style: italic;
+}
+
+/* Cada título da amostra leva o ícone de página: é um texto, não descrição. */
+.previews li.note {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--ds-space-2);
+	color: var(--ds-ink);
+}
+
+/* Ícone alinhado à primeira linha do título (21px de entrelinha, 16px de ícone). */
+.pageIcon {
+	flex: none;
+	margin-top: 2px;
+	color: var(--ds-ink-muted);
+}
+
+/* Sigla e emissor na mesma linha; o emissor vem do nome da pasta. */
+.codeRow {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--ds-space-3);
+}
+
+.issuer {
+	padding: var(--ds-space-1) var(--ds-space-2);
+	border: var(--ds-stroke-hair) solid var(--ds-ink-muted);
+	color: var(--ds-ink-muted);
+	text-transform: uppercase;
+}
